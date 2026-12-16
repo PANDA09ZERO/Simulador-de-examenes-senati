@@ -50,6 +50,9 @@ export function confirmar(texto, accion) {
 export const opcionesSelect = (pares, elegido) =>
   pares.map(([valor, nombre]) => html`<option value="${valor}" ${valor === elegido && 'selected'}>${nombre}</option>`);
 
+/** Pantalla ancha: los bloques plegables empiezan abiertos. */
+export const pantallaAncha = () => matchMedia('(min-width: 56rem)').matches;
+
 export function duracion(segundos) {
   const s = Math.max(0, segundos);
   const h = Math.floor(s / 3600);

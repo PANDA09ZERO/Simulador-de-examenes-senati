@@ -1,9 +1,9 @@
 // Reglas del simulador sin DOM ni almacenamiento: las usan la aplicación y las pruebas.
 
 export const CURSOS = {
-  'aws': { nombre: 'Tecnología Cloud con AWS', archivo: 'datos/aws.json' },
-  'bigdata': { nombre: 'Big Data y Análisis de Datos', archivo: 'datos/bigdata.json' },
-  'azure-ia': { nombre: 'Conceptos Básicos de IA en Microsoft Azure', archivo: 'datos/azure-ia.json' },
+  'aws': { nombre: 'Tecnología Cloud con AWS', corto: 'AWS', archivo: 'datos/aws.json' },
+  'bigdata': { nombre: 'Big Data y Análisis de Datos', corto: 'Big Data', archivo: 'datos/bigdata.json' },
+  'azure-ia': { nombre: 'Conceptos Básicos de IA en Microsoft Azure', corto: 'IA en Azure', archivo: 'datos/azure-ia.json' },
 };
 export const DIFICULTADES = { basica: 'Básica', intermedia: 'Intermedia', avanzada: 'Avanzada' };
 export const TIPOS = { unica: 'Opción única', multiple: 'Respuesta múltiple', vf: 'Verdadero o falso' };

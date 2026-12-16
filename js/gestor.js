@@ -1,6 +1,6 @@
 import { CURSOS, DIFICULTADES, TIPOS, filtrar, leerImportacion, temasDe, validarPregunta } from './logica.js';
 import { preguntas, guardarPreguntas, eliminarPregunta, restaurarBanco } from './almacen.js';
-import { html, $, $$, mostrar, avisar, confirmar, opcionesSelect } from './ui.js';
+import { html, $, $$, mostrar, avisar, confirmar, opcionesSelect, pantallaAncha } from './ui.js';
 
 const NO_GUARDO = 'El navegador no pudo guardar el cambio. Libera espacio o permite el almacenamiento del sitio.';
 const pares = (o) => Object.entries(o).map(([id, v]) => [id, v.nombre ?? v]);
@@ -27,14 +27,15 @@ export function vistaGestor() {
     <p id="error-importar" class="errores" role="alert"></p>
     <form id="filtros" role="search" autocomplete="off">
       <fieldset class="cursos"><legend class="oculto">Curso</legend>
-        ${[['', 'Todos'], ...pares(CURSOS)].map(([id, nombre]) => html`<label>
+        ${[['', 'Todos'], ...Object.entries(CURSOS).map(([id, c]) => [id, c.corto])].map(([id, nombre]) => html`<label>
           <input type="radio" name="curso" value="${id}" ${id === filtros.curso && 'checked'}><span>${nombre}</span></label>`)}
       </fieldset>
       <div class="filtros">
         <label class="buscar">Buscar <input type="search" name="texto" value="${filtros.texto}" placeholder="Por ejemplo, bucket o aws-014…"></label>
+        <details class="plegable" ${pantallaAncha() && 'open'}><summary id="resumen-filtros"></summary><div>
         <label>Tema <select name="tema"></select></label>
         <label>Dificultad <select name="dificultad">${opcionesSelect([['', 'Todas'], ...pares(DIFICULTADES)], filtros.dificultad)}</select></label>
-        <label>Tipo <select name="tipo">${opcionesSelect([['', 'Todos'], ...pares(TIPOS)], filtros.tipo)}</select></label>
+        <label>Tipo <select name="tipo">${opcionesSelect([['', 'Todos'], ...pares(TIPOS)], filtros.tipo)}</select></label></div></details>
       </div>
     </form>
     <p id="total" class="meta" role="status"></p>
@@ -83,6 +84,8 @@ function pintar() {
   const temas = temasDe(preguntas().filter((p) => !filtros.curso || p.curso === filtros.curso));
   if (!temas.includes(filtros.tema)) filtros.tema = '';
   $('#filtros').tema.innerHTML = html`${opcionesSelect([['', 'Todos'], ...temas.map((t) => [t, t])], filtros.tema)}`;
+  const activos = ['tema', 'dificultad', 'tipo'].filter((k) => filtros[k]).length;
+  $('#resumen-filtros').textContent = activos ? `Filtros (${activos})` : 'Filtros';
   const visibles = filtrar(preguntas(), filtros);
   $('#total').textContent = visibles.length ? `${visibles.length} de ${preguntas().length} preguntas. Abre una para ver su respuesta.`
     : 'Ninguna pregunta coincide. Prueba con otra palabra o quita algún filtro.';
