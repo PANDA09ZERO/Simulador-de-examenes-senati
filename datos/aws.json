@@ -1,0 +1,3838 @@
+[
+  {
+    "id": "aws-001",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "Una empresa usa un correo electrónico corporativo por navegador: no instala, no parcha ni administra servidores, solo crea usuarios. ¿Qué modelo de servicio está usando?",
+    "opciones": [
+      "SaaS",
+      "FaaS",
+      "PaaS",
+      "IaaS"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "En SaaS el proveedor entrega la aplicación terminada y el cliente solo la configura y la usa. En PaaS la empresa tendría que aportar su propio código; en IaaS administraría también el sistema operativo; en FaaS desplegaría funciones que se ejecutan por eventos."
+  },
+  {
+    "id": "aws-002",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "basica",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos características forman parte de la definición de computación en la nube del NIST?",
+    "opciones": [
+      "Contrato mínimo anual",
+      "Autoservicio bajo demanda",
+      "Hardware dedicado por cliente",
+      "Administración manual de la capacidad",
+      "Elasticidad rápida"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "El NIST incluye el autoservicio bajo demanda y la elasticidad rápida, junto con el acceso amplio por red, los recursos compartidos y el servicio medido. El contrato anual y el hardware dedicado son opciones comerciales, no rasgos de la nube, y administrar la capacidad a mano es justo lo que la elasticidad evita."
+  },
+  {
+    "id": "aws-003",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un proceso nocturno de renderizado puede interrumpirse y retomarse sin perder trabajo. ¿Qué opción de compra de EC2 reduce más el costo?",
+    "opciones": [
+      "Reservas de capacidad",
+      "Instancias Spot",
+      "Instancias bajo demanda",
+      "Hosts dedicados"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Las instancias Spot usan capacidad sobrante con descuentos de hasta el 90 %, a cambio de que AWS pueda recuperarlas con dos minutos de aviso, algo que este proceso tolera. Bajo demanda cobra el precio completo, los hosts dedicados son la opción más cara y una reserva de capacidad garantiza disponibilidad, pero por sí sola no da descuento."
+  },
+  {
+    "id": "aws-004",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "basica",
+    "tipo": "vf",
+    "enunciado": "Al eliminar un objeto de un bucket de S3 con el control de versiones activado, sin indicar una versión, el objeto se borra de forma permanente.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: S3 agrega un marcador de eliminación y conserva las versiones anteriores, que se pueden recuperar. El borrado solo es permanente cuando se indica el id de la versión que se quiere eliminar."
+  },
+  {
+    "id": "aws-005",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una aplicación en subredes privadas descarga parches de internet y además lee varios terabytes al día desde S3 en la misma región. El cargo por procesamiento de datos del NAT Gateway se disparó. ¿Qué cambio baja el costo sin exponer las instancias?",
+    "opciones": [
+      "Agregar un NAT Gateway en cada zona de disponibilidad para repartir el tráfico de S3",
+      "Crear un punto de enlace de tipo gateway para S3 y mantener el NAT Gateway para los parches",
+      "Activar S3 Transfer Acceleration en el bucket y conservar la ruta actual por el NAT",
+      "Asignar direcciones IP públicas a las instancias y quitar el NAT Gateway de la VPC"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El punto de enlace de tipo gateway para S3 no tiene costo y saca ese tráfico del NAT Gateway, que sigue sirviendo para los parches. Las IP públicas expondrían las instancias. Más NAT Gateways reparten el tráfico, pero cada gigabyte procesado se sigue pagando. Transfer Acceleration agrega un cargo y sirve para clientes lejanos."
+  },
+  {
+    "id": "aws-006",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "Una clínica mantiene su historia clínica en servidores propios y usa la nube pública para su página web, con ambos entornos conectados. ¿Qué modelo de despliegue es?",
+    "opciones": [
+      "Nube pública",
+      "Multinube",
+      "Nube híbrida",
+      "Nube privada"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La nube híbrida combina infraestructura propia con nube pública y las conecta. En la nube privada todo quedaría en un entorno exclusivo, en la pública todo estaría en el proveedor, y multinube significa usar varios proveedores de nube, cosa que el caso no menciona."
+  },
+  {
+    "id": "aws-007",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un equipo quiere subir el código de su aplicación web y que AWS se encargue de los servidores, el balanceo y el escalado, pero sin perder acceso a las instancias EC2 que se crean. ¿Qué servicio encaja?",
+    "opciones": [
+      "AWS Lambda",
+      "AWS CodeBuild",
+      "Amazon Lightsail",
+      "AWS Elastic Beanstalk"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Elastic Beanstalk recibe el código, crea el entorno con EC2, balanceador y autoescalado, y deja las instancias visibles en la cuenta. Lambda no da acceso a servidores, Lightsail ofrece servidores virtuales de plan fijo que uno mismo administra, y CodeBuild compila código pero no aloja la aplicación."
+  },
+  {
+    "id": "aws-008",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿En qué se diferencia el gasto al pasar de un centro de datos propio a servicios de nube bajo demanda?",
+    "opciones": [
+      "Se cambia un gasto que varía con el consumo por inversión inicial",
+      "Se cambia inversión inicial por un gasto que varía con el consumo",
+      "Se paga una cuota fija mensual que no depende de los recursos usados",
+      "Se mantiene la inversión inicial, pero la deprecia el proveedor de nube"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "En la nube se deja de comprar equipos por adelantado (gasto de capital) y se paga según el uso (gasto operativo variable). La segunda opción invierte la relación. El proveedor compra y deprecia sus propios equipos, no los del cliente. Bajo demanda la factura sube o baja con el consumo, así que no es una cuota fija."
+  },
+  {
+    "id": "aws-009",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una startup de seis personas debe lanzar una API en tres semanas. No tiene quien parche sistemas operativos, el tráfico es impredecible y quiere pagar casi nada cuando nadie la use. ¿Qué combinación responde mejor?",
+    "opciones": [
+      "API Gateway, Lambda y DynamoDB bajo demanda",
+      "Network Load Balancer, EKS con nodos EC2 y Aurora aprovisionado",
+      "Elastic Beanstalk con dos instancias mínimas y RDS de una zona",
+      "Application Load Balancer, EC2 reservado y RDS Multi-AZ"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "API Gateway, Lambda y DynamoDB bajo demanda cobran por solicitud y no dejan sistemas operativos que parchar. Las otras tres mantienen instancias encendidas que se pagan sin tráfico. Además, EC2 y los nodos de EKS exigen administrar el sistema operativo, y EKS suma una operación difícil de sostener para seis personas."
+  },
+  {
+    "id": "aws-010",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es una zona de disponibilidad de AWS?",
+    "opciones": [
+      "Un conjunto de regiones de un mismo continente que comparten la facturación",
+      "Un punto de presencia que guarda copias en caché del contenido cerca de los usuarios",
+      "Un grupo lógico de servidores que el cliente define dentro de su propia VPC",
+      "Uno o más centros de datos con energía y red independientes dentro de una región"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Una zona de disponibilidad agrupa uno o más centros de datos aislados de las fallas de otras zonas y conectados a ellas con baja latencia. El caché cerca del usuario corresponde a las ubicaciones de borde. Las regiones no se agrupan para facturar, y las subredes son lo que el cliente define en su VPC."
+  },
+  {
+    "id": "aws-011",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "basica",
+    "tipo": "vf",
+    "enunciado": "Las ubicaciones de borde (edge locations) que usa Amazon CloudFront son lo mismo que las zonas de disponibilidad.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: las ubicaciones de borde son muchas más, están repartidas en ciudades de todo el mundo y sirven contenido en caché. Las zonas de disponibilidad son centros de datos dentro de una región donde se ejecutan recursos como EC2 o RDS."
+  },
+  {
+    "id": "aws-012",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una norma obliga a guardar los datos de los clientes dentro de un país donde AWS tiene una región. ¿Qué factor debe decidir la elección de la región?",
+    "opciones": [
+      "La latencia hacia los usuarios",
+      "El cumplimiento normativo",
+      "El catálogo de servicios nuevos",
+      "El precio de los servicios"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Una obligación legal sobre la ubicación de los datos descarta cualquier otra región, por barata o rápida que sea. La latencia, el precio y la disponibilidad de servicios sirven para comparar las regiones que ya cumplen la norma."
+  },
+  {
+    "id": "aws-013",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Los usuarios de Lima, Madrid y Tokio descargan los mismos videos desde un bucket en Virginia y se quejan de la lentitud. ¿Qué servicio reduce la latencia sin duplicar los datos en cada región?",
+    "opciones": [
+      "Amazon Route 53",
+      "AWS Direct Connect",
+      "Amazon CloudFront",
+      "AWS Transit Gateway"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "CloudFront guarda copias en caché en ubicaciones de borde cercanas a cada usuario. Route 53 resuelve nombres y puede dirigir usuarios, pero no acerca el contenido. Direct Connect es un enlace privado entre una oficina y AWS, y Transit Gateway conecta redes VPC entre sí."
+  },
+  {
+    "id": "aws-014",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "Una empresa quiere que su aplicación soporte la caída de un centro de datos completo dentro de una región. ¿Qué dos medidas aportan a ese objetivo?",
+    "opciones": [
+      "Colocar todas las instancias en un grupo de ubicación en clúster",
+      "Distribuir las instancias en dos o más zonas de disponibilidad",
+      "Usar una base de datos con réplica en espera en otra zona",
+      "Agregar una distribución de CloudFront delante del servidor único",
+      "Elegir instancias con más memoria para el nodo principal"
+    ],
+    "correctas": [
+      1,
+      2
+    ],
+    "explicacion": "Repartir cómputo y base de datos entre zonas permite seguir operando si una cae. Un grupo de ubicación en clúster junta las instancias en una sola zona y concentra el riesgo. Más memoria no evita la caída. CloudFront puede servir contenido en caché, pero el servidor único seguiría siendo un punto de falla."
+  },
+  {
+    "id": "aws-015",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un banco exige recuperarse de la pérdida de una región en menos de 15 minutos, perdiendo como máximo unos segundos de datos, y no acepta pagar dos entornos a plena capacidad. ¿Qué estrategia elige?",
+    "opciones": [
+      "Multi-AZ en una sola región: tres zonas con balanceador y base de datos en espera sincrónica",
+      "Copia y restauración: respaldos diarios en otra región y despliegue con plantillas tras la caída",
+      "Espera semiactiva (warm standby): copia reducida encendida y datos replicados de forma continua",
+      "Activo-activo en varias regiones: ambos entornos atienden usuarios con capacidad completa"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Warm standby mantiene una versión pequeña funcionando en la segunda región, que se escala en minutos, y la replicación continua limita la pérdida a segundos. Los respaldos diarios pueden perder hasta un día de datos. Activo-activo cumple los tiempos, pero paga dos entornos completos. Multi-AZ no protege ante la caída de toda la región."
+  },
+  {
+    "id": "aws-016",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "Según el modelo de responsabilidad compartida, ¿de qué se encarga AWS?",
+    "opciones": [
+      "De la clasificación de los datos que sube el cliente",
+      "De los permisos que reciben los usuarios de la cuenta",
+      "De los parches del sistema operativo en las instancias EC2",
+      "Del hardware y las instalaciones que ejecutan los servicios"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "AWS responde por la seguridad de la nube: edificios, hardware, red y virtualización. El cliente responde por la seguridad en la nube, que incluye los permisos, sus datos y, en EC2, el sistema operativo invitado."
+  },
+  {
+    "id": "aws-017",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una empresa migra su base MySQL de una instancia EC2 a Amazon RDS. ¿Qué tarea deja de ser responsabilidad de la empresa?",
+    "opciones": [
+      "Decidir si se cifran los datos en reposo",
+      "Parchar el sistema operativo del servidor",
+      "Configurar las reglas del grupo de seguridad",
+      "Definir qué usuarios acceden a las tablas"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "En RDS, AWS administra el sistema operativo y aplica los parches del motor en la ventana de mantenimiento. Los usuarios de la base, el grupo de seguridad y la decisión de cifrar siguen en manos del cliente."
+  },
+  {
+    "id": "aws-018",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Se filtraron datos de un bucket de S3 porque un administrador de la empresa desactivó el bloqueo de acceso público y publicó una política abierta. ¿Quién responde por la falla según el modelo?",
+    "opciones": [
+      "El cliente, porque configura el acceso a sus datos",
+      "Ambos por igual, porque la seguridad es compartida",
+      "AWS, porque el bucket reside en sus centros de datos",
+      "AWS, porque S3 es un servicio administrado por completo"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "En un servicio administrado AWS cuida la infraestructura y el software de S3, pero el acceso a los objetos lo configura el cliente. Que la responsabilidad se llame compartida significa que cada parte tiene tareas distintas, no que ambas respondan por cada incidente."
+  },
+  {
+    "id": "aws-019",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos tareas corresponden al cliente cuando usa funciones de AWS Lambda?",
+    "opciones": [
+      "Actualizar el sistema operativo de los servidores",
+      "Corregir dependencias vulnerables de su código",
+      "Aislar las funciones de clientes distintos en el hardware",
+      "Reemplazar los discos dañados del centro de datos",
+      "Asignar permisos mínimos al rol de ejecución"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "En Lambda el cliente conserva su código, las bibliotecas que incluye y los permisos que otorga. AWS se ocupa del sistema operativo, del hardware y del aislamiento entre clientes."
+  },
+  {
+    "id": "aws-020",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una auditoría pide a una fintech dos cosas: la prueba de que los centros de datos de AWS cumplen ISO 27001 y la prueba de que sus propias instancias EC2 están parchadas. ¿Cómo las obtiene?",
+    "opciones": [
+      "Descarga ambos documentos desde AWS Artifact, que incluye el estado de parches de cada cuenta",
+      "Descarga el informe desde AWS Artifact y genera el reporte de parches con AWS Systems Manager",
+      "Solicita a AWS Support una visita al centro de datos y el historial de parches de sus instancias",
+      "Genera ambos reportes con Amazon Inspector, que certifica instalaciones físicas y sistemas operativos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "AWS Artifact entrega los informes de cumplimiento de la infraestructura de AWS. El estado de las instancias es responsabilidad del cliente, y Patch Manager, de Systems Manager, lo reporta. AWS no ofrece visitas a pedido ni parcha las EC2 de sus clientes. Inspector busca vulnerabilidades en cargas de trabajo, no certifica instalaciones."
+  },
+  {
+    "id": "aws-021",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué elemento de IAM conviene usar para que una instancia EC2 lea un bucket de S3 sin guardar claves en el servidor?",
+    "opciones": [
+      "Un usuario de IAM",
+      "Un grupo de IAM",
+      "Un rol de IAM",
+      "Una clave de acceso"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Un rol entrega credenciales temporales que se renuevan solas. Un usuario necesitaría claves de larga duración guardadas en el servidor, que es justo lo que se quiere evitar. Los grupos solo reúnen usuarios y no se pueden asignar a una instancia."
+  },
+  {
+    "id": "aws-022",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "basica",
+    "tipo": "vf",
+    "enunciado": "Se recomienda activar MFA en el usuario raíz y no usarlo para las tareas diarias.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: el usuario raíz tiene acceso total a la cuenta, así que se protege con MFA y se reserva para las pocas tareas que lo exigen. El trabajo diario se hace con identidades que tienen solo los permisos necesarios."
+  },
+  {
+    "id": "aws-023",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un usuario pertenece a un grupo cuya política permite s3:DeleteObject en todos los buckets. Otra política asignada al usuario deniega de forma explícita esa acción en el bucket «contratos». ¿Qué pasa si intenta borrar un objeto de «contratos»?",
+    "opciones": [
+      "Se permite, porque la política del grupo es más amplia",
+      "Se rechaza, porque los grupos no pueden otorgar permisos de S3",
+      "Se rechaza, porque la denegación explícita prevalece",
+      "Se permite, porque los permisos de ambas políticas se suman"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "IAM evalúa todas las políticas y una denegación explícita gana siempre, sin importar dónde esté ni qué tan amplio sea el permiso. Los permisos se suman solo cuando no hay denegación. Los grupos sí pueden otorgar permisos de S3."
+  },
+  {
+    "id": "aws-024",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una empresa con 12 cuentas de AWS y 300 empleados quiere un solo inicio de sesión y administrar los accesos desde un lugar central. ¿Qué servicio conviene?",
+    "opciones": [
+      "Amazon Cognito",
+      "AWS Secrets Manager",
+      "AWS Directory Connector",
+      "AWS IAM Identity Center"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "IAM Identity Center da acceso único a varias cuentas de una organización con conjuntos de permisos. Cognito autentica a los usuarios finales de una aplicación. Secrets Manager guarda secretos. Directory Connector solo redirige solicitudes a un Active Directory existente y no administra permisos entre cuentas."
+  },
+  {
+    "id": "aws-025",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos prácticas recomienda AWS para las identidades que usan personas y aplicaciones?",
+    "opciones": [
+      "Compartir un usuario por equipo para simplificar la auditoría",
+      "Guardar las claves de acceso dentro del repositorio de código",
+      "Usar credenciales temporales siempre que se pueda",
+      "Asignar AdministratorAccess y reducirlo cuando haya incidentes",
+      "Otorgar solo los permisos que la tarea necesita"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "Las credenciales temporales caducan y el privilegio mínimo limita el daño si se filtran. Un usuario compartido impide saber quién hizo qué. Las claves en el código terminan expuestas, y empezar con acceso de administrador deja permisos de sobra hasta que ocurre un problema."
+  },
+  {
+    "id": "aws-026",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un proveedor externo debe leer reportes en el bucket de una empresa desde su propia cuenta de AWS durante tres meses. La empresa no quiere crear usuarios ni entregar claves, y debe poder cortar el acceso en cualquier momento. ¿Qué solución cumple?",
+    "opciones": [
+      "Un rol con permiso de lectura que confíe en la cuenta del proveedor y exija un ExternalId",
+      "Una política de bucket que permita la lectura a cualquier identidad autenticada en AWS",
+      "Un usuario de IAM con permiso de lectura y claves que se roten cada 30 días",
+      "URL prefirmadas con vigencia de tres meses, enviadas por correo al proveedor"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El rol entre cuentas entrega credenciales temporales, se revoca cambiando su política de confianza y el ExternalId evita que otro cliente del proveedor lo aproveche. El usuario implica claves. Permitir a cualquier identidad autenticada abre el bucket a toda cuenta de AWS. Las URL prefirmadas duran como máximo 7 días y quien las tenga puede usarlas."
+  },
+  {
+    "id": "aws-027",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una organización quiere impedir que cualquier cuenta de desarrollo lance recursos fuera de dos regiones, incluso si un administrador local tiene AdministratorAccess. También quiere que cada desarrollador cree roles sin superar un tope de permisos. ¿Qué dos mecanismos necesita?",
+    "opciones": [
+      "Un grupo de seguridad que filtre las llamadas a la API de AWS",
+      "Una política de control de servicios (SCP) en la unidad organizativa",
+      "Un grupo de IAM con acceso de solo lectura en cada cuenta",
+      "Una política de bucket que restrinja las regiones de origen",
+      "Límites de permisos (permissions boundaries) en los roles creados"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "La SCP fija el máximo permitido para toda la cuenta y alcanza también a sus administradores. El límite de permisos topa lo que puede hacer cada rol que crean los desarrolladores. Un grupo de solo lectura no restringe al administrador, una política de bucket solo afecta a S3 y los grupos de seguridad filtran tráfico de red, no llamadas a la API."
+  },
+  {
+    "id": "aws-028",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es una AMI en Amazon EC2?",
+    "opciones": [
+      "Una plantilla con el sistema operativo y el software para lanzar instancias",
+      "Un conjunto de reglas que controla el tráfico de entrada y de salida",
+      "Una copia incremental del contenido de un volumen guardada en S3",
+      "Un grupo de instancias que aumenta o disminuye según la demanda"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La AMI (Amazon Machine Image) define con qué sistema operativo, software y volúmenes arranca una instancia. La copia incremental de un volumen es un snapshot de EBS, las reglas de tráfico son un grupo de seguridad y el conjunto que escala es un grupo de Auto Scaling."
+  },
+  {
+    "id": "aws-029",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una aplicación de análisis carga en RAM conjuntos de datos de 400 GB y usa poca CPU. ¿Qué familia de instancias conviene?",
+    "opciones": [
+      "Optimizada para cómputo (C)",
+      "De rendimiento ampliable (T)",
+      "Optimizada para memoria (R)",
+      "Optimizada para almacenamiento (I)"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La familia R ofrece más memoria por cada vCPU. La C prioriza el procesador, la I ofrece discos locales NVMe de alta velocidad y la T sirve para cargas ligeras con picos cortos de CPU."
+  },
+  {
+    "id": "aws-030",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Una instancia EC2 conserva los datos de su almacén de instancias (instance store) después de detenerla y volver a iniciarla.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: el almacén de instancias es temporal y sus datos se pierden al detener, hibernar o terminar la instancia. Para conservarlos se usa un volumen de EBS, EFS o S3. Un simple reinicio del sistema operativo sí los mantiene."
+  },
+  {
+    "id": "aws-031",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "Una empresa usará EC2 sin pausa durante tres años, pero puede cambiar de familia de instancia y de región. ¿Qué dos afirmaciones sobre sus opciones de compra son correctas?",
+    "opciones": [
+      "Un Compute Savings Plan se aplica aunque cambie la familia o la región",
+      "Las instancias Spot garantizan la capacidad durante los tres años",
+      "Los Savings Plans obligan a pagar todo el monto por adelantado",
+      "Un EC2 Instance Savings Plan se aplica a cualquier región y familia",
+      "Comprometerse a tres años da más descuento que hacerlo a un año"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "El Compute Savings Plan sigue al gasto en cómputo sin importar familia, tamaño o región, y los plazos largos descuentan más. El EC2 Instance Savings Plan queda atado a una familia en una región. Spot puede interrumpirse. El pago adelantado es una opción: también se puede no adelantar nada."
+  },
+  {
+    "id": "aws-032",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un sistema de pagos corre en EC2 las 24 horas con carga estable. Cada fin de mes necesita el triple de capacidad por dos días, y ese proceso extra no puede interrumpirse. ¿Qué combinación de compra es la más económica sin poner en riesgo el servicio?",
+    "opciones": [
+      "Savings Plan para la base estable e instancias bajo demanda para los dos días de pico",
+      "Savings Plan calculado para el pico, de modo que todo el año tenga el precio con descuento",
+      "Instancias bajo demanda para la base estable e instancias Spot para los dos días de pico",
+      "Instancias Spot para la base estable y hosts dedicados para los dos días de pico"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El compromiso conviene para lo que se usa siempre, y bajo demanda cubre dos días al mes sin riesgo de interrupción. Comprometerse por el pico paga capacidad ociosa unos 28 días al mes. Spot puede retirarse en pleno cierre o, peor, tumbar la base. Los hosts dedicados son los más caros y solo se justifican por licencias o normas."
+  },
+  {
+    "id": "aws-033",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un software con licencia por núcleo físico debe migrar a AWS. El contrato exige demostrar en qué servidor y en cuántos sockets corre. ¿Qué opción de EC2 cumple?",
+    "opciones": [
+      "Hosts dedicados",
+      "Reservas de capacidad",
+      "Instancias reservadas",
+      "Instancias dedicadas"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Un host dedicado asigna un servidor físico completo y muestra sus sockets y núcleos, lo que permite usar licencias propias ligadas al hardware. Las instancias dedicadas aíslan el hardware, pero no dan esa visibilidad ni control de ubicación. Las reservas de capacidad y las instancias reservadas tratan de disponibilidad y precio."
+  },
+  {
+    "id": "aws-034",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cómo se cobra principalmente una función de AWS Lambda con la configuración estándar?",
+    "opciones": [
+      "Por una tarifa mensual fija que depende de la región elegida",
+      "Por hora de servidor encendido, se use o no la función",
+      "Por número de solicitudes y por duración según la memoria asignada",
+      "Por cantidad de líneas de código desplegadas en cada versión"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Lambda cobra las solicitudes y el tiempo de ejecución multiplicado por la memoria asignada (GB-segundo). En la configuración estándar no se paga por servidores inactivos, el tamaño del código no define el precio y no hay tarifa mensual fija."
+  },
+  {
+    "id": "aws-035",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una función de Lambda que procesa imágenes tarda 20 segundos con 512 MB, y casi todo ese tiempo es cálculo de CPU. ¿Qué ajuste acelera la función sin cambiar el código?",
+    "opciones": [
+      "Aumentar el almacenamiento en /tmp",
+      "Aumentar la memoria asignada",
+      "Aumentar la concurrencia reservada",
+      "Aumentar el tiempo de espera máximo"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Lambda asigna CPU en proporción a la memoria, así que más memoria da más procesador. El tiempo de espera solo define cuándo se corta la función. El espacio en /tmp ayuda con archivos grandes, y la concurrencia reservada permite más ejecuciones a la vez, sin acelerar cada una."
+  },
+  {
+    "id": "aws-036",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Los usuarios de una API en Lambda escrita en Java notan que la primera respuesta, tras un rato sin uso, tarda varios segundos. ¿Qué medida ataca directamente la causa?",
+    "opciones": [
+      "Aumentar el tamaño del paquete de despliegue",
+      "Pasar la función a invocación asincrónica",
+      "Activar el registro detallado en CloudWatch",
+      "Configurar concurrencia aprovisionada"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La demora es un arranque en frío, y la concurrencia aprovisionada mantiene entornos ya inicializados. Un paquete más grande empeora el arranque. La invocación asincrónica no sirve para una API que espera respuesta, y el registro detallado ayuda a diagnosticar, pero no acelera."
+  },
+  {
+    "id": "aws-037",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos servicios pueden iniciar una función de Lambda a partir de un evento, sin código adicional que consulte cambios?",
+    "opciones": [
+      "Amazon EventBridge, según un horario",
+      "AWS Direct Connect, al recibir un paquete",
+      "Amazon EFS, al modificarse un archivo",
+      "Amazon EBS, al escribirse un bloque",
+      "Amazon S3, al crearse un objeto"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "S3 notifica a Lambda cuando se crea o elimina un objeto, y EventBridge la invoca por horarios o reglas de eventos. EBS y EFS son almacenamiento y no avisan de escrituras en bloques o archivos. Direct Connect es un enlace de red."
+  },
+  {
+    "id": "aws-038",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un proceso recibe pedidos en picos de 5 000 por segundo y los guarda en una base RDS que acepta pocas conexiones. Hoy Lambda escribe directo y la base se satura, con pérdida de pedidos. ¿Qué diseño evita las pérdidas con el menor cambio?",
+    "opciones": [
+      "Quitar el límite de concurrencia para que los pedidos se escriban apenas llegan a la API",
+      "Enviar los pedidos a una cola SQS y limitar la concurrencia de la función que los escribe",
+      "Aumentar la memoria de la función y su tiempo de espera para que los reintentos terminen",
+      "Pasar los pedidos por un tema de SNS que entregue cada mensaje directamente a la base RDS"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La cola guarda los pedidos durante el pico y la función los escribe al ritmo que la base soporta. Más memoria o más tiempo de espera no reducen las conexiones. Sin límite de concurrencia la saturación empeora. SNS no puede entregar mensajes a RDS ni los retiene como una cola."
+  },
+  {
+    "id": "aws-039",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una tarea de simulación empaquetada en un contenedor corre de forma continua durante tres horas una vez al día. Hoy se ejecuta en una EC2 encendida todo el mes y nadie quiere administrar servidores. ¿Qué opción conviene?",
+    "opciones": [
+      "Una tarea de Amazon ECS en Fargate iniciada por EventBridge Scheduler",
+      "Un servicio de Amazon ECS en Fargate con una tarea siempre activa",
+      "Una función de Lambda con el tiempo de espera ampliado a tres horas",
+      "Una instancia EC2 más pequeña con un cron que inicie el contenedor"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La tarea programada en Fargate cobra solo las tres horas y no deja servidores que administrar. Lambda no llega: el máximo estándar por invocación es de 30 minutos. La EC2 pequeña sigue encendida y requiere mantenimiento. Un servicio de ECS mantiene la tarea activa todo el día y se paga completo."
+  },
+  {
+    "id": "aws-040",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve Amazon ECR?",
+    "opciones": [
+      "Para ejecutar contenedores sin administrar servidores",
+      "Para orquestar contenedores con Kubernetes",
+      "Para almacenar y versionar imágenes de contenedor",
+      "Para repartir el tráfico entre varios contenedores"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "ECR es el registro de imágenes de AWS. La orquestación con Kubernetes corresponde a EKS, la ejecución sin servidores a Fargate y el reparto de tráfico a Elastic Load Balancing."
+  },
+  {
+    "id": "aws-041",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una empresa ya opera Kubernetes en su centro de datos y quiere llevar esas cargas a AWS reutilizando sus manifiestos y herramientas. ¿Qué servicio elige?",
+    "opciones": [
+      "Amazon Lightsail",
+      "Amazon ECS",
+      "Amazon EKS",
+      "AWS Batch"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "EKS ofrece Kubernetes administrado y compatible con los manifiestos y herramientas estándar. ECS usa definiciones de tareas propias de AWS, Lightsail ofrece servidores y contenedores sencillos sin la API de Kubernetes y Batch programa trabajos por lotes."
+  },
+  {
+    "id": "aws-042",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos ventajas da ejecutar tareas de ECS en Fargate en lugar de usar instancias EC2 propias?",
+    "opciones": [
+      "No hay que parchar ni escalar las instancias del clúster",
+      "Se obtiene acceso SSH al servidor que aloja la tarea",
+      "Se puede elegir el modelo exacto de procesador del host",
+      "Se elimina la necesidad de definir roles de IAM",
+      "Se paga por la vCPU y la memoria que pide cada tarea"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "Con Fargate, AWS administra los servidores y el cobro sigue los recursos solicitados por cada tarea. A cambio, no hay acceso al host ni elección del modelo de procesador. Las tareas siguen necesitando roles de IAM para usar otros servicios."
+  },
+  {
+    "id": "aws-043",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un e-commerce tiene 15 microservicios en contenedores, tráfico variable y un equipo que conoce Docker pero no Kubernetes. Quiere desplegar sin administrar servidores y que cada servicio escale por separado. ¿Qué arquitectura le conviene?",
+    "opciones": [
+      "Amazon ECS en EC2 con un grupo de Auto Scaling compartido por todos",
+      "Una instancia EC2 grande con Docker Compose y los 15 contenedores",
+      "Amazon EKS con grupos de nodos EC2 y autoescalado del clúster completo",
+      "Amazon ECS en Fargate con autoescalado configurado en cada servicio"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "ECS en Fargate evita administrar servidores, no exige saber Kubernetes y permite escalar cada servicio por su cuenta. EKS con nodos EC2 suma una plataforma nueva e instancias que mantener. Una sola EC2 es un punto único de falla y escala todo junto. ECS en EC2 deja al equipo a cargo de los servidores."
+  },
+  {
+    "id": "aws-044",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Las tareas de ECS de un servicio deben leer una tabla de DynamoDB y las de otro servicio solo un bucket. Hoy ambas usan el rol de la instancia EC2 que las aloja, con permisos para todo. ¿Qué corrige el exceso de permisos?",
+    "opciones": [
+      "Asignar a cada servicio su propio grupo de seguridad",
+      "Crear un usuario de IAM por servicio y pasar sus claves como variables",
+      "Asignar a cada definición de tarea su propio rol de tarea",
+      "Agregar las dos políticas al rol de ejecución de las tareas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El rol de tarea da a los contenedores de cada servicio solo sus permisos y con credenciales temporales. El grupo de seguridad filtra red, no acciones en DynamoDB o S3. Las claves en variables son credenciales permanentes expuestas. El rol de ejecución lo usa ECS para descargar imágenes y escribir registros, no la aplicación."
+  },
+  {
+    "id": "aws-045",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tipo de almacenamiento ofrece Amazon S3?",
+    "opciones": [
+      "De bloques",
+      "De objetos",
+      "De cintas físicas",
+      "De archivos por NFS"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "S3 guarda objetos (datos, metadatos y una clave) dentro de buckets. El almacenamiento de bloques es EBS, el de archivos por NFS es EFS, y en S3 el cliente no maneja cintas, aunque existan clases de archivo de bajo costo."
+  },
+  {
+    "id": "aws-046",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Unos registros se consultan cada día durante el primer mes y casi nunca después, pero hay que guardarlos siete años y pueden tardar horas en recuperarse. ¿Cómo se reduce el costo sin trabajo manual?",
+    "opciones": [
+      "Con una regla de ciclo de vida que los pase a S3 Standard-IA a los 5 días",
+      "Con la replicación del bucket hacia otra región más económica",
+      "Con una regla de ciclo de vida que los pase a S3 Glacier Deep Archive",
+      "Con el control de versiones y una política que restrinja la lectura"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La regla de ciclo de vida mueve los objetos sola, y Deep Archive es la clase más barata para datos que toleran horas de espera. Replicar duplica el costo. El control de versiones guarda más copias. Standard-IA cobra por cada lectura, y a los 5 días los registros aún se consultan a diario. Además, para siete años sin uso cuesta mucho más que Deep Archive."
+  },
+  {
+    "id": "aws-047",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un bucket guarda millones de archivos grandes cuyo patrón de acceso cambia sin aviso: algunos pasan meses sin uso y luego se leen mucho. ¿Qué clase evita pagar de más sin tener que analizar el acceso?",
+    "opciones": [
+      "S3 Standard-IA",
+      "S3 One Zone-IA",
+      "S3 Glacier Flexible Retrieval",
+      "S3 Intelligent-Tiering"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Intelligent-Tiering mueve cada objeto entre niveles según su uso, cobra una tarifa pequeña de monitoreo y no cobra recuperación. Las clases IA cobran por cada gigabyte leído, algo caro cuando un archivo vuelve a usarse mucho, y One Zone-IA además vive en una sola zona. Glacier Flexible Retrieval exige restaurar antes de leer."
+  },
+  {
+    "id": "aws-048",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos afirmaciones sobre los buckets nuevos de S3 son correctas?",
+    "opciones": [
+      "El acceso público viene bloqueado de forma predeterminada",
+      "Los objetos se replican a una segunda región sin configurar nada",
+      "Los objetos se eliminan a los 365 días si no hay una regla",
+      "El control de versiones viene activado de forma predeterminada",
+      "Los objetos se cifran en reposo de forma predeterminada"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "S3 cifra todo objeto nuevo con SSE-S3 y los buckets nuevos bloquean el acceso público. El control de versiones y la replicación entre regiones hay que activarlos. Los objetos se conservan hasta que alguien los borre o una regla de ciclo de vida los expire."
+  },
+  {
+    "id": "aws-049",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un hospital guarda radiografías que casi no se abren después de 90 días, pero cuando un médico las pide deben aparecer en milisegundos. Deben sobrevivir a la caída de una zona de disponibilidad. ¿Qué clase resulta más económica para las de más de 90 días?",
+    "opciones": [
+      "S3 Glacier Flexible Retrieval",
+      "S3 Glacier Instant Retrieval",
+      "S3 One Zone-IA",
+      "S3 Standard-IA"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Glacier Instant Retrieval cuesta menos por gigabyte que Standard-IA, entrega en milisegundos y guarda los datos en tres o más zonas. One Zone-IA se pierde si cae su zona. Flexible Retrieval tarda de minutos a horas. Standard-IA cumple los requisitos, pero sale más cara para datos que se leen una vez por trimestre o menos."
+  },
+  {
+    "id": "aws-050",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una entidad financiera debe guardar contratos en S3 por cinco años sin que nadie pueda borrarlos ni modificarlos, ni siquiera el usuario raíz de la cuenta. ¿Qué configuración cumple?",
+    "opciones": [
+      "S3 Object Lock en modo de cumplimiento con retención de cinco años",
+      "Control de versiones con eliminación protegida por MFA en el bucket",
+      "S3 Object Lock en modo de gobernanza con retención de cinco años",
+      "Una política de bucket que deniegue s3:DeleteObject a todos los usuarios"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "En modo de cumplimiento nadie puede borrar ni acortar la retención, tampoco el usuario raíz. En modo de gobernanza, quien tenga el permiso especial puede saltársela. El usuario raíz puede borrar versiones usando MFA. Una política de bucket la puede quitar un administrador en cualquier momento."
+  },
+  {
+    "id": "aws-051",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "Una instancia EC2 necesita un disco de arranque que conserve los datos aunque la instancia se detenga. ¿Qué servicio lo ofrece?",
+    "opciones": [
+      "Amazon EBS",
+      "Amazon S3",
+      "AWS Backup",
+      "Amazon EFS"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "EBS entrega volúmenes de bloques que persisten al detener la instancia y pueden ser el disco de arranque. S3 almacena objetos, EFS es un sistema de archivos compartido que no sirve como disco de arranque y AWS Backup administra copias de seguridad."
+  },
+  {
+    "id": "aws-052",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es un snapshot de EBS?",
+    "opciones": [
+      "Un volumen temporal que vive en el servidor físico",
+      "Una réplica sincronizada del volumen en otra instancia",
+      "Una copia incremental de un volumen en un momento dado",
+      "Una imagen con sistema operativo lista para lanzar"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Un snapshot copia el volumen en un momento dado y, después del primero, guarda solo los bloques que cambiaron. No es una réplica en vivo. El disco temporal del servidor físico es el almacén de instancias, y la imagen para lanzar instancias es una AMI, que puede apoyarse en snapshots."
+  },
+  {
+    "id": "aws-053",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Veinte servidores Linux repartidos en tres zonas de disponibilidad deben leer y escribir los mismos archivos al mismo tiempo. ¿Qué almacenamiento conviene?",
+    "opciones": [
+      "Un volumen gp3 por servidor sincronizado con snapshots diarios",
+      "Un almacén de instancias por servidor copiado con scripts",
+      "Amazon EFS con destinos de montaje en cada zona",
+      "Un volumen io2 con Multi-Attach conectado a los veinte servidores"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "EFS es un sistema de archivos NFS regional que admite muchos clientes a la vez desde varias zonas. Multi-Attach funciona solo dentro de una zona, con un máximo de 16 instancias, y pide un sistema de archivos de clúster. Los snapshots diarios dejan los archivos desfasados, y los discos temporales se pierden al detener el servidor."
+  },
+  {
+    "id": "aws-054",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "Un volumen gp3 de 500 GiB sostiene una base de datos que necesita más operaciones por segundo. ¿Qué dos afirmaciones son correctas?",
+    "opciones": [
+      "En gp3 las IOPS solo suben al ampliar los gigabytes del volumen",
+      "Hay que crear un snapshot y restaurarlo para cambiar las IOPS",
+      "Conviene pasar a st1, que ofrece más IOPS por ser de disco magnético",
+      "En gp3 se pueden subir las IOPS sin aumentar el tamaño del volumen",
+      "El cambio se puede aplicar sin desconectar el volumen de la instancia"
+    ],
+    "correctas": [
+      3,
+      4
+    ],
+    "explicacion": "En gp3 el tamaño, las IOPS y el rendimiento se configuran por separado, y Elastic Volumes permite modificarlos en uso. Las IOPS ligadas al tamaño son propias de gp2. No hace falta restaurar un snapshot. Los volúmenes st1 son discos magnéticos pensados para lectura secuencial y dan muchas menos IOPS."
+  },
+  {
+    "id": "aws-055",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una base de datos crítica en EC2 exige 60 000 IOPS sostenidas con latencia inferior a un milisegundo y una durabilidad de 99,999 %. El costo importa menos que el cumplimiento. ¿Qué volumen elige?",
+    "opciones": [
+      "Un volumen gp2 de 1 TiB que acumule créditos de ráfaga",
+      "Un volumen io2 Block Express con 60 000 IOPS aprovisionadas",
+      "Un almacén de instancias NVMe con copias por hora hacia S3",
+      "Dos volúmenes st1 en RAID 0 para sumar su rendimiento"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "io2 Block Express sostiene ese nivel con latencia submilisegundo y está diseñado para 99,999 % de durabilidad. Un gp2 de 1 TiB da unas 3 000 IOPS de base. Los discos st1 ofrecen pocos cientos de IOPS y RAID 0 pierde todo si falla uno. El almacén de instancias es rápido, pero sus datos se pierden al detener la instancia."
+  },
+  {
+    "id": "aws-056",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué convierte en pública a una subred de una VPC?",
+    "opciones": [
+      "Una ruta hacia un Internet Gateway en su tabla de rutas",
+      "Una ruta hacia un NAT Gateway en su tabla de rutas",
+      "Un grupo de seguridad que permite el puerto 443 de entrada",
+      "Un bloque CIDR que pertenece a un rango de IP públicas"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Una subred es pública cuando su tabla de rutas envía tráfico al Internet Gateway. El grupo de seguridad filtra tráfico, pero no crea rutas. La ruta hacia un NAT Gateway es típica de las subredes privadas, que así solo inician conexiones de salida. El bloque CIDR de una subred suele ser de direcciones privadas."
+  },
+  {
+    "id": "aws-057",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una instancia responde solicitudes web por el puerto 443. El grupo de seguridad permite esa entrada y no tiene reglas de salida. ¿Qué ocurre con las respuestas?",
+    "opciones": [
+      "Se bloquean, porque la ACL de red copia las reglas del grupo",
+      "Salen, porque los grupos de seguridad guardan el estado de la conexión",
+      "Se bloquean, porque toda respuesta necesita una regla de salida",
+      "Salen, porque los grupos de seguridad nunca filtran la salida"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Los grupos de seguridad son con estado: si se permitió la entrada, la respuesta sale aunque no haya reglas de salida. La regla explícita en ambos sentidos se necesita en las ACL de red, que no guardan estado. Los grupos sí filtran las conexiones que la instancia inicia, y la ACL es independiente de ellos."
+  },
+  {
+    "id": "aws-058",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Una ACL de red puede denegar de forma explícita una dirección IP, mientras que un grupo de seguridad solo admite reglas de permiso.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: las ACL de red tienen reglas numeradas que permiten o deniegan, por lo que sirven para bloquear una IP concreta en toda la subred. En los grupos de seguridad solo se escriben permisos, y lo que no está permitido queda bloqueado."
+  },
+  {
+    "id": "aws-059",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "Una empresa conecta su oficina con su VPC. ¿Qué dos afirmaciones comparan bien Site-to-Site VPN y Direct Connect?",
+    "opciones": [
+      "Direct Connect cifra todo el tráfico sin necesidad de configurarlo",
+      "Las dos opciones pasan por la red pública de internet",
+      "La VPN viaja cifrada por internet y se puede montar en poco tiempo",
+      "La VPN exige instalar fibra entre la oficina y una ubicación de AWS",
+      "Direct Connect usa un enlace físico dedicado con latencia más estable"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "La VPN crea túneles IPsec sobre internet y se configura rápido. Direct Connect es una conexión dedicada, más estable, cuya instalación toma semanas o más. Direct Connect no cifra por defecto: se añade MACsec o una VPN encima. La fibra corresponde a Direct Connect, que no atraviesa la internet pública."
+  },
+  {
+    "id": "aws-060",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa tiene 30 VPC que deben comunicarse entre sí y con la oficina central. Hoy usa emparejamientos (peering) y ya maneja cientos de rutas. ¿Qué cambio simplifica la red y permite agregar VPC con poco esfuerzo?",
+    "opciones": [
+      "Unir las 30 VPC en una sola y separar los equipos por subredes",
+      "Conectar todas las VPC y la VPN de la oficina a un Transit Gateway",
+      "Crear los emparejamientos que faltan hasta tener una malla completa",
+      "Poner un NAT Gateway en cada VPC y enrutar el tráfico por internet"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Transit Gateway funciona como un concentrador: cada VPC y la oficina se conectan una vez. La malla completa de 30 VPC pide 435 emparejamientos, y el peering no es transitivo, así que la oficina no llegaría a todas. Unir las VPC obliga a migrar todo y elimina el aislamiento. Un NAT Gateway solo da salida y expone el tráfico interno a internet."
+  },
+  {
+    "id": "aws-061",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una aplicación de tres capas debe recibir tráfico web de internet, ocultar la base de datos y seguir funcionando si cae una zona. ¿Qué dos decisiones de red son necesarias?",
+    "opciones": [
+      "Poner un Internet Gateway distinto en cada subred que use el balanceador",
+      "Poner servidores y base en una sola subred privada para reducir la latencia",
+      "Poner el balanceador en subredes públicas de al menos dos zonas",
+      "Poner la base en subredes privadas y aceptar solo el grupo de seguridad de la aplicación",
+      "Poner la base en una subred pública con una contraseña larga y rotación mensual"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "El balanceador en dos zonas recibe el tráfico aunque una caiga, y la base en subredes privadas solo acepta conexiones de la capa de aplicación. Una base en subred pública queda expuesta a ataques. Una sola subred vive en una sola zona. Una VPC admite un único Internet Gateway, que ya es redundante."
+  },
+  {
+    "id": "aws-062",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tarea realiza Amazon RDS de forma automática si se configura el periodo de retención?",
+    "opciones": [
+      "Diseño del modelo de tablas y sus relaciones",
+      "Copias de seguridad diarias y registro de transacciones",
+      "Migración de los datos hacia una base NoSQL",
+      "Optimización de las consultas escritas por la aplicación"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "RDS hace copias automáticas y guarda los registros de transacciones, lo que permite restaurar a un momento dentro de la retención, de hasta 35 días. Optimizar consultas y diseñar tablas sigue siendo trabajo del equipo. Pasar a NoSQL es un proyecto de migración aparte."
+  },
+  {
+    "id": "aws-063",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Los reportes de lectura saturan una base RDS para PostgreSQL y frenan las ventas. ¿Qué cambio descarga a la instancia principal?",
+    "opciones": [
+      "Activar Multi-AZ y enviar los reportes a la instancia en espera",
+      "Ampliar la retención de las copias y consultar las copias",
+      "Subir el almacenamiento asignado y mantener una sola instancia",
+      "Crear una réplica de lectura y enviar los reportes a ella"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La réplica de lectura atiende consultas con su propio cómputo. En un despliegue Multi-AZ de instancia, la copia en espera no acepta lecturas y solo actúa si falla la principal. Las copias de seguridad no se consultan sin restaurarlas. Más almacenamiento no quita la carga de los reportes."
+  },
+  {
+    "id": "aws-064",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "En un despliegue Multi-AZ de instancia de RDS, la conmutación por error exige cambiar a mano la cadena de conexión de la aplicación.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: RDS mantiene el mismo nombre de punto de enlace y actualiza el DNS para que apunte a la instancia promovida. La aplicación solo debe reintentar la conexión, sin cambiar su configuración."
+  },
+  {
+    "id": "aws-065",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una empresa quiere una base relacional compatible con MySQL, con almacenamiento que crece solo, seis copias de los datos en tres zonas y hasta 15 réplicas de lectura. ¿Qué motor elige?",
+    "opciones": [
+      "Amazon Aurora",
+      "Amazon ElastiCache",
+      "Amazon DynamoDB",
+      "Amazon Redshift"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Aurora es compatible con MySQL y PostgreSQL, replica su almacenamiento seis veces en tres zonas y admite hasta 15 réplicas. Redshift es un almacén analítico, DynamoDB es NoSQL de clave-valor y documentos, y ElastiCache guarda datos en memoria."
+  },
+  {
+    "id": "aws-066",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una base RDS de producción sin cifrar debe quedar cifrada en reposo. Se acepta una ventana corta de corte. ¿Qué procedimiento es el correcto?",
+    "opciones": [
+      "Activar la opción de cifrado en la instancia actual y reiniciarla en la ventana",
+      "Copiar un snapshot con cifrado activado y restaurar una instancia nueva desde él",
+      "Tomar un snapshot cifrado directamente de la instancia y restaurarlo encima de ella",
+      "Cambiar el parámetro de SSL obligatorio en el grupo de parámetros y reiniciar"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El cifrado de RDS se define al crear la instancia, por eso se copia el snapshot con una clave de KMS y se restaura. No existe un interruptor para cifrar una instancia en uso. El snapshot de una instancia sin cifrar sale sin cifrar (se cifra al copiarlo) y siempre se restaura en una instancia nueva. SSL protege los datos en tránsito, no en reposo."
+  },
+  {
+    "id": "aws-067",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una tienda usa RDS para MySQL. Necesita recuperarse en un par de minutos si cae una zona y, además, tener datos listos en otra región por si ocurre un desastre. ¿Qué dos configuraciones combina?",
+    "opciones": [
+      "Un despliegue Multi-AZ en la región principal",
+      "Una réplica de lectura en la segunda región",
+      "Copias manuales semanales en la misma región",
+      "Una instancia más grande en la zona principal",
+      "Una réplica de lectura en la misma zona principal"
+    ],
+    "correctas": [
+      0,
+      1
+    ],
+    "explicacion": "Multi-AZ conmuta de forma automática ante la caída de una zona, y la réplica entre regiones se puede promover si se pierde la región completa. Una instancia mayor no da redundancia. Las copias semanales en la misma región pierden hasta siete días y no sobreviven a un desastre regional. Una réplica en la misma zona cae con ella."
+  },
+  {
+    "id": "aws-068",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tipo de base de datos es Amazon DynamoDB?",
+    "opciones": [
+      "NoSQL de clave-valor y documentos",
+      "De almacén columnar para analítica",
+      "Relacional con soporte de uniones SQL",
+      "De grafos para relaciones complejas"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "DynamoDB es NoSQL, sin servidores, con acceso por clave en milisegundos. Las bases relacionales de AWS son RDS y Aurora, la de grafos es Neptune y el almacén columnar es Redshift."
+  },
+  {
+    "id": "aws-069",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una tabla de pedidos tiene id_pedido como clave de partición. Ahora hay que buscar con frecuencia los pedidos de un cliente. ¿Qué solución es eficiente?",
+    "opciones": [
+      "Duplicar la capacidad de lectura y mantener las consultas",
+      "Hacer un Scan de la tabla y filtrar por id_cliente",
+      "Crear un índice secundario local con id_cliente como partición",
+      "Crear un índice secundario global con id_cliente como clave"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El índice secundario global permite consultar por otra clave de partición. El Scan lee toda la tabla y cobra por cada elemento leído, aunque después se filtre. Un índice local conserva la misma clave de partición y solo cambia la de ordenación, además de crearse junto con la tabla. Más capacidad no corrige el acceso."
+  },
+  {
+    "id": "aws-070",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos casos favorecen DynamoDB frente a una base relacional en RDS?",
+    "opciones": [
+      "Registrar millones de eventos por clave con tráfico muy variable",
+      "Guardar sesiones de usuario que se leen por su identificador",
+      "Guardar archivos de video de 2 GB como parte del registro",
+      "Generar reportes que unen ocho tablas con filtros libres",
+      "Migrar un sistema que depende de procedimientos almacenados"
+    ],
+    "correctas": [
+      0,
+      1
+    ],
+    "explicacion": "DynamoDB rinde con accesos por clave y absorbe picos en modo bajo demanda. No ofrece uniones ni procedimientos almacenados, así que los reportes libres y los sistemas que dependen de SQL encajan mejor en RDS. Cada elemento admite hasta 400 KB, de modo que los videos van en S3."
+  },
+  {
+    "id": "aws-071",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "La tabla de un juego usa la fecha del día como clave de partición. En cada torneo aparecen errores de limitación (throttling), aunque la capacidad total de la tabla no se agota. ¿Cuál es la mejor corrección?",
+    "opciones": [
+      "Agregar un índice secundario global que repita la fecha como clave de partición",
+      "Usar id_jugador como clave de partición y la fecha como clave de ordenación",
+      "Usar la fecha y la hora como clave de partición para crear claves nuevas",
+      "Cambiar la tabla al modo bajo demanda y conservar la misma clave de partición"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Todas las escrituras del día caen en la misma partición y superan su límite, aunque a la tabla le sobre capacidad. El id del jugador las reparte. Con fecha y hora, cada hora sigue teniendo una partición caliente. Bajo demanda también respeta el límite por partición. Un índice con la misma fecha reproduce el problema."
+  },
+  {
+    "id": "aws-072",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una app global necesita leer y escribir con latencia de milisegundos desde América, Europa y Asia, y seguir operando si una región falla. El equipo no quiere programar la replicación. ¿Qué elige?",
+    "opciones": [
+      "Una tabla de DynamoDB en una región con DAX para las lecturas",
+      "Una tabla de DynamoDB por región sincronizada con copias diarias",
+      "Tablas globales de DynamoDB con réplicas en tres regiones",
+      "Una base RDS Multi-AZ con réplicas de lectura en tres regiones"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Las tablas globales aceptan lecturas y escrituras en cada región y AWS replica los cambios. DAX acelera lecturas, pero la tabla seguiría en una región y las escrituras serían lejanas. Las réplicas de RDS solo leen. Las copias diarias dejan los datos desfasados hasta un día."
+  },
+  {
+    "id": "aws-073",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué hace un balanceador de carga cuando una instancia registrada no pasa la comprobación de estado?",
+    "opciones": [
+      "Le reduce el tráfico a la mitad hasta que se recupere",
+      "Deja de enviarle tráfico y usa las instancias sanas",
+      "La reinicia y le reenvía las solicitudes pendientes",
+      "Le cambia el tipo de instancia por uno más grande"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El balanceador aparta del reparto a las instancias que fallan y las reincorpora cuando vuelven a responder. No reduce el tráfico por partes, no las reinicia ni cambia su tamaño. Reemplazarlas es tarea de un grupo de Auto Scaling."
+  },
+  {
+    "id": "aws-074",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una aplicación web debe enviar /api a unos contenedores y /imagenes a otros, con el mismo dominio. ¿Qué balanceador lo permite?",
+    "opciones": [
+      "Route 53 con registros ponderados",
+      "Gateway Load Balancer",
+      "Network Load Balancer",
+      "Application Load Balancer"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El Application Load Balancer trabaja en la capa 7 y enruta según la ruta o el host de la solicitud HTTP. El Network Load Balancer opera en la capa 4 y no ve la URL. El Gateway Load Balancer distribuye tráfico hacia dispositivos como firewalls. Los registros ponderados de Route 53 reparten por porcentaje, no por ruta."
+  },
+  {
+    "id": "aws-075",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un grupo de Auto Scaling debe mantener la CPU promedio cerca del 50 % sin definir escalones ni alarmas a mano. ¿Qué política usa?",
+    "opciones": [
+      "Escalado simple (simple scaling)",
+      "Seguimiento de objetivo (target tracking)",
+      "Escalado programado (scheduled scaling)",
+      "Escalado por pasos (step scaling)"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El seguimiento de objetivo agrega o quita instancias para mantener la métrica en el valor pedido y crea solo las alarmas. El escalado por pasos y el simple exigen definir alarmas y ajustes. El programado actúa a horas fijas sin mirar la CPU."
+  },
+  {
+    "id": "aws-076",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un portal de notas recibe 20 veces más tráfico los viernes a las 18:00. El autoescalado por CPU reacciona, pero las instancias tardan 6 minutos en estar listas y los primeros usuarios ven errores. ¿Qué ajuste resuelve el problema con un costo razonable?",
+    "opciones": [
+      "Ampliar el periodo de calentamiento para que el grupo espere más",
+      "Bajar a cero el mínimo del grupo para que el escalado parta más rápido",
+      "Programar un aumento de capacidad para los viernes antes de las 18:00",
+      "Mantener toda la semana la capacidad máxima que exige el viernes"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El pico es predecible, así que un escalado programado tiene las instancias listas a tiempo y la política por CPU cubre el resto. Mantener el máximo toda la semana paga capacidad ociosa. Un mínimo de cero empeora el arranque. Un calentamiento más largo hace que el grupo tarde más en volver a escalar."
+  },
+  {
+    "id": "aws-077",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una aplicación en EC2 guarda la sesión del usuario en la memoria de cada instancia. Al activar el autoescalado, algunos usuarios pierden su carrito. ¿Qué dos cambios permiten escalar sin perder sesiones?",
+    "opciones": [
+      "Reemplazar el balanceador por una IP elástica",
+      "Guardar las sesiones en el almacén de cada instancia",
+      "Aumentar el tamaño máximo del grupo de Auto Scaling",
+      "Guardar las sesiones en ElastiCache",
+      "Guardar las sesiones en una tabla de DynamoDB"
+    ],
+    "correctas": [
+      3,
+      4
+    ],
+    "explicacion": "Sacar la sesión de la instancia, ya sea a ElastiCache o a DynamoDB, deja a los servidores sin estado y permite agregarlos o quitarlos sin afectar al usuario. El disco local desaparece con la instancia. Un máximo mayor no conserva sesiones, y una IP elástica apunta a una sola instancia."
+  },
+  {
+    "id": "aws-078",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué servicio se usa para crear una alarma cuando la CPU de una instancia supera el 80 %?",
+    "opciones": [
+      "AWS Config",
+      "Amazon Inspector",
+      "AWS CloudTrail",
+      "Amazon CloudWatch"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "CloudWatch recopila métricas y dispara alarmas. CloudTrail registra llamadas a la API, Config sigue los cambios de configuración de los recursos e Inspector busca vulnerabilidades."
+  },
+  {
+    "id": "aws-079",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un administrador quiere ver en CloudWatch el uso de memoria de sus instancias EC2 y no encuentra la métrica. ¿Qué falta?",
+    "opciones": [
+      "Asignar una IP pública a cada una de las instancias",
+      "Instalar el agente de CloudWatch en las instancias",
+      "Crear un registro de CloudTrail para la región",
+      "Activar el monitoreo detallado en las instancias"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El hipervisor no ve la memoria que usa el sistema operativo, así que el agente debe enviarla como métrica. El monitoreo detallado solo acorta el intervalo de las métricas incluidas. CloudTrail registra acciones en la API, y una IP pública no aporta métricas."
+  },
+  {
+    "id": "aws-080",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué cambia al pasar del monitoreo básico al detallado en una instancia EC2?",
+    "opciones": [
+      "Se agregan los registros de la aplicación a CloudWatch Logs, con costo adicional",
+      "Las métricas pasan de intervalos de 5 minutos a 1 minuto, con costo adicional",
+      "Las métricas pasan de intervalos de 1 hora a 5 minutos, sin costo adicional",
+      "Se agregan métricas de memoria y disco del sistema operativo, sin costo adicional"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El monitoreo básico publica la mayoría de métricas cada 5 minutos sin cargo, y el detallado las publica cada minuto y se cobra. Ninguno de los dos incluye la memoria ni los registros de la aplicación, que requieren el agente de CloudWatch."
+  },
+  {
+    "id": "aws-081",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "Una aplicación escribe errores en CloudWatch Logs. El equipo quiere un aviso por correo cuando haya más de 10 errores en 5 minutos. ¿Qué dos piezas forman parte de la solución?",
+    "opciones": [
+      "Un rastro de CloudTrail que lea los registros",
+      "Un panel de CloudWatch que alguien revise cada hora",
+      "Un filtro de métricas que cuente la palabra ERROR",
+      "Una regla de AWS Config que evalúe cada línea",
+      "Una alarma que publique en un tema de Amazon SNS"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "El filtro convierte las líneas con ERROR en una métrica, y la alarma avisa por correo mediante SNS al pasar el umbral. CloudTrail registra llamadas a la API y no lee registros de aplicación. Config evalúa recursos. El panel depende de que alguien lo mire."
+  },
+  {
+    "id": "aws-082",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una API tiene latencia promedio normal, pero algunos clientes se quejan de respuestas de 8 segundos. La solicitud atraviesa API Gateway, tres funciones de Lambda y DynamoDB. ¿Qué combinación ayuda a ubicar el tramo lento?",
+    "opciones": [
+      "Revisar el percentil 99 en CloudWatch y las trazas en AWS X-Ray",
+      "Revisar el promedio por hora en CloudWatch y los eventos en CloudTrail",
+      "Revisar la suma de invocaciones en CloudWatch y el informe de Trusted Advisor",
+      "Revisar la CPU máxima en CloudWatch y el historial de AWS Config"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El percentil 99 muestra la experiencia del 1 % más lento, que el promedio esconde, y X-Ray desglosa el tiempo de cada servicio en una misma solicitud. CloudTrail y Config registran acciones y configuraciones, no tiempos. La suma de invocaciones y Trusted Advisor no explican la demora."
+  },
+  {
+    "id": "aws-083",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué información registra AWS CloudTrail?",
+    "opciones": [
+      "Cuánta CPU y red consume cada instancia de la cuenta",
+      "Quién hizo cada llamada a la API, cuándo y desde dónde",
+      "Qué vulnerabilidades tiene el software de cada servidor",
+      "Cuánto gasta cada servicio por día y por etiqueta"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "CloudTrail guarda la identidad, la hora, la IP de origen y la acción de cada llamada. El consumo de CPU está en CloudWatch, el gasto en Cost Explorer y las vulnerabilidades en Inspector."
+  },
+  {
+    "id": "aws-084",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Alguien eliminó un grupo de seguridad hace 20 días y la cuenta no tiene ningún rastro (trail) creado. ¿Dónde se puede averiguar quién fue?",
+    "opciones": [
+      "En el historial de eventos de CloudTrail",
+      "En los registros de flujo de la VPC",
+      "En las métricas de CloudWatch",
+      "En ningún lugar, porque faltaba el rastro"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El historial de eventos viene activado y conserva 90 días de eventos de administración de cada región, incluso sin un rastro. Los registros de flujo muestran tráfico de red y CloudWatch guarda métricas, pero ninguno identifica al autor. El rastro hace falta para guardar eventos por más tiempo."
+  },
+  {
+    "id": "aws-085",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una auditoría pide saber quién descargó objetos concretos de un bucket de S3. ¿Qué hay que configurar en CloudTrail?",
+    "opciones": [
+      "La validación de integridad de los archivos de registro",
+      "El registro de eventos de datos para ese bucket",
+      "El registro de eventos de administración para ese bucket",
+      "La copia del historial de eventos hacia otra región"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Las lecturas de objetos (GetObject) son eventos de datos, que no se registran por defecto y tienen costo. Los eventos de administración cubren acciones como crear el bucket. La validación de integridad detecta registros alterados, y el historial de eventos no incluye eventos de datos."
+  },
+  {
+    "id": "aws-086",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una organización con 25 cuentas debe conservar siete años de actividad de la API, detectar si alguien altera los registros y evitar que el administrador de una cuenta los borre. ¿Qué diseño cumple?",
+    "opciones": [
+      "El historial de eventos de cada cuenta, descargado cada 90 días por su propio administrador",
+      "Un rastro por cuenta que escriba en un bucket local, con permiso de borrado para cada administrador",
+      "Los registros de flujo de todas las VPC, guardados en un bucket central con retención de siete años",
+      "Un rastro de organización que escriba en un bucket de una cuenta aparte, con validación de integridad"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El rastro de organización cubre las 25 cuentas, la cuenta aparte deja los registros fuera del alcance de los administradores locales y la validación detecta cambios. Un bucket local se puede borrar. Las descargas manuales dependen de la misma persona a la que se audita. Los registros de flujo muestran tráfico de red, no llamadas a la API."
+  },
+  {
+    "id": "aws-087",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es una pila (stack) en AWS CloudFormation?",
+    "opciones": [
+      "El conjunto de recursos creados y administrados a partir de una plantilla",
+      "El archivo YAML o JSON que describe los recursos antes de crearlos",
+      "El historial de versiones de las plantillas guardadas en un bucket",
+      "La lista de cambios que se revisa antes de actualizar los recursos"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La pila es la unidad que CloudFormation crea, actualiza y elimina en conjunto. El archivo YAML o JSON es la plantilla, la lista de cambios previa es un conjunto de cambios (change set) y el historial de archivos lo da el control de versiones de S3 o de Git."
+  },
+  {
+    "id": "aws-088",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Antes de actualizar una pila en producción, un equipo quiere saber si algún recurso será reemplazado. ¿Qué usa?",
+    "opciones": [
+      "La detección de desviaciones (drift)",
+      "Los valores de salida (outputs)",
+      "Un conjunto de cambios (change set)",
+      "Una política de pila (stack policy)"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El conjunto de cambios muestra qué se agregará, modificará o reemplazará antes de ejecutarlo. La detección de desviaciones compara la pila con cambios hechos a mano. La política de pila impide ciertas actualizaciones, pero no las anticipa. Las salidas solo exponen valores de la pila."
+  },
+  {
+    "id": "aws-089",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos ventajas da definir la infraestructura con CloudFormation en vez de crearla en la consola?",
+    "opciones": [
+      "Usar los recursos sin pagar hasta que reciban tráfico",
+      "Revisar los cambios con control de versiones",
+      "Evitar por completo los errores de permisos",
+      "Repetir el mismo entorno en otra región o cuenta",
+      "Obtener un descuento en los recursos creados"
+    ],
+    "correctas": [
+      1,
+      3
+    ],
+    "explicacion": "La plantilla permite recrear entornos iguales y se versiona como código. No corrige permisos mal definidos. CloudFormation no da descuentos, y los recursos creados se cobran igual que si se hicieran a mano."
+  },
+  {
+    "id": "aws-090",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una plantilla crea un volumen de EBS con datos de clientes. El equipo teme que alguien elimine la pila por error y se pierdan los datos. ¿Qué medida protege los datos aunque la eliminación llegue a ejecutarse?",
+    "opciones": [
+      "Definir un Output que muestre el identificador del volumen",
+      "Definir DependsOn en el recurso del volumen hacia la instancia",
+      "Definir un Parameter con el tamaño del volumen y NoEcho activado",
+      "Definir DeletionPolicy: Snapshot en el recurso del volumen"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "DeletionPolicy: Snapshot hace que CloudFormation tome una copia antes de borrar el volumen; sin ella, un volumen de EBS se elimina junto con la pila. DependsOn solo ordena la creación y el borrado. Un Output muestra un valor, y NoEcho oculta un parámetro en la consola. Ninguno de los tres conserva datos."
+  },
+  {
+    "id": "aws-091",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa debe desplegar las mismas reglas de seguridad en 40 cuentas y 3 regiones, y aplicarlas también a las cuentas que se creen después. ¿Qué opción requiere menos trabajo?",
+    "opciones": [
+      "Una plantilla ejecutada a mano en cada cuenta y cada región",
+      "Pilas anidadas dentro de una pila principal en la cuenta central",
+      "Un script de la CLI con las claves de administrador de cada cuenta",
+      "CloudFormation StackSets con despliegue automático en la organización"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "StackSets despliega una plantilla en muchas cuentas y regiones, y con AWS Organizations incluye las cuentas nuevas. Hacerlo a mano implica 120 despliegues. Las pilas anidadas viven en una sola cuenta y región. El script obliga a guardar claves de 40 cuentas y no cubre las futuras."
+  },
+  {
+    "id": "aws-092",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "basica",
+    "tipo": "vf",
+    "enunciado": "AWS cobra por transferir datos desde internet hacia Amazon S3 igual que por la salida de datos hacia internet.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: la entrada de datos desde internet no tiene cargo por transferencia, mientras que la salida hacia internet se paga a partir de cierto volumen mensual. Las solicitudes y el almacenamiento se cobran por separado."
+  },
+  {
+    "id": "aws-093",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué herramienta sirve para estimar el costo de una arquitectura antes de crearla?",
+    "opciones": [
+      "AWS Budgets",
+      "AWS Pricing Calculator",
+      "AWS Cost Explorer",
+      "AWS Trusted Advisor"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Pricing Calculator estima con los servicios que uno planea usar. Cost Explorer analiza el gasto que ya ocurrió y lo proyecta, Budgets avisa al acercarse a un monto y Trusted Advisor revisa recursos existentes."
+  },
+  {
+    "id": "aws-094",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un responsable quiere recibir un correo cuando el gasto previsto del mes supere los 500 dólares. ¿Qué configura?",
+    "opciones": [
+      "Un presupuesto en AWS Budgets",
+      "Un Savings Plan de 500 dólares",
+      "Una etiqueta de asignación de costos",
+      "Un filtro en AWS Cost Explorer"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "AWS Budgets envía alertas sobre el gasto real o previsto. Cost Explorer sirve para analizar, las etiquetas clasifican el gasto por proyecto o área, y un Savings Plan es un compromiso de consumo con descuento. Conviene recordar que el presupuesto avisa, pero no detiene los recursos por sí solo."
+  },
+  {
+    "id": "aws-095",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "En los planes de AWS Support vigentes desde 2026 para clientes nuevos, ¿cuál es el primero, de menor a mayor, que asigna un Technical Account Manager designado?",
+    "opciones": [
+      "Unified Operations",
+      "Enterprise Support",
+      "Business Support+",
+      "Basic Support"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El TAM designado aparece en Enterprise Support. Basic cubre cuenta y facturación. Business Support+ da acceso las 24 horas a ingenieros, sin TAM designado. Unified Operations también lo incluye, pero es un nivel superior. Los planes Developer, Business y Enterprise On-Ramp se retiran el 1 de enero de 2027."
+  },
+  {
+    "id": "aws-096",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "La factura de una empresa subió 40 %. Tiene 12 equipos en una sola cuenta, nadie sabe qué proyecto gasta más y hay varias instancias de prueba encendidas los fines de semana. ¿Qué plan ataca ambos problemas?",
+    "opciones": [
+      "Etiquetar recursos por proyecto, analizarlos en Cost Explorer y programar el apagado de las pruebas",
+      "Mover las instancias de prueba a otra región y comparar ambas facturas cada trimestre",
+      "Comprar Savings Plans por todo el gasto actual y revisar el resultado al cabo de un año",
+      "Pasar a un plan de soporte superior y pedir que AWS apague los recursos que no se usen"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Las etiquetas de asignación permiten ver el gasto por proyecto en Cost Explorer, y apagar las pruebas elimina horas sin uso. Comprometerse por el gasto actual fija el desperdicio. El soporte de AWS aconseja, pero no apaga recursos del cliente. Cambiar de región no aclara quién gasta ni reduce las horas."
+  },
+  {
+    "id": "aws-097",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estos es un pilar del AWS Well-Architected Framework?",
+    "opciones": [
+      "Innovación continua",
+      "Escalabilidad horizontal",
+      "Portabilidad",
+      "Sostenibilidad"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Los seis pilares son excelencia operativa, seguridad, fiabilidad, eficiencia del rendimiento, optimización de costos y sostenibilidad. La escalabilidad se trata dentro de otros pilares, y la portabilidad y la innovación no forman parte de la lista."
+  },
+  {
+    "id": "aws-098",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un equipo practica la recuperación ante fallas, escala de forma horizontal y reemplaza recursos dañados de manera automática. ¿Qué pilar está aplicando?",
+    "opciones": [
+      "Eficiencia del rendimiento",
+      "Fiabilidad",
+      "Excelencia operativa",
+      "Optimización de costos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La fiabilidad busca que la carga cumpla su función y se recupere de fallas, e incluye probar la recuperación y escalar en horizontal. La eficiencia del rendimiento elige bien los recursos, la excelencia operativa mejora procesos y operación, y la optimización de costos evita gastos sin valor."
+  },
+  {
+    "id": "aws-099",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una revisión Well-Architected encuentra tres hechos: los despliegues se hacen a mano por la noche, los datos de clientes no están cifrados y las instancias usan 5 % de CPU. ¿Qué dos acciones corresponden a los pilares de seguridad y optimización de costos?",
+    "opciones": [
+      "Automatizar los despliegues con una canalización",
+      "Reducir el tamaño de las instancias",
+      "Cifrar los datos con claves de AWS KMS",
+      "Duplicar las instancias en otra zona",
+      "Medir la latencia de cada página"
+    ],
+    "correctas": [
+      1,
+      2
+    ],
+    "explicacion": "Cifrar los datos pertenece a seguridad, y ajustar el tamaño de instancias casi ociosas a optimización de costos. Automatizar despliegues es excelencia operativa, duplicar en otra zona es fiabilidad y medir la latencia es eficiencia del rendimiento."
+  },
+  {
+    "id": "aws-100",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa usa instancias x86 de generación antigua, siempre encendidas, para un servicio web compatible con ARM y con tráfico bajo de noche. Quiere reducir costo y huella ambiental sin empeorar el servicio. ¿Qué cambio responde mejor a ambos pilares?",
+    "opciones": [
+      "Migrar a instancias x86 más grandes y mantener la misma cantidad",
+      "Comprar hosts dedicados y concentrar en ellos todos los servicios",
+      "Migrar a instancias Graviton y ajustar la cantidad según la demanda",
+      "Copiar el servicio en una segunda región y repartir los usuarios"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Graviton (ARM) rinde más por vatio y por dólar, y el autoescalado quita capacidad de noche, lo que favorece costos y sostenibilidad. Instancias más grandes con poco uso desperdician más. Una segunda región duplica recursos. Los hosts dedicados cuestan más y quedarían encendidos aunque sobren."
+  },
+  {
+    "id": "aws-101",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué modelo de servicio describe mejor a Amazon EC2?",
+    "opciones": [
+      "PaaS",
+      "SaaS",
+      "IaaS",
+      "Nube privada"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "En IaaS el proveedor entrega cómputo, red y almacenamiento, y el cliente administra el sistema operativo. PaaS ocultaría ese sistema, SaaS entregaría una aplicación terminada y la nube privada es un modelo de despliegue, no de servicio."
+  },
+  {
+    "id": "aws-102",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué característica de la nube permite aumentar recursos en un pico de ventas y reducirlos después?",
+    "opciones": [
+      "Portabilidad",
+      "Elasticidad",
+      "Trazabilidad",
+      "Durabilidad"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La elasticidad ajusta la capacidad a la demanda en ambos sentidos. La durabilidad trata de no perder datos, la portabilidad de mover sistemas entre entornos y la trazabilidad de registrar lo que ocurre."
+  },
+  {
+    "id": "aws-103",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un equipo migra su servidor de correo a EC2 sin cambiar nada de su configuración. ¿Cómo se llama esta estrategia de migración?",
+    "opciones": [
+      "Recomprar (repurchase)",
+      "Retirar (retire)",
+      "Refactorizar (refactor)",
+      "Rehospedar (rehost)"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Rehospedar mueve el sistema tal como está. Refactorizar rediseña la aplicación para la nube, recomprar la reemplaza por otro producto, normalmente SaaS, y retirar la apaga porque ya no se necesita."
+  },
+  {
+    "id": "aws-104",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Por qué un cliente pequeño obtiene en la nube precios que no lograría comprando sus propios servidores?",
+    "opciones": [
+      "Por el uso exclusivo de equipos de segunda mano",
+      "Por las economías de escala del proveedor",
+      "Por la ausencia de impuestos en la nube",
+      "Por los contratos obligatorios de tres años"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "AWS compra y opera a gran escala, reparte el costo entre muchos clientes y baja el precio unitario. No se exige contrato de tres años, los impuestos se aplican según el país y el proveedor no depende de equipos usados."
+  },
+  {
+    "id": "aws-105",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una universidad tiene un sistema antiguo que debe seguir en su sede por una licencia. Quiere usar servicios de AWS dentro de su propio centro de datos, con las mismas API y baja latencia hacia ese sistema. ¿Qué evalúa?",
+    "opciones": [
+      "AWS Outposts",
+      "Amazon CloudFront",
+      "AWS Elastic Beanstalk",
+      "AWS DataSync"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Outposts instala equipos administrados por AWS en la sede del cliente con las mismas API. DataSync copia datos entre la sede y AWS, CloudFront distribuye contenido y Elastic Beanstalk despliega aplicaciones en la región."
+  },
+  {
+    "id": "aws-106",
+    "curso": "aws",
+    "tema": "Modelos de nube y de servicio",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una empresa compara SaaS e IaaS para su sistema de planillas. No tiene área de TI y debe cumplir cambios tributarios cada año. ¿Qué dos argumentos favorecen SaaS?",
+    "opciones": [
+      "El proveedor actualiza la aplicación y sus reglas",
+      "No hay que administrar servidores ni parches",
+      "Se elige la versión exacta del sistema operativo",
+      "Se puede modificar el código fuente sin límites",
+      "Se elimina la responsabilidad sobre los datos cargados"
+    ],
+    "correctas": [
+      0,
+      1
+    ],
+    "explicacion": "En SaaS el proveedor mantiene la aplicación y la infraestructura. El cliente no recibe el código ni escoge el sistema operativo, que son rasgos más cercanos a IaaS, y sigue respondiendo por sus datos y accesos."
+  },
+  {
+    "id": "aws-107",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué relación hay entre una región y una zona de disponibilidad?",
+    "opciones": [
+      "Una zona agrupa los puntos de borde de varios países",
+      "Una zona de disponibilidad contiene varias regiones",
+      "Una región es una zona con más servidores instalados",
+      "Una región contiene varias zonas de disponibilidad"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Cada región es un área geográfica con varias zonas aisladas entre sí. La segunda opción invierte la relación, la cantidad de servidores no define una región y los puntos de borde son otra parte de la infraestructura."
+  },
+  {
+    "id": "aws-108",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué servicio de AWS traduce nombres de dominio en direcciones IP?",
+    "opciones": [
+      "Elastic Load Balancing",
+      "AWS Direct Connect",
+      "Amazon Route 53",
+      "Amazon CloudFront"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Route 53 es el servicio DNS de AWS. CloudFront distribuye contenido en caché, Direct Connect ofrece un enlace dedicado y Elastic Load Balancing reparte tráfico entre destinos."
+  },
+  {
+    "id": "aws-109",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una aplicación de videojuegos usa UDP y necesita dos IP fijas que lleven a los jugadores por la red de AWS hasta la región sana más cercana. ¿Qué servicio conviene?",
+    "opciones": [
+      "Amazon CloudFront",
+      "Amazon API Gateway",
+      "AWS Transit Gateway",
+      "AWS Global Accelerator"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Global Accelerator da IP estáticas anycast y admite TCP y UDP. CloudFront está orientado a contenido HTTP, Transit Gateway conecta redes VPC y API Gateway publica API HTTP y WebSocket."
+  },
+  {
+    "id": "aws-110",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve una AWS Local Zone?",
+    "opciones": [
+      "Para bloquear el tráfico que proviene de ciertos países o ciudades",
+      "Para acercar cómputo y almacenamiento a una ciudad lejos de la región",
+      "Para guardar copias de seguridad sin conexión a ninguna región de AWS",
+      "Para crear una región privada que no comparte cuenta con otros clientes"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Las Local Zones extienden una región hacia áreas metropolitanas para lograr latencias de pocos milisegundos. No son un servicio de copias ni una región privada, y el bloqueo por país se hace con AWS WAF o CloudFront."
+  },
+  {
+    "id": "aws-111",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una aplicación activa en Virginia y otra de respaldo en Oregón deben compartir un mismo dominio. Si Virginia deja de responder, los usuarios deben ir a Oregón sin intervención. ¿Qué se configura?",
+    "opciones": [
+      "Un Application Load Balancer con destinos registrados en las dos regiones",
+      "Enrutamiento ponderado en Route 53 con 50 % de peso para cada una de las regiones",
+      "Enrutamiento de conmutación por error en Route 53 con comprobación de estado",
+      "Una distribución de CloudFront con un único origen ubicado en Virginia"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La política de conmutación consulta el estado del sitio principal y devuelve el secundario si falla. Con pesos iguales, la mitad de los usuarios iría siempre a Oregón. Un Application Load Balancer es regional. Con un solo origen, CloudFront no tiene adónde cambiar."
+  },
+  {
+    "id": "aws-112",
+    "curso": "aws",
+    "tema": "Infraestructura global",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una fintech elegirá región para clientes de Perú y Chile. ¿Qué dos verificaciones debe hacer antes de decidir?",
+    "opciones": [
+      "Que los servicios que usará estén disponibles en esa región",
+      "Que la región tenga el mismo idioma en su consola",
+      "Que la región sea la primera que AWS creó en el mundo",
+      "Que la latencia medida desde ambos países sea aceptable",
+      "Que la región no comparta país con otro proveedor"
+    ],
+    "correctas": [
+      0,
+      3
+    ],
+    "explicacion": "No todos los servicios existen en todas las regiones, y la latencia se comprueba midiendo. La antigüedad, el idioma de la consola (que es configurable) y la presencia de otros proveedores no afectan a la aplicación."
+  },
+  {
+    "id": "aws-113",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Quién debe configurar las reglas de los grupos de seguridad de una VPC?",
+    "opciones": [
+      "El proveedor de internet",
+      "El cliente",
+      "El fabricante del servidor",
+      "AWS"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Los grupos de seguridad son parte de la seguridad en la nube, a cargo del cliente. AWS protege la infraestructura que los hace funcionar, pero no decide qué puertos se abren."
+  },
+  {
+    "id": "aws-114",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Al pasar de EC2 a AWS Lambda, ¿qué cambia en el reparto de responsabilidades?",
+    "opciones": [
+      "AWS asume también el sistema operativo y el entorno de ejecución",
+      "El cliente asume también la red física y la energía del edificio",
+      "El cliente deja de responder por los permisos de IAM que otorga",
+      "AWS asume también la lógica de negocio del código del cliente"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Con servicios más administrados, AWS cubre más capas. La red física siempre es de AWS. El código y los permisos siguen en manos del cliente en cualquier modelo."
+  },
+  {
+    "id": "aws-115",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué es un control compartido, en el que AWS y el cliente hacen cada uno su parte?",
+    "opciones": [
+      "La clasificación de los datos del cliente",
+      "La seguridad física de los edificios",
+      "El reemplazo de discos dañados",
+      "La gestión de parches"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "AWS parcha la infraestructura y el cliente su sistema operativo y sus aplicaciones. La seguridad física y los discos son solo de AWS, y la clasificación de datos es solo del cliente."
+  },
+  {
+    "id": "aws-116",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "Una empresa usa DynamoDB. ¿Qué dos tareas le corresponden a ella?",
+    "opciones": [
+      "Decidir si activa la recuperación a un momento dado",
+      "Cambiar los equipos de red que fallan",
+      "Definir qué roles pueden leer cada tabla",
+      "Replicar los datos entre los discos de la región",
+      "Instalar parches en los servidores de DynamoDB"
+    ],
+    "correctas": [
+      0,
+      2
+    ],
+    "explicacion": "El cliente controla el acceso y las opciones de respaldo. Los parches, la replicación interna y los equipos los maneja AWS por ser un servicio administrado."
+  },
+  {
+    "id": "aws-117",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un atacante entró a una instancia EC2 por una vulnerabilidad del sistema operativo publicada hace ocho meses. La gerencia quiere reclamar a AWS. ¿Cuál es la respuesta correcta?",
+    "opciones": [
+      "El parche era tarea de AWS; corresponde exigir un reembolso del mes completo",
+      "El parche era tarea de ambos; AWS debe pagar la mitad del daño causado",
+      "El parche era tarea del cliente; debe corregirlo y automatizar las actualizaciones",
+      "El parche era innecesario; bastaba con un grupo de seguridad para evitarlo"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "En EC2 el cliente administra el sistema operativo. Systems Manager Patch Manager permite programar los parches. AWS no actualiza instancias ajenas, y un grupo de seguridad no protege un servicio vulnerable que está expuesto a propósito."
+  },
+  {
+    "id": "aws-118",
+    "curso": "aws",
+    "tema": "Responsabilidad compartida",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una empresa guarda datos de salud en S3 y RDS. ¿Qué dos acciones demuestran que cumple su parte del modelo?",
+    "opciones": [
+      "Pedir a AWS que decida qué datos son confidenciales",
+      "Reemplazar los cables de red entre las zonas de la región",
+      "Revisar cada trimestre los permisos que tienen las identidades",
+      "Cifrar los datos con claves de KMS y controlar quién las usa",
+      "Inspeccionar los guardias de los centros de datos de AWS"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "Cifrado, claves y permisos son decisiones del cliente. Los guardias y los cables son de AWS, y la clasificación de los datos no se puede delegar en el proveedor."
+  },
+  {
+    "id": "aws-119",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es una política de IAM?",
+    "opciones": [
+      "Un contrato de soporte entre el cliente y AWS",
+      "Una clave con la que se firma cada solicitud a la API",
+      "Una lista de empleados con sus correos y teléfonos",
+      "Un documento que define acciones permitidas o denegadas"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Las políticas, escritas en JSON, indican efectos, acciones y recursos. La lista de empleados es información de personal, la clave que firma solicitudes es una clave de acceso y el contrato no forma parte de IAM."
+  },
+  {
+    "id": "aws-120",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué permisos tiene un usuario de IAM recién creado, sin políticas ni grupos?",
+    "opciones": [
+      "Los mismos que el usuario raíz",
+      "Solo lectura en toda la cuenta",
+      "Ninguno",
+      "Solo los servicios gratuitos"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "IAM deniega todo lo que no se ha permitido de forma explícita. No existe un permiso de lectura predeterminado, el usuario raíz es una identidad aparte y los servicios gratuitos también requieren autorización."
+  },
+  {
+    "id": "aws-121",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una aplicación móvil necesita que sus clientes se registren con correo o con Google. ¿Qué servicio de AWS conviene?",
+    "opciones": [
+      "AWS IAM Identity Center",
+      "Amazon Cognito",
+      "AWS Artifact",
+      "AWS Directory Service"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Cognito administra el registro y el inicio de sesión de los usuarios de una aplicación. IAM Identity Center es para los empleados que acceden a cuentas de AWS, Directory Service ofrece Active Directory y Artifact entrega informes de cumplimiento."
+  },
+  {
+    "id": "aws-122",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Dónde se debe guardar la contraseña de una base de datos que usa una función de Lambda y que debe rotarse cada mes?",
+    "opciones": [
+      "En AWS Secrets Manager",
+      "En el código fuente de la función",
+      "En un archivo público de S3",
+      "En una etiqueta del recurso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Secrets Manager cifra el secreto, controla el acceso con IAM y puede rotarlo de forma automática. El código, las etiquetas y un archivo público lo dejan a la vista y complican el cambio."
+  },
+  {
+    "id": "aws-123",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué herramienta de AWS ayuda a encontrar recursos compartidos con cuentas externas y permisos que nadie usa?",
+    "opciones": [
+      "Amazon GuardDuty",
+      "Amazon Macie",
+      "IAM Access Analyzer",
+      "AWS Shield"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Access Analyzer detecta acceso externo y acceso sin uso. GuardDuty busca actividad maliciosa, Shield protege contra ataques DDoS y Macie descubre datos sensibles en S3."
+  },
+  {
+    "id": "aws-124",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa tiene 400 proyectos, y cada desarrollador solo debe manejar las instancias de su proyecto. No quiere escribir 400 políticas. ¿Qué enfoque conviene?",
+    "opciones": [
+      "Un usuario de IAM por proyecto cuya contraseña comparte todo el equipo",
+      "Una política por proyecto adjunta a cada desarrollador de forma manual",
+      "Una política que compare la etiqueta del recurso con la del usuario",
+      "Una política con acceso total y una revisión de CloudTrail cada fin de mes"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El control de acceso por atributos (ABAC) permite una sola política que exige etiquetas iguales. Las políticas por proyecto no escalan. El acceso total solo detecta abusos tarde, y un usuario compartido impide saber quién actuó."
+  },
+  {
+    "id": "aws-125",
+    "curso": "aws",
+    "tema": "IAM",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Se filtró en internet la clave de acceso de un usuario de IAM. ¿Qué dos acciones van primero?",
+    "opciones": [
+      "Borrar los registros para cerrar el incidente",
+      "Revisar en CloudTrail qué se hizo con ella",
+      "Cambiar el nombre del usuario de IAM",
+      "Esperar la factura para ver si hubo abuso",
+      "Desactivar la clave expuesta"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "Desactivar la clave corta el acceso, y CloudTrail muestra el alcance. Cambiar el nombre no invalida la clave, esperar da tiempo al atacante y borrar registros elimina la evidencia."
+  },
+  {
+    "id": "aws-126",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve un par de claves (key pair) en EC2?",
+    "opciones": [
+      "Para cifrar los volúmenes de EBS de la instancia",
+      "Para aumentar el número de vCPU de la instancia",
+      "Para conectarse de forma segura a la instancia por SSH",
+      "Para reservar la capacidad de la instancia por un año"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El par de claves autentica la conexión a la instancia. El cifrado de volúmenes usa claves de KMS, las vCPU dependen del tipo de instancia y la reserva de capacidad es una opción de compra o de configuración."
+  },
+  {
+    "id": "aws-127",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "basica",
+    "tipo": "vf",
+    "enunciado": "Una dirección IP elástica permanece asociada a la cuenta hasta que se libera, aunque la instancia se detenga.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: la IP elástica es estática y pertenece a la cuenta hasta liberarla, por lo que se puede pasar a otra instancia. La IP pública automática, en cambio, se pierde al detener la instancia."
+  },
+  {
+    "id": "aws-128",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Para qué se usan los datos de usuario (user data) al lanzar una instancia?",
+    "opciones": [
+      "Para registrar el nombre y el correo del dueño de la cuenta de AWS",
+      "Para guardar los archivos personales del administrador del servidor",
+      "Para definir las reglas de entrada del grupo de seguridad",
+      "Para ejecutar un script de configuración en el primer arranque"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El script instala paquetes o configura servicios al iniciar por primera vez. No es un espacio de archivos, no guarda datos de la cuenta y no define reglas de red."
+  },
+  {
+    "id": "aws-129",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una carga de cómputo de alto rendimiento necesita la menor latencia posible entre sus instancias. ¿Qué grupo de ubicación elige?",
+    "opciones": [
+      "Por dispersión",
+      "Por regiones",
+      "Por particiones",
+      "En clúster"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El grupo en clúster junta las instancias dentro de una zona para bajar la latencia. La dispersión las separa en equipos distintos, las particiones aíslan grupos de bastidores y no existe un grupo por regiones."
+  },
+  {
+    "id": "aws-130",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un servidor de pruebas con tipo t3 se vuelve lento tras horas de CPU alta. ¿Qué explica el comportamiento?",
+    "opciones": [
+      "Agotó sus créditos de CPU y volvió a su nivel base",
+      "Superó el número de usuarios que permite su licencia",
+      "Agotó su espacio en disco y empezó a comprimir datos",
+      "Superó el tiempo máximo de ejecución de una instancia"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Las instancias T acumulan créditos y los gastan en los picos. Al agotarlos, en modo estándar bajan a la base. EC2 no comprime el disco por su cuenta, no limita usuarios y no tiene un tiempo máximo de ejecución."
+  },
+  {
+    "id": "aws-131",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un clúster de Spark usa 100 nodos de tareas durante 5 horas cada noche. Si se pierde un nodo, la tarea se repite. Se quiere bajar el costo y reducir las interrupciones masivas. ¿Qué conviene?",
+    "opciones": [
+      "Instancias Spot de un solo tipo en una sola zona",
+      "Instancias reservadas por tres años para los 100 nodos",
+      "Instancias Spot repartidas en varios tipos y zonas",
+      "Instancias bajo demanda de un solo tipo en varias zonas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Diversificar tipos y zonas reduce la probabilidad de perder muchos nodos a la vez y mantiene el descuento. Un único grupo de capacidad concentra el riesgo. Bajo demanda cuesta más, y reservar por tres años paga 24 horas para usar 5."
+  },
+  {
+    "id": "aws-132",
+    "curso": "aws",
+    "tema": "EC2",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una aplicación heredada en una sola EC2 guarda archivos en su disco local. La empresa quiere que sobreviva a la caída de una zona. ¿Qué dos cambios se necesitan?",
+    "opciones": [
+      "Agregar una segunda interfaz de red a la instancia actual",
+      "Cambiar la instancia por una de mayor tamaño en la misma zona",
+      "Ejecutar varias instancias en distintas zonas detrás de un balanceador",
+      "Activar el monitoreo detallado y crear una alarma de CPU",
+      "Mover los archivos a un almacenamiento compartido como EFS o S3"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "Sin estado local, varias instancias pueden atender desde zonas distintas. Una instancia más grande sigue en una zona. La alarma avisa, pero no mantiene el servicio, y otra interfaz de red no da redundancia de zona."
+  },
+  {
+    "id": "aws-133",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué debe entregar un desarrollador para usar AWS Lambda?",
+    "opciones": [
+      "El código de la función y su configuración",
+      "Una red privada con balanceador de carga",
+      "Un contrato por la capacidad máxima esperada",
+      "Un servidor con el sistema operativo instalado"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Lambda ejecuta el código y administra los servidores. No pide un servidor propio ni un contrato de capacidad, y la red privada solo se configura si la función debe llegar a recursos de una VPC."
+  },
+  {
+    "id": "aws-134",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una función de Lambda debe leer una base RDS que está en subredes privadas. ¿Qué se configura?",
+    "opciones": [
+      "El acceso de la función a la VPC, con subredes y grupo de seguridad",
+      "Una copia de la base dentro del paquete de despliegue de la función",
+      "Una IP pública en la base para que la función la encuentre por internet",
+      "Un bucket de S3 que haga de puente entre la función y la base"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Al conectarla a la VPC, la función llega a la base por la red privada. La IP pública expone los datos, una copia en el paquete queda desactualizada y S3 no transmite consultas SQL."
+  },
+  {
+    "id": "aws-135",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué límite tiene la memoria de una función de Lambda con la configuración estándar?",
+    "opciones": [
+      "128 GB",
+      "10 240 MB",
+      "512 MB",
+      "3 008 MB"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La memoria se configura entre 128 MB y 10 240 MB. El valor 512 MB es el mínimo de almacenamiento en /tmp, 3 008 MB fue un límite antiguo y 128 GB solo se alcanza con instancias EC2."
+  },
+  {
+    "id": "aws-136",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Con AWS Step Functions se pueden coordinar varias funciones de Lambda con reintentos y bifurcaciones.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: Step Functions define un flujo de estados que llama a funciones y a otros servicios, maneja errores y guarda el avance. Así se evita escribir esa lógica dentro de cada función."
+  },
+  {
+    "id": "aws-137",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una función asincrónica falla con 1 de cada 1 000 eventos por datos mal formados. Tras los reintentos, esos eventos se pierden sin rastro. ¿Qué se agrega para revisarlos después?",
+    "opciones": [
+      "Un aumento de la memoria para procesar más rápido cada evento",
+      "Un destino de error o una cola de mensajes fallidos en SQS",
+      "Un aumento del tiempo de espera hasta el máximo permitido",
+      "Un bucle infinito de reintentos dentro del código de la función"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La cola de mensajes fallidos o el destino de error conserva los eventos que no se pudieron procesar. El tiempo y la memoria no arreglan datos mal formados, y reintentar sin fin gasta dinero con el mismo resultado."
+  },
+  {
+    "id": "aws-138",
+    "curso": "aws",
+    "tema": "Lambda",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una función abre una conexión a la base en cada invocación y tarda 900 ms, de los cuales 700 son de conexión. ¿Qué dos cambios reducen ese tiempo?",
+    "opciones": [
+      "Cerrar y abrir la conexión dos veces por invocación",
+      "Crear la conexión fuera del manejador para reutilizarla",
+      "Registrar cada consulta en un archivo dentro de /tmp",
+      "Dividir la función en dos que se llamen entre sí",
+      "Usar Amazon RDS Proxy para compartir conexiones"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "El código fuera del manejador se conserva entre invocaciones del mismo entorno, y RDS Proxy mantiene un grupo de conexiones. Abrir dos veces duplica el costo, registrar no acelera y dos funciones suman otra llamada."
+  },
+  {
+    "id": "aws-139",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué incluye una imagen de contenedor?",
+    "opciones": [
+      "Una copia de los datos de todos los clientes",
+      "Una fotografía de la pantalla del servidor",
+      "Un sistema operativo completo con su propio kernel",
+      "La aplicación con sus dependencias"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La imagen empaqueta código, bibliotecas y configuración. El contenedor comparte el kernel del host, a diferencia de una máquina virtual. No es una captura de pantalla, y los datos se guardan fuera de la imagen."
+  },
+  {
+    "id": "aws-140",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué diferencia a un contenedor de una máquina virtual?",
+    "opciones": [
+      "Comparte el kernel del host y arranca en segundos",
+      "Incluye su propio kernel y tarda minutos en arrancar",
+      "Necesita un servidor físico dedicado a cada aplicación",
+      "Solo puede ejecutarse en servidores con Windows"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El contenedor aísla procesos sobre un mismo kernel, por lo que es liviano. Tener kernel propio es rasgo de la máquina virtual. Funciona en Linux y en Windows, y un host aloja muchos contenedores."
+  },
+  {
+    "id": "aws-141",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "En Amazon ECS, ¿qué describe una definición de tarea?",
+    "opciones": [
+      "El calendario de vacaciones del equipo de soporte",
+      "La imagen, los recursos y los puertos del contenedor",
+      "El precio por hora que se pagará por cada región",
+      "La lista de usuarios que pueden iniciar sesión"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La definición de tarea es la plantilla de ejecución: imagen, CPU, memoria, puertos, variables y roles. Los usuarios se manejan con IAM y los precios los publica AWS."
+  },
+  {
+    "id": "aws-142",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué función cumple un servicio (service) de ECS?",
+    "opciones": [
+      "Guardar las versiones de las imágenes de contenedor",
+      "Mantener en ejecución la cantidad deseada de tareas",
+      "Cobrar las tareas a la tarjeta de cada usuario",
+      "Convertir una máquina virtual en un contenedor"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El servicio reemplaza las tareas que fallan, las registra en el balanceador y permite el autoescalado. Las imágenes se guardan en ECR, la conversión de máquinas es otro proceso y ECS no cobra a usuarios finales."
+  },
+  {
+    "id": "aws-143",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Al publicar una versión nueva de un servicio en ECS, la aplicación falló y hubo 25 minutos de caída. ¿Qué estrategia reduce el impacto en el próximo despliegue?",
+    "opciones": [
+      "Publicación de la imagen con la misma etiqueta para reemplazar la anterior",
+      "Eliminación del servicio actual antes de crear el que usa la versión nueva",
+      "Despliegue de todas las tareas a la vez durante la hora de mayor tráfico",
+      "Despliegue azul/verde con comprobaciones de estado y reversión automática"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "En azul/verde la versión nueva se prueba junto a la actual y se vuelve atrás si falla. Cambiar todo a la vez o eliminar primero deja sin servicio a los usuarios. Reutilizar la etiqueta impide saber qué versión corre y dificulta la reversión."
+  },
+  {
+    "id": "aws-144",
+    "curso": "aws",
+    "tema": "Contenedores",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un análisis de las imágenes en ECR encuentra vulnerabilidades graves en la imagen base. ¿Qué dos medidas corresponden?",
+    "opciones": [
+      "Cambiar el nombre del repositorio donde están las imágenes",
+      "Aumentar la memoria de las tareas que usan esas imágenes",
+      "Reconstruir las imágenes con una base actualizada y redesplegar",
+      "Entrar a cada contenedor en ejecución y parcharlo a mano",
+      "Analizar cada imagen de forma automática antes de desplegarla"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "La corrección va en la imagen, y el análisis previo evita repetir el problema. El nombre y la memoria no eliminan fallas. Un parche manual se pierde al reemplazar el contenedor."
+  },
+  {
+    "id": "aws-145",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué característica debe tener el nombre de un bucket de uso general de S3 creado en el espacio de nombres global?",
+    "opciones": [
+      "Contener mayúsculas y al menos un símbolo",
+      "Cambiar cada vez que se sube un objeto",
+      "Ser igual al número de la cuenta de AWS",
+      "Ser único entre todas las cuentas de AWS"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Ese espacio de nombres es compartido, así que dos cuentas no pueden usar el mismo nombre. El número de cuenta no es obligatorio, las mayúsculas no están permitidas y el nombre no cambia después de crear el bucket."
+  },
+  {
+    "id": "aws-146",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un cliente sin cuenta de AWS debe descargar un archivo privado durante la próxima hora. ¿Qué se le entrega?",
+    "opciones": [
+      "Una URL prefirmada con vencimiento de una hora",
+      "Una copia del archivo en un volumen de EBS",
+      "Una clave de acceso con permiso de administrador",
+      "Una política que haga público todo el bucket"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La URL prefirmada da acceso temporal a un objeto concreto. La clave de administrador y el bucket público abren mucho más de lo necesario, y un volumen de EBS no se puede descargar por un enlace."
+  },
+  {
+    "id": "aws-147",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Usuarios de todo el mundo suben videos de varios GB a un bucket en una sola región, y las subidas lejanas son lentas. ¿Qué función ayuda?",
+    "opciones": [
+      "S3 Object Lock",
+      "S3 Transfer Acceleration",
+      "S3 Inventory",
+      "S3 Storage Lens"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Transfer Acceleration recibe los datos en la ubicación de borde más cercana y los lleva por la red de AWS. Object Lock impide borrar, Storage Lens analiza el uso e Inventory lista objetos."
+  },
+  {
+    "id": "aws-148",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué recomienda AWS para subir un objeto de 20 GB a S3?",
+    "opciones": [
+      "Un único envío PUT",
+      "Un correo con el archivo adjunto",
+      "La carga multiparte",
+      "La consola desde un celular"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La carga multiparte divide el objeto, sube partes en paralelo y reintenta solo las que fallan. Un único PUT admite hasta 5 GB. La consola en un celular no es práctica, y S3 no recibe archivos por correo."
+  },
+  {
+    "id": "aws-149",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa necesita una copia automática de sus objetos en otra región por norma legal. Los objetos que ya existían también deben copiarse. ¿Qué configura?",
+    "opciones": [
+      "Replicación entre regiones, que por sí sola copia también lo existente",
+      "Replicación entre regiones y Batch Replication para lo existente",
+      "Transfer Acceleration y una distribución de CloudFront por región",
+      "Control de versiones y una regla de ciclo de vida hacia Glacier"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La regla de replicación actúa sobre los objetos nuevos, y S3 Batch Replication procesa los anteriores. El control de versiones es un requisito, pero no copia a otra región. Transfer Acceleration y CloudFront mejoran la velocidad, no guardan copias."
+  },
+  {
+    "id": "aws-150",
+    "curso": "aws",
+    "tema": "S3 y sus clases",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un bucket de 300 TB duplicó su costo. Se descubren muchas versiones antiguas y cargas multiparte sin terminar. ¿Qué dos reglas de ciclo de vida ayudan?",
+    "opciones": [
+      "Pasar todos los objetos a S3 Standard cada semana",
+      "Duplicar los objetos pequeños en otra región",
+      "Cancelar las cargas multiparte incompletas",
+      "Expirar las versiones no actuales después de cierto plazo",
+      "Activar el control de versiones en un segundo bucket"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "Las versiones antiguas y las partes incompletas se cobran aunque no se vean en la lista normal. Pasar todo a Standard no ahorra, y las otras dos opciones aumentan el almacenamiento."
+  },
+  {
+    "id": "aws-151",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿A qué tipo de almacenamiento corresponde Amazon EFS?",
+    "opciones": [
+      "De objetos",
+      "De bloques",
+      "De cinta",
+      "De archivos"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "EFS ofrece un sistema de archivos NFS para varias instancias Linux. El de objetos es S3, el de bloques es EBS y las clases Glacier de S3 cubren el archivo de largo plazo."
+  },
+  {
+    "id": "aws-152",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una empresa necesita carpetas compartidas para servidores Windows con protocolo SMB y Active Directory. ¿Qué servicio conviene?",
+    "opciones": [
+      "Amazon EBS con un volumen por servidor",
+      "Amazon FSx for Windows File Server",
+      "Amazon EFS con destinos de montaje",
+      "Amazon S3 con un bucket por carpeta"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "FSx for Windows ofrece SMB e integración con Active Directory. EFS usa NFS y está pensado para Linux, los volúmenes de EBS no son carpetas compartidas y S3 no habla SMB."
+  },
+  {
+    "id": "aws-153",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un volumen guarda registros que se leen de forma secuencial y en grandes cantidades. No será disco de arranque y debe ser barato. ¿Qué tipo conviene?",
+    "opciones": [
+      "io2 (SSD de IOPS aprovisionadas)",
+      "gp2 (SSD de uso general)",
+      "st1 (HDD optimizado para rendimiento)",
+      "gp3 (SSD de uso general)"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El tipo st1 cuesta poco y rinde bien en lecturas secuenciales. Los SSD destacan en operaciones pequeñas y aleatorias y cuestan más. Un volumen st1 no puede ser de arranque, pero aquí no se necesita."
+  },
+  {
+    "id": "aws-154",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Cómo se mueve el contenido de un volumen de EBS a otra región?",
+    "opciones": [
+      "Se activa Multi-Attach entre ambas regiones",
+      "Se cambia la región en las propiedades del volumen",
+      "Se conecta el volumen a una instancia de la otra región",
+      "Se crea un snapshot, se copia a la región y se restaura"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La copia del snapshot es el camino para llevar datos a otra región. La región de un volumen no se puede editar, un volumen solo se conecta a instancias de su zona y Multi-Attach también funciona dentro de una zona."
+  },
+  {
+    "id": "aws-155",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa tiene 40 TB en EFS. El 90 % de los archivos no se abre hace meses, pero debe seguir accesible en la misma ruta. ¿Cómo reduce el costo sin cambiar la aplicación?",
+    "opciones": [
+      "Copia los archivos a volúmenes io2 y elimina el sistema EFS",
+      "Reduce a la mitad el número de destinos de montaje de EFS",
+      "Activa la administración del ciclo de vida hacia Infrequent Access",
+      "Pasa los archivos antiguos a un bucket y cambia las rutas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "EFS mueve los archivos sin uso a clases más baratas y la ruta no cambia. Llevarlos a S3 obliga a modificar la aplicación. Los destinos de montaje no definen el costo de almacenamiento, e io2 es más caro."
+  },
+  {
+    "id": "aws-156",
+    "curso": "aws",
+    "tema": "EBS y EFS",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Se exige que los volúmenes de EBS estén cifrados y que exista un respaldo diario por 35 días, sin depender de una persona. ¿Qué dos configuraciones cumplen?",
+    "opciones": [
+      "Guardar una copia de la clave dentro del mismo volumen",
+      "Pedir a cada usuario que marque la casilla de cifrado",
+      "Programar las copias con AWS Backup o Data Lifecycle Manager",
+      "Activar el cifrado de EBS por defecto en la región",
+      "Crear un snapshot manual el primer día de cada mes"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "El cifrado por defecto cubre todo volumen nuevo, y las políticas crean y vencen los respaldos. Depender de una casilla o de un proceso manual falla con el tiempo, y una copia mensual no es diaria. La clave debe estar en KMS."
+  },
+  {
+    "id": "aws-157",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es una VPC?",
+    "opciones": [
+      "Un cable dedicado entre una oficina y AWS",
+      "Una red virtual aislada dentro de AWS",
+      "Un contrato de soporte para redes privadas",
+      "Un servidor virtual con varios procesadores"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "En la VPC el cliente define rangos de IP, subredes y rutas. El servidor virtual es una instancia EC2, el soporte es un plan aparte y el enlace dedicado es Direct Connect."
+  },
+  {
+    "id": "aws-158",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve un NAT Gateway público?",
+    "opciones": [
+      "Para que el tráfico entre regiones viaje cifrado por una VPN",
+      "Para que las instancias privadas inicien conexiones a internet",
+      "Para que dos VPC con rangos iguales compartan sus direcciones",
+      "Para que cualquier usuario de internet entre a las instancias privadas"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El NAT Gateway permite la salida y bloquea las conexiones iniciadas desde fuera. No da acceso de entrada, no une VPC por sí mismo ni crea una VPN."
+  },
+  {
+    "id": "aws-159",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un equipo quiere conectar dos VPC, pero ambas usan 10.0.0.0/16. ¿Qué problema encuentra al crear un emparejamiento (peering)?",
+    "opciones": [
+      "Los rangos privados no se pueden usar dentro de una VPC",
+      "Los rangos se superponen y el peering no se puede establecer",
+      "El peering exige que ambas VPC tengan el mismo rango",
+      "El peering solo funciona entre VPC de la misma cuenta"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El peering requiere rangos que no se solapen, porque el enrutamiento sería ambiguo. Los rangos privados son los habituales en una VPC. También se puede hacer peering entre cuentas y regiones."
+  },
+  {
+    "id": "aws-160",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "Un servidor web no responde desde internet. ¿Qué dos elementos de red conviene revisar?",
+    "opciones": [
+      "La ruta de la subred hacia el Internet Gateway",
+      "El nombre que tiene la etiqueta de la instancia",
+      "El tamaño del volumen de EBS conectado al servidor",
+      "El plan de soporte contratado en la cuenta",
+      "La regla de entrada del grupo de seguridad para el puerto 443"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "Sin la regla o sin la ruta, el tráfico no llega. El tamaño del disco, la etiqueta y el plan de soporte no intervienen en la conexión."
+  },
+  {
+    "id": "aws-161",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa debe llamar a una API de un socio alojada en otra VPC, sin exponerla a internet ni unir ambas redes, cuyos rangos de IP se superponen. ¿Qué solución cumple?",
+    "opciones": [
+      "Un NAT Gateway en cada VPC con filtros por dirección IP",
+      "Emparejamiento de VPC con rutas en ambos sentidos",
+      "Transit Gateway con las dos VPC en una misma tabla",
+      "AWS PrivateLink con un punto de enlace de interfaz"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "PrivateLink expone solo el servicio mediante una interfaz privada y funciona aunque los rangos se repitan. El peering y Transit Gateway enrutan redes completas y fallan con rangos superpuestos. El NAT Gateway saldría por internet."
+  },
+  {
+    "id": "aws-162",
+    "curso": "aws",
+    "tema": "VPC",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Seguridad pide saber qué direcciones intentaron conectarse a una subred y bloquear en toda ella un rango malicioso. ¿Qué dos herramientas usa?",
+    "opciones": [
+      "Los registros de flujo de la VPC",
+      "El historial de facturación de la cuenta",
+      "Una etiqueta que diga «bloqueado» en la subred",
+      "Una regla de denegación en la ACL de red",
+      "Una regla de denegación en el grupo de seguridad"
+    ],
+    "correctas": [
+      0,
+      3
+    ],
+    "explicacion": "Los registros de flujo muestran el tráfico aceptado y rechazado, y la ACL puede denegar un rango en toda la subred. Los grupos de seguridad solo permiten, y la facturación y las etiquetas no filtran nada."
+  },
+  {
+    "id": "aws-163",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estos motores está disponible en Amazon RDS?",
+    "opciones": [
+      "Cassandra",
+      "MongoDB",
+      "Redis",
+      "PostgreSQL"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "RDS ofrece motores relacionales como PostgreSQL, MySQL, MariaDB, Oracle, SQL Server y Db2. Para cargas compatibles con MongoDB existe DocumentDB, para Redis ElastiCache y para Cassandra Amazon Keyspaces."
+  },
+  {
+    "id": "aws-164",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un desarrollador borró por error una tabla de RDS a las 10:14. Las copias automáticas están activas. ¿Cómo recupera los datos?",
+    "opciones": [
+      "Promueve la instancia en espera, que conserva aún la tabla",
+      "Restaura a las 10:13 en una instancia nueva y copia la tabla",
+      "Deshace el borrado desde el historial de la consola de AWS",
+      "Reinicia la instancia para volver al estado de la mañana"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La restauración a un momento dado crea una instancia nueva con los datos previos al error. La consola no deshace sentencias SQL. La instancia en espera replica también el borrado, y reiniciar no revierte cambios."
+  },
+  {
+    "id": "aws-165",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué diferencia principal hay entre una réplica de lectura de RDS y la instancia en espera de un despliegue Multi-AZ de instancia?",
+    "opciones": [
+      "La réplica usa otro motor; la de espera usa una versión más antigua",
+      "La réplica guarda copias en S3; la de espera guarda copias en Glacier",
+      "La réplica solo asume si falla la principal; la de espera atiende lecturas",
+      "La réplica atiende lecturas; la de espera solo asume si falla la principal"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La réplica de lectura escala consultas y suele ser asincrónica. La instancia en espera da alta disponibilidad con replicación sincrónica. La segunda opción invierte los papeles, y ninguna de las dos es un respaldo en S3 ni cambia de motor."
+  },
+  {
+    "id": "aws-166",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un área de pruebas usa una base RDS solo en horario laboral. ¿Qué acción baja el costo sin perder los datos?",
+    "opciones": [
+      "Activar Multi-AZ para repartir el consumo",
+      "Detener la instancia fuera del horario de uso",
+      "Eliminar la instancia cada noche sin snapshot",
+      "Crear tres réplicas de lectura por cada día"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Al detenerla no se paga cómputo, aunque sí almacenamiento, y RDS la vuelve a iniciar si pasan siete días. Eliminar sin snapshot pierde los datos. Multi-AZ y las réplicas suman costo."
+  },
+  {
+    "id": "aws-167",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una base Aurora de una app nueva pasa horas sin uso y luego recibe picos impredecibles. El equipo no quiere elegir tamaño de instancia. ¿Qué opción conviene?",
+    "opciones": [
+      "Aurora Serverless v2",
+      "Aurora aprovisionada con la instancia más grande",
+      "Aurora con 15 réplicas de lectura siempre activas",
+      "Aurora Global Database en tres regiones del mundo"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Aurora Serverless v2 ajusta la capacidad a la demanda y cobra por lo que usa. La instancia más grande y las 15 réplicas se pagan aunque nadie las use. Global Database atiende recuperación y lecturas entre regiones, no el dimensionamiento."
+  },
+  {
+    "id": "aws-168",
+    "curso": "aws",
+    "tema": "RDS",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una actualización mayor de MySQL en RDS no debe detener la tienda más de un par de minutos y debe poder probarse antes. ¿Qué dos acciones ayudan?",
+    "opciones": [
+      "Probar la aplicación contra el entorno verde antes del cambio",
+      "Actualizar la instancia de producción un lunes al mediodía",
+      "Borrar los índices grandes para que la versión sea compatible",
+      "Crear un despliegue azul/verde con la versión nueva",
+      "Desactivar las copias automáticas para acelerar el proceso"
+    ],
+    "correctas": [
+      0,
+      3
+    ],
+    "explicacion": "El entorno verde se mantiene sincronizado y permite probar, y el cambio final tarda poco. Actualizar producción en hora de uso arriesga la venta. Quitar las copias elimina la salida de emergencia, y borrar índices degrada las consultas."
+  },
+  {
+    "id": "aws-169",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué identifica de forma única un elemento en una tabla de DynamoDB con clave compuesta?",
+    "opciones": [
+      "El nombre de la tabla junto con el nombre de la región",
+      "La fecha de creación junto con el tamaño del elemento",
+      "El número de fila que asigna la consola al mostrarlo",
+      "La clave de partición junto con la clave de ordenación"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La clave primaria compuesta une partición y ordenación. DynamoDB no numera filas, el nombre de la tabla es igual para todos los elementos y la fecha con el tamaño puede repetirse."
+  },
+  {
+    "id": "aws-170",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué modo de capacidad de DynamoDB cobra por solicitud sin planificar el tráfico?",
+    "opciones": [
+      "Dedicado",
+      "Bajo demanda",
+      "Aprovisionado",
+      "Reservado"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El modo bajo demanda se adapta al tráfico y cobra por lectura y escritura. En el aprovisionado se define la capacidad, la reserva es un descuento sobre él y no existe un modo dedicado."
+  },
+  {
+    "id": "aws-171",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una tabla guarda códigos de verificación que vencen a los 10 minutos. ¿Cómo se eliminan sin costo de escritura ni tareas programadas?",
+    "opciones": [
+      "Con un índice secundario global por código",
+      "Con una copia de seguridad y su restauración",
+      "Con un Scan cada minuto que los borre",
+      "Con un atributo de tiempo de vida (TTL)"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "TTL borra los elementos vencidos sin consumir capacidad de escritura, aunque el borrado puede tardar, así que la aplicación debe comprobar la fecha. El Scan cuesta lecturas y escrituras. Un índice y una copia no eliminan nada."
+  },
+  {
+    "id": "aws-172",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué permite DynamoDB Streams?",
+    "opciones": [
+      "Consultar una tabla con uniones entre varias tablas",
+      "Reaccionar a los cambios de los elementos, por ejemplo con Lambda",
+      "Reproducir video en vivo desde los atributos de un elemento",
+      "Aumentar el tamaño máximo de un elemento a varios GB"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Streams registra inserciones, cambios y eliminaciones durante 24 horas, y Lambda puede procesarlos. No transmite video, no agrega uniones y no cambia el límite de 400 KB por elemento."
+  },
+  {
+    "id": "aws-173",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Al comprar la última entrada de un concierto, dos usuarios la obtienen a la vez. El código lee el stock, resta uno y guarda. ¿Qué corrige el error?",
+    "opciones": [
+      "Un índice secundario global ordenado por cantidad de stock",
+      "Una lectura de consistencia fuerte antes de cada guardado",
+      "Una escritura condicional que exija stock mayor que cero",
+      "Una espera de un segundo entre la lectura y el guardado"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La condición se evalúa junto con la escritura, de forma atómica, y la segunda compra falla. Aun con lectura fuerte, dos procesos pueden leer lo mismo antes de guardar. La espera no lo evita, y los índices globales son de consistencia eventual."
+  },
+  {
+    "id": "aws-174",
+    "curso": "aws",
+    "tema": "DynamoDB",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una app de noticias lee millones de veces los mismos 200 artículos de una tabla, con picos de latencia. ¿Qué dos opciones reducen las lecturas a la tabla?",
+    "opciones": [
+      "Crear una tabla nueva por cada artículo publicado",
+      "Guardar las respuestas en caché con CloudFront",
+      "Poner DynamoDB Accelerator (DAX) delante de la tabla",
+      "Usar lecturas de consistencia fuerte en cada solicitud",
+      "Reemplazar las consultas por Scan de la tabla completa"
+    ],
+    "correctas": [
+      1,
+      2
+    ],
+    "explicacion": "DAX y CloudFront sirven contenido repetido desde caché. El Scan lee de más, la consistencia fuerte consume el doble de capacidad que la eventual y una tabla por artículo complica la operación sin quitar lecturas."
+  },
+  {
+    "id": "aws-175",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tres valores definen el tamaño de un grupo de Auto Scaling?",
+    "opciones": [
+      "Entrada, salida y latencia",
+      "Región, zona y subred",
+      "Lectura, escritura y red",
+      "Mínimo, deseado y máximo"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El grupo mantiene la capacidad deseada dentro del mínimo y el máximo. La latencia es una métrica, la ubicación se define con subredes y las operaciones de lectura y escritura corresponden al almacenamiento."
+  },
+  {
+    "id": "aws-176",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un servicio financiero necesita una IP estática por zona y millones de conexiones TCP con latencia muy baja. ¿Qué balanceador elige?",
+    "opciones": [
+      "Application Load Balancer",
+      "Network Load Balancer",
+      "Gateway Load Balancer",
+      "Classic Load Balancer"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El Network Load Balancer trabaja en la capa 4, admite IP estáticas y escala a millones de conexiones. El de aplicación enruta HTTP y no da IP fijas, el de gateway distribuye hacia dispositivos de red y el clásico es de generación anterior."
+  },
+  {
+    "id": "aws-177",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve el drenaje de conexiones (retraso de anulación de registro) en un grupo de destino?",
+    "opciones": [
+      "Para terminar las solicitudes en curso antes de retirar una instancia",
+      "Para cortar todas las conexiones en cuanto una instancia se satura",
+      "Para reservar conexiones a los usuarios que pagan un plan superior",
+      "Para borrar los registros de acceso del balanceador cada cierto tiempo"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Al retirar una instancia, el balanceador deja de enviarle solicitudes nuevas y espera a que acabe las pendientes. No corta conexiones de golpe, no borra registros ni distingue planes de usuarios."
+  },
+  {
+    "id": "aws-178",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Un grupo de Auto Scaling puede reemplazar una instancia que falla la comprobación de estado aunque no haya aumentado el tráfico.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: además de escalar, el grupo mantiene la capacidad deseada. Si una instancia se marca como no saludable, la termina y lanza otra."
+  },
+  {
+    "id": "aws-179",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Unos procesos en EC2 toman trabajos de una cola SQS. La CPU siempre ronda el 30 % porque esperan respuestas externas, pero la cola crece sin parar. ¿Qué métrica debe guiar el escalado?",
+    "opciones": [
+      "El número de usuarios con acceso a la consola",
+      "El espacio libre en el disco de cada instancia",
+      "El promedio de uso de CPU de las instancias",
+      "La cantidad de mensajes pendientes por instancia"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El retraso por instancia mide el trabajo acumulado. La CPU no sube porque el límite es la espera externa, así que el grupo nunca escalaría. El disco y los usuarios de la consola no tienen relación con la cola."
+  },
+  {
+    "id": "aws-180",
+    "curso": "aws",
+    "tema": "Balanceo y autoescalado",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una web en dos zonas necesita cuatro instancias para su carga. Si cae una zona, debe seguir atendiendo toda la demanda de inmediato. ¿Qué dos condiciones se cumplen a la vez en un diseño correcto?",
+    "opciones": [
+      "Dos instancias en cada una de las dos zonas",
+      "Un balanceador que reparta entre ambas zonas",
+      "Cuatro instancias en una zona y ninguna en la otra",
+      "Un balanceador distinto, con otro dominio, por zona",
+      "Cuatro instancias en cada una de las dos zonas"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "Con cuatro por zona, la que queda soporta toda la carga sin esperar a que se lancen más. Con dos por zona faltaría la mitad durante minutos. Concentrar todo en una zona no resiste su caída, y dos dominios obligan al usuario a cambiar de dirección."
+  },
+  {
+    "id": "aws-181",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es una métrica personalizada en CloudWatch?",
+    "opciones": [
+      "Un valor propio que la aplicación envía para vigilarlo",
+      "Un límite de gasto que detiene los servicios",
+      "Un gráfico con los colores elegidos por el usuario",
+      "Un informe anual preparado por el soporte de AWS"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La aplicación puede publicar, por ejemplo, pedidos por minuto y crear alarmas. Los colores son parte de un panel, el soporte no prepara esa métrica y los límites de gasto se vigilan con AWS Budgets."
+  },
+  {
+    "id": "aws-182",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿En qué estados puede estar una alarma de métrica de CloudWatch?",
+    "opciones": [
+      "OK, ALARM e INSUFFICIENT_DATA",
+      "ON, OFF y STANDBY",
+      "LOW, MEDIUM y HIGH",
+      "OPEN, CLOSED y ARCHIVED"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La alarma indica si la métrica está dentro del umbral, si lo superó o si faltan datos para decidir. Las otras listas no corresponden a los estados de CloudWatch."
+  },
+  {
+    "id": "aws-183",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un grupo de registros guarda todo desde hace tres años y su costo crece. La empresa solo necesita 90 días. ¿Qué se ajusta?",
+    "opciones": [
+      "El número de paneles que muestran los registros",
+      "El periodo de retención del grupo de registros",
+      "El tipo de instancia que genera los registros",
+      "El umbral de las alarmas basadas en registros"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Por defecto los registros no vencen, y la retención de 90 días elimina lo anterior. Los paneles y las alarmas no reducen lo almacenado, y otro tipo de instancia seguiría generando los mismos registros."
+  },
+  {
+    "id": "aws-184",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un analista quiere contar los errores por endpoint en los registros de la última hora con una consulta. ¿Qué herramienta usa?",
+    "opciones": [
+      "CloudWatch Synthetics",
+      "CloudWatch Logs Insights",
+      "Amazon EventBridge",
+      "AWS Trusted Advisor"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Logs Insights consulta y agrupa registros. Synthetics simula visitas de usuarios a una página, Trusted Advisor revisa buenas prácticas y EventBridge enruta eventos."
+  },
+  {
+    "id": "aws-185",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una alarma por CPU mayor de 70 % durante un minuto despierta al equipo cada noche por picos breves e inofensivos. ¿Qué ajuste conserva la utilidad de la alarma?",
+    "opciones": [
+      "Enviar la alarma a más personas para repartir la molestia",
+      "Exigir que el umbral se supere en varios periodos seguidos",
+      "Bajar el umbral a 30 % para detectar antes los picos",
+      "Eliminar la alarma y revisar la CPU cada mañana"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Pedir varios periodos consecutivos filtra los picos cortos y mantiene el aviso ante un problema sostenido. Sin alarma, un incidente nocturno pasa inadvertido. Un umbral menor genera más avisos, y sumar personas no quita el ruido."
+  },
+  {
+    "id": "aws-186",
+    "curso": "aws",
+    "tema": "CloudWatch",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "La página de pagos puede fallar sin que suba la CPU ni haya visitas de madrugada. ¿Qué dos mecanismos detectan la falla antes que los clientes?",
+    "opciones": [
+      "Un correo semanal con el promedio de visitas",
+      "Una alarma sobre la tasa de error de ese canary",
+      "Un canary de CloudWatch Synthetics que simule un pago",
+      "Un panel que el equipo abre al llegar a la oficina",
+      "Una alarma sobre el espacio libre de los discos"
+    ],
+    "correctas": [
+      1,
+      2
+    ],
+    "explicacion": "El canary prueba el flujo de forma periódica aunque no haya visitas, y la alarma avisa si falla. El disco no refleja el estado del pago, y el panel y el correo llegan tarde."
+  },
+  {
+    "id": "aws-187",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué se crea en CloudTrail para guardar los eventos en un bucket de S3 de forma continua?",
+    "opciones": [
+      "Un rastro (trail)",
+      "Un grupo de destino",
+      "Un conjunto de cambios",
+      "Un panel (dashboard)"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El rastro entrega los eventos a S3 y permite conservarlos más de los 90 días del historial. Los paneles muestran métricas en CloudWatch, los conjuntos de cambios son de CloudFormation y los grupos de destino pertenecen a los balanceadores."
+  },
+  {
+    "id": "aws-188",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué detecta CloudTrail Insights?",
+    "opciones": [
+      "Un volumen inusual de llamadas o de errores en la API",
+      "Un precio más bajo para las instancias de la cuenta",
+      "Un error de ortografía en las plantillas de despliegue",
+      "Un archivo con datos personales dentro de un bucket"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Insights compara la actividad con lo habitual y señala picos anormales. Las recomendaciones de precio vienen de Compute Optimizer o Cost Explorer, los datos personales los busca Macie y las plantillas se revisan con otras herramientas."
+  },
+  {
+    "id": "aws-189",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué diferencia a AWS Config de CloudTrail?",
+    "opciones": [
+      "Config administra claves de cifrado; CloudTrail administra contraseñas",
+      "Config muestra quién hizo la llamada; CloudTrail, cómo cambió un recurso",
+      "Config muestra cómo cambió un recurso; CloudTrail, quién hizo la llamada",
+      "Config registra el tráfico de red; CloudTrail registra el uso de memoria"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Config guarda el historial de configuración y evalúa reglas, y CloudTrail registra actividad de la API. La segunda opción los invierte. El tráfico lo muestran los registros de flujo, y las claves y contraseñas se manejan en KMS y Secrets Manager."
+  },
+  {
+    "id": "aws-190",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Seguridad quiere un aviso en minutos cada vez que alguien inicie sesión con el usuario raíz. ¿Qué combinación sirve?",
+    "opciones": [
+      "Métrica de CPU, alarma de CloudWatch y cola de SQS",
+      "Evento de CloudTrail, regla de EventBridge y tema de SNS",
+      "Registro de flujo de VPC, ACL de red y tabla de rutas",
+      "Informe de AWS Artifact, bucket de S3 y correo manual"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El inicio de sesión queda en CloudTrail, EventBridge lo reconoce y SNS avisa. Artifact contiene informes de cumplimiento, la CPU no cambia con un inicio de sesión y los registros de flujo muestran red, no identidades."
+  },
+  {
+    "id": "aws-191",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos datos aparecen en un evento de CloudTrail?",
+    "opciones": [
+      "La temperatura del servidor",
+      "El saldo de la tarjeta registrada",
+      "La identidad que hizo la solicitud",
+      "La contraseña que escribió el usuario",
+      "La dirección IP de origen"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "Cada evento incluye identidad, hora, IP, acción y parámetros. CloudTrail nunca muestra contraseñas, y la temperatura y el saldo no forman parte del registro."
+  },
+  {
+    "id": "aws-192",
+    "curso": "aws",
+    "tema": "CloudTrail",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un atacante con permisos de administrador detuvo el rastro de CloudTrail antes de actuar. ¿Qué control lo habría impedido en las cuentas de una organización?",
+    "opciones": [
+      "Una SCP que deniegue detener o eliminar el rastro",
+      "Una alarma de facturación con un umbral más bajo",
+      "Una copia semanal de los registros en la misma cuenta",
+      "Una contraseña más larga para el usuario atacado"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La política de control de servicios limita incluso a los administradores de la cuenta. La alarma de gasto no impide la acción, la contraseña ya había sido superada y una copia en la misma cuenta la puede borrar el mismo atacante."
+  },
+  {
+    "id": "aws-193",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿En qué formatos se escribe una plantilla de CloudFormation?",
+    "opciones": [
+      "PDF o DOCX",
+      "JSON o YAML",
+      "HTML o CSS",
+      "XML o CSV"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "CloudFormation acepta JSON y YAML. XML y CSV son formatos de intercambio de datos, PDF y DOCX documentos para personas, y HTML y CSS lenguajes de páginas web."
+  },
+  {
+    "id": "aws-194",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué sección de la plantilla es la única obligatoria?",
+    "opciones": [
+      "Mappings",
+      "Parameters",
+      "Resources",
+      "Outputs"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Sin recursos no hay nada que crear. Los parámetros reciben valores, las salidas muestran resultados y los mapeos asocian claves con valores: las tres son opcionales."
+  },
+  {
+    "id": "aws-195",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Se usa la misma plantilla en desarrollo y producción, pero con distinto tamaño de instancia. ¿Cómo se resuelve sin duplicarla?",
+    "opciones": [
+      "Con una política que impida el cambio",
+      "Con una salida que muestre el tamaño",
+      "Con un comentario que indique el tamaño",
+      "Con un parámetro que indique el tamaño"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El parámetro permite elegir el valor al crear cada pila. Un comentario no tiene efecto, una salida solo informa y una política de pila restringe actualizaciones."
+  },
+  {
+    "id": "aws-196",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "La creación de una pila falla en el recurso 8 de 10. ¿Qué hace CloudFormation por defecto?",
+    "opciones": [
+      "Revierte y elimina los recursos que había creado",
+      "Reintenta el recurso 8 de forma indefinida",
+      "Borra la plantilla y bloquea la cuenta",
+      "Deja los siete recursos y continúa con los demás"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La reversión automática evita entornos a medias. Se puede pedir que conserve los recursos creados para investigar, pero no es lo predeterminado. No reintenta sin fin, y nunca borra la plantilla ni bloquea la cuenta."
+  },
+  {
+    "id": "aws-197",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Alguien abrió un puerto a mano en un grupo de seguridad creado con CloudFormation. Una auditoría pide hallar diferencias así cada semana. ¿Qué se usa?",
+    "opciones": [
+      "La exportación de las salidas de cada pila",
+      "La eliminación y recreación semanal de la pila",
+      "La detección de desviaciones (drift) programada",
+      "La lectura manual de todas las plantillas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La detección de desviaciones compara la configuración real con la plantilla. Recrear la pila interrumpe el servicio, las salidas no muestran reglas y leer plantillas no revela lo que cambió fuera de ellas."
+  },
+  {
+    "id": "aws-198",
+    "curso": "aws",
+    "tema": "CloudFormation",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una pila de red y otra de aplicaciones tienen dueños distintos. La segunda necesita el id de la VPC. ¿Qué dos piezas permiten compartirlo sin copiarlo a mano?",
+    "opciones": [
+      "La función Fn::ImportValue en la pila de aplicaciones",
+      "Una copia de la pila de red dentro de cada aplicación",
+      "Una contraseña común para ambos equipos",
+      "Un comentario con el id al inicio de la plantilla",
+      "Una salida exportada (Export) en la pila de red"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "La exportación publica el valor e ImportValue lo lee, y CloudFormation impide borrar una salida en uso. La contraseña no comparte datos, copiar la red crea otra VPC y un comentario no se puede usar como valor."
+  },
+  {
+    "id": "aws-199",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué ventaja tiene la facturación unificada de AWS Organizations?",
+    "opciones": [
+      "Permite que cada cuenta vea y edite los datos de las otras",
+      "Elimina el cobro de los servicios durante los primeros tres meses",
+      "Convierte el pago por uso en una sola tarifa fija anual",
+      "Suma el uso de las cuentas para alcanzar descuentos por volumen"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El consumo conjunto llega antes a los tramos más baratos y se paga en una sola factura. No hay meses gratis por unificar, los datos de cada cuenta siguen aislados y el cobro sigue el uso."
+  },
+  {
+    "id": "aws-200",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué recibe un cliente nuevo de AWS con el plan de cuenta gratuito vigente desde julio de 2025?",
+    "opciones": [
+      "Un reembolso de la primera factura, sin importar el monto",
+      "Créditos para usar servicios durante un máximo de seis meses",
+      "Una instancia EC2 gratuita para siempre en cada región",
+      "Doce meses de uso ilimitado de cualquier servicio de AWS"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El plan gratuito da 100 dólares en créditos al registrarse, con otros 100 por completar actividades, y termina a los seis meses o al agotarlos. No hay uso ilimitado, instancias gratis para siempre ni reembolso automático."
+  },
+  {
+    "id": "aws-201",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué revisa AWS Trusted Advisor?",
+    "opciones": [
+      "Calidad de los textos publicados en el sitio web",
+      "Contratos laborales del personal de sistemas",
+      "Código fuente de las aplicaciones del cliente",
+      "Costos, seguridad, rendimiento y límites de servicio"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Trusted Advisor compara la cuenta con buenas prácticas y señala, por ejemplo, recursos ociosos. No revisa contratos, código ni contenidos."
+  },
+  {
+    "id": "aws-202",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una cuenta con Basic Support necesita ayuda técnica de un ingeniero a las 3 a. m. por una caída en producción. ¿Cuál es el plan de menor costo, entre los vigentes para clientes nuevos, que la ofrece?",
+    "opciones": [
+      "Business Support+",
+      "Unified Operations",
+      "Enterprise Support",
+      "Basic Support"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Business Support+ da acceso las 24 horas a ingenieros. Basic solo atiende temas de cuenta y facturación. Enterprise y Unified Operations también cubren la caída, pero cuestan más."
+  },
+  {
+    "id": "aws-203",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos factores influyen en el precio de una instancia EC2 bajo demanda?",
+    "opciones": [
+      "El nombre de la VPC donde está",
+      "El número de usuarios de IAM de la cuenta",
+      "La cantidad de etiquetas que tiene",
+      "El tipo y el tamaño de la instancia",
+      "La región donde se ejecuta"
+    ],
+    "correctas": [
+      3,
+      4
+    ],
+    "explicacion": "El precio cambia según región, tipo y sistema operativo. Los usuarios de IAM, las etiquetas y el nombre de la VPC no se cobran ni alteran la tarifa."
+  },
+  {
+    "id": "aws-204",
+    "curso": "aws",
+    "tema": "Precios y soporte",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa paga 20 000 dólares al mes. El 70 % corresponde a EC2 y Fargate estables, con planes de pasar varias cargas de EC2 a Fargate este año. ¿Qué compromiso conviene?",
+    "opciones": [
+      "Un EC2 Instance Savings Plan por todo el gasto",
+      "Instancias reservadas estándar a tres años",
+      "Un Compute Savings Plan por la parte estable",
+      "Ningún compromiso, porque habrá cambios"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El Compute Savings Plan cubre EC2, Fargate y Lambda, así que el descuento sigue a la carga. El plan de instancia y las reservas quedan atados a EC2 y perderían valor con la migración. No comprometerse paga de más por un uso estable."
+  },
+  {
+    "id": "aws-205",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué pilar se ocupa de proteger datos, sistemas y accesos?",
+    "opciones": [
+      "Sostenibilidad",
+      "Seguridad",
+      "Fiabilidad",
+      "Optimización de costos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El pilar de seguridad cubre identidades, detección, protección de datos y respuesta a incidentes. La sostenibilidad reduce el impacto ambiental, la fiabilidad busca recuperarse de fallas y la optimización de costos evita gastos innecesarios."
+  },
+  {
+    "id": "aws-206",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve la herramienta AWS Well-Architected Tool?",
+    "opciones": [
+      "Para migrar bases de datos entre motores distintos",
+      "Para revisar una carga de trabajo frente a buenas prácticas",
+      "Para dibujar planos de oficinas y centros de datos",
+      "Para contratar arquitectos certificados por horas"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La herramienta guía una revisión con preguntas por pilar y lista los riesgos encontrados. No dibuja planos, la migración de bases corresponde a AWS DMS y no es un servicio de contratación."
+  },
+  {
+    "id": "aws-207",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un equipo hace cambios pequeños y frecuentes, escribe sus procedimientos como código y analiza cada incidente sin buscar culpables. ¿Qué pilar refleja?",
+    "opciones": [
+      "Optimización de costos",
+      "Excelencia operativa",
+      "Sostenibilidad",
+      "Eficiencia del rendimiento"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La excelencia operativa trata de operar, observar y mejorar los procesos. La eficiencia del rendimiento se enfoca en usar bien los recursos, la optimización de costos en el gasto y la sostenibilidad en el impacto ambiental."
+  },
+  {
+    "id": "aws-208",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué decisión aplica el pilar de eficiencia del rendimiento?",
+    "opciones": [
+      "Firmar un compromiso de tres años para obtener un descuento mayor",
+      "Exigir un segundo factor a los usuarios con permisos elevados",
+      "Escribir un manual con los contactos de guardia de cada área",
+      "Elegir una base en memoria para lecturas que exigen microsegundos"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Ese pilar busca el recurso adecuado para cada necesidad. El compromiso de tres años es optimización de costos, el segundo factor es seguridad y el manual de contactos es excelencia operativa."
+  },
+  {
+    "id": "aws-209",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos principios de diseño recomienda el pilar de fiabilidad?",
+    "opciones": [
+      "Concentrar la carga en un servidor muy grande",
+      "Hacer los cambios de infraestructura a mano",
+      "Dejar de adivinar la capacidad necesaria",
+      "Probar los procedimientos de recuperación",
+      "Esperar la primera caída para planificar"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "El pilar propone recuperarse de forma automática, probar la recuperación, escalar en horizontal, no adivinar la capacidad y automatizar los cambios. Un servidor único, los cambios manuales y la falta de plan van en sentido contrario."
+  },
+  {
+    "id": "aws-210",
+    "curso": "aws",
+    "tema": "Well-Architected Framework",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Para un entorno de desarrollo se propone Multi-AZ, réplica en otra región y capacidad de producción. Solo lo usan cinco personas en horario laboral y se puede recrear en una hora. ¿Qué recomienda el marco?",
+    "opciones": [
+      "Reducir la redundancia y apagarlo fuera de horario",
+      "Agregar una tercera región para igualar a producción",
+      "Quitar los respaldos, el cifrado y el control de accesos",
+      "Mantener el diseño, porque la fiabilidad siempre va primero"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Well-Architected pide equilibrar los pilares según el negocio, y en desarrollo se puede ceder fiabilidad a cambio de costo. La fiabilidad no prevalece en todos los casos, y una tercera región gasta más. Eliminar cifrado y accesos descuida la seguridad, que no conviene ceder."
+  }
+]

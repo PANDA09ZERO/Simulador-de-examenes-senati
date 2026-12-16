@@ -1,0 +1,8 @@
+{
+  "name": "simulador-de-examenes-senati",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

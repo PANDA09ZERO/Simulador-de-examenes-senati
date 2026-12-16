@@ -1,0 +1,3838 @@
+[
+  {
+    "id": "bigdata-001",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "Una red de sensores envía 50 000 lecturas por segundo y hay que procesarlas a medida que llegan. ¿Qué V del Big Data describe mejor este reto?",
+    "opciones": [
+      "Veracidad",
+      "Valor",
+      "Velocidad",
+      "Variedad"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La velocidad es el ritmo con que se generan y deben procesarse los datos. La variedad trata de formatos y fuentes distintas, la veracidad de qué tan confiables son los datos, y el valor del beneficio que se obtiene de ellos."
+  },
+  {
+    "id": "bigdata-002",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "basica",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos ejemplos son datos semiestructurados?",
+    "opciones": [
+      "Un documento JSON con campos que varían",
+      "Un archivo XML de facturas",
+      "Una tabla relacional de clientes",
+      "Una grabación de audio en WAV",
+      "Una fotografía en formato JPEG"
+    ],
+    "correctas": [
+      0,
+      1
+    ],
+    "explicacion": "JSON y XML llevan etiquetas o claves que organizan el contenido sin exigir un esquema fijo de filas y columnas. La tabla relacional es estructurada. El audio y la fotografía son datos no estructurados: su contenido no viene organizado en campos."
+  },
+  {
+    "id": "bigdata-003",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "En Spark, al llamar a filter() sobre un DataFrame los datos se filtran de inmediato.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: filter() es una transformación y Spark la evalúa de forma perezosa. Solo la anota en el plan de ejecución, y el trabajo empieza cuando se llama a una acción como count(), collect() o una escritura."
+  },
+  {
+    "id": "bigdata-004",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un equipo carga los datos sin procesar en un almacén en la nube y luego los transforma con SQL usando la capacidad de cómputo del propio almacén. ¿Qué enfoque aplica?",
+    "opciones": [
+      "OLTP",
+      "ELT",
+      "CDC",
+      "ETL"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "En ELT la transformación ocurre después de la carga y dentro del destino. En ETL los datos se transforman antes de cargarlos. CDC captura los cambios de una base de origen y no define dónde se transforma. OLTP es un tipo de carga transaccional."
+  },
+  {
+    "id": "bigdata-005",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una tabla Parquet guarda tres años de ventas, unos 2 TB, particionada por id_cliente (8 millones de clientes). Casi todas las consultas filtran por fecha y tardan mucho solo en planificarse. ¿Qué rediseño resuelve la causa?",
+    "opciones": [
+      "Mantener las particiones y duplicar los nodos del clúster para planificar en paralelo",
+      "Particionar por id_cliente y fecha a la vez, de modo que cada consulta lea menos archivos",
+      "Mantener las particiones y convertir los archivos a CSV comprimido para acelerar la lectura",
+      "Particionar por fecha de venta y compactar los archivos a un tamaño cercano a 128 MB o más"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Particionar por un campo de cardinalidad enorme crea millones de carpetas y archivos pequeños, y además el filtro por fecha no descarta ninguna. Particionar por fecha permite descartar particiones, y compactar reduce los metadatos. Combinar cliente y fecha multiplica los archivos. CSV pierde la lectura por columnas. Más nodos no quitan los millones de archivos que hay que listar."
+  },
+  {
+    "id": "bigdata-006",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿A qué se refiere la «veracidad» dentro de las V del Big Data?",
+    "opciones": [
+      "Al grado de confianza en los datos",
+      "A la diversidad de formatos y de fuentes",
+      "A la cantidad total de datos almacenados",
+      "Al ritmo con que llegan los datos nuevos"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La veracidad trata de cuánto se puede confiar en los datos, considerando errores, sesgos y vacíos. El ritmo es la velocidad, la diversidad de formatos es la variedad y la cantidad es el volumen."
+  },
+  {
+    "id": "bigdata-007",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una cadena de farmacias quiere cruzar ventas de su sistema, comentarios de redes sociales, audios del call center y fotos de los anaqueles. Los datos caben en un solo servidor. ¿Qué V representa su principal dificultad?",
+    "opciones": [
+      "Velocidad",
+      "Veracidad",
+      "Variedad",
+      "Volumen"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El reto es integrar tablas, texto, audio e imágenes, es decir, variedad. El volumen no es problema porque todo cabe en un servidor. El caso no menciona un ritmo alto de llegada ni dudas sobre la exactitud de los datos."
+  },
+  {
+    "id": "bigdata-008",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Si una empresa acumula petabytes de datos, entonces ya obtiene valor de ellos.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: el volumen no asegura valor. El valor aparece cuando los datos se usan para decidir, ahorrar o vender mejor, y datos enormes sin uso solo generan costo de almacenamiento."
+  },
+  {
+    "id": "bigdata-009",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un municipio recibe datos de 3 000 cámaras y sensores. El sistema soporta la carga y los formatos ya están unificados, pero el 18 % de los sensores envía lecturas imposibles y las decisiones de tránsito salen mal. ¿Qué inversión atiende la V que está fallando?",
+    "opciones": [
+      "Un motor de streaming más rápido para bajar la latencia de las lecturas",
+      "Más nodos en el clúster para almacenar un historial de mayor duración",
+      "Nuevos conectores para incorporar fuentes con otros formatos de archivo",
+      "Reglas de validación y calibración de los sensores antes de usar los datos"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Falla la veracidad: hay lecturas erróneas que contaminan las decisiones, y eso se ataca con validación y calibración. Más nodos atienden el volumen, un motor más rápido la velocidad y los conectores la variedad. El caso indica que esos tres aspectos ya están resueltos."
+  },
+  {
+    "id": "bigdata-010",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estos es un ejemplo de datos no estructurados?",
+    "opciones": [
+      "Un archivo CSV con columnas de fecha y monto",
+      "Las grabaciones de voz de un call center",
+      "El registro de alumnos en una hoja de cálculo",
+      "La tabla de pagos de una base relacional"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El audio no tiene filas, columnas ni claves que describan su contenido. La tabla de pagos, el CSV con columnas fijas y la hoja de cálculo tienen una organización tabular definida."
+  },
+  {
+    "id": "bigdata-011",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Cada mensaje JSON de una aplicación trae campos distintos según la versión instalada. El equipo quiere guardarlos tal como llegan y decidir la estructura al analizarlos. ¿Qué enfoque describe esa decisión?",
+    "opciones": [
+      "Esquema en la escritura (schema-on-write)",
+      "Modelado dimensional en estrella",
+      "Normalización en tercera forma normal",
+      "Esquema en la lectura (schema-on-read)"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "En el esquema en la lectura los datos se guardan sin transformar y la estructura se aplica al consultarlos. El esquema en la escritura exige validar contra una estructura antes de guardar. La normalización y el modelo en estrella son diseños de tablas definidos de antemano."
+  },
+  {
+    "id": "bigdata-012",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Por qué un correo electrónico suele clasificarse como dato semiestructurado?",
+    "opciones": [
+      "Porque solo puede almacenarse en bases documentales y nunca en una relacional",
+      "Porque todos sus campos se guardan en filas y columnas con tipos de dato fijos",
+      "Porque combina campos definidos, como remitente y fecha, con un cuerpo de texto libre",
+      "Porque su contenido es binario y carece de cualquier campo que se pueda consultar"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El encabezado tiene campos identificables y el cuerpo es libre, así que está a medio camino. Si todo fuera filas y columnas con tipos fijos sería estructurado, y si no tuviera ningún campo sería no estructurado. El tipo de base donde se guarda no define la clasificación, y un correo también cabe en una base relacional."
+  },
+  {
+    "id": "bigdata-013",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una aseguradora quiere analizar tres fuentes: pólizas en Oracle, fotos de choques y reportes JSON de una app. Necesita consultar los costos por SQL y entrenar un modelo con las fotos. ¿Qué dos decisiones son adecuadas?",
+    "opciones": [
+      "Guardar las fotos en almacenamiento de objetos con metadatos que las vinculen a la póliza",
+      "Convertir los JSON a tablas con los campos que se consultan y conservar el original",
+      "Descartar los JSON que no traigan exactamente los mismos campos",
+      "Guardar las fotos como texto dentro de una columna de la tabla de pólizas",
+      "Convertir las pólizas a documentos de texto libre para unificar los formatos"
+    ],
+    "correctas": [
+      0,
+      1
+    ],
+    "explicacion": "El almacenamiento de objetos es barato para imágenes, y los metadatos permiten cruzarlas con las pólizas. Aplanar los JSON facilita el SQL sin perder el original. Meter las fotos como texto infla la base, descartar JSON pierde datos válidos y pasar las pólizas a texto libre destruye una estructura que ya servía."
+  },
+  {
+    "id": "bigdata-014",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "En un proceso ETL, ¿qué se hace en la etapa de transformación?",
+    "opciones": [
+      "Escribir los datos en el almacén de destino",
+      "Limpiar, validar y dar formato a los datos",
+      "Leer los datos desde los sistemas de origen",
+      "Programar la hora en que se ejecuta el proceso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La transformación aplica reglas de limpieza, validación y formato. Leer desde los orígenes es la extracción y escribir en el destino es la carga. La programación de horarios es trabajo del orquestador, no una etapa del ETL."
+  },
+  {
+    "id": "bigdata-015",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué significa que una carga de datos sea incremental?",
+    "opciones": [
+      "Que aumenta de forma automática el número de servidores del proceso",
+      "Que copia primero las tablas pequeñas y al final las más grandes",
+      "Que procesa solo los registros nuevos o modificados",
+      "Que borra la tabla de destino y vuelve a copiar todos los registros"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La carga incremental mueve solo lo que cambió, lo que reduce tiempo y consumo. Borrar y copiar todo es una carga completa. Añadir servidores es escalado, y ordenar las tablas por tamaño es una decisión de planificación."
+  },
+  {
+    "id": "bigdata-016",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un proceso ETL falló a la mitad y al repetirlo duplicó las ventas del día. ¿Qué propiedad le faltaba al diseño?",
+    "opciones": [
+      "Paralelismo",
+      "Compresión",
+      "Normalización",
+      "Idempotencia"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Un proceso idempotente deja el mismo resultado aunque se ejecute varias veces, por ejemplo reemplazando la partición del día en vez de agregar filas. El paralelismo acelera, la compresión ahorra espacio y la normalización organiza tablas, pero ninguna evita duplicados al reintentar."
+  },
+  {
+    "id": "bigdata-017",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos situaciones favorecen ETL antes que ELT?",
+    "opciones": [
+      "El destino es un almacén en la nube que escala su cómputo",
+      "Hay que ocultar datos personales antes de que lleguen al destino",
+      "Las reglas de negocio cambian cada semana y se prueban con SQL",
+      "Se quiere conservar los datos originales para reprocesarlos",
+      "El destino tiene poca capacidad de cómputo para transformar"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "ETL transforma fuera del destino, lo que permite enmascarar datos sensibles antes de cargarlos y no exige potencia al destino. Las otras tres situaciones favorecen ELT: cómputo elástico en el destino, datos originales disponibles y transformaciones que se ajustan con SQL."
+  },
+  {
+    "id": "bigdata-018",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una base de pedidos de 900 GB alimenta un almacén analítico. La copia completa nocturna ya no termina a tiempo, satura la base de producción y el negocio pide datos con menos de 10 minutos de retraso, incluidos los pedidos eliminados. ¿Qué solución cumple?",
+    "opciones": [
+      "Copia completa cada 10 minutos desde una réplica de lectura para no tocar la base de producción",
+      "Exportación nocturna a CSV comprimido y carga en paralelo con el doble de servidores en el destino",
+      "Carga incremental por fecha de modificación, ejecutada cada 10 minutos sobre la tabla de pedidos",
+      "Captura de cambios (CDC) que lea el registro de transacciones y aplique inserciones, cambios y bajas"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "CDC lee el registro de transacciones, pesa poco sobre la base y también captura las eliminaciones. Copiar 900 GB cada 10 minutos no es viable. La carga por fecha de modificación no ve las filas borradas. La exportación nocturna conserva un retraso de horas."
+  },
+  {
+    "id": "bigdata-019",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué caracteriza a un data lake?",
+    "opciones": [
+      "Guarda las transacciones diarias del negocio y bloquea filas al actualizar",
+      "Guarda datos en su formato original, de cualquier tipo y a bajo costo",
+      "Guarda en memoria los resultados de las consultas más frecuentes",
+      "Guarda solo datos tabulares limpios con un esquema definido antes de cargar"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El data lake recibe datos estructurados y no estructurados sin exigir un esquema previo. Los datos limpios con esquema previo describen un data warehouse, las transacciones diarias una base OLTP y los resultados en memoria una caché."
+  },
+  {
+    "id": "bigdata-020",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "En un modelo en estrella, ¿qué contiene la tabla de hechos?",
+    "opciones": [
+      "Medidas y claves hacia las dimensiones",
+      "Copias históricas de los archivos cargados",
+      "Descripciones de productos, clientes y tiendas",
+      "Permisos de los usuarios sobre cada reporte"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La tabla de hechos guarda medidas, como cantidad o monto, y las claves que la unen a las dimensiones. Las descripciones van en las tablas de dimensión. Los permisos y las copias de archivos no forman parte del modelo."
+  },
+  {
+    "id": "bigdata-021",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un equipo usa un data lake con archivos Parquet, pero dos procesos escriben a la vez y dejan resultados a medias. Quiere transacciones ACID sin mover los datos a un data warehouse. ¿Qué incorpora?",
+    "opciones": [
+      "Un motor en memoria como Redis o Memcached",
+      "Un formato de archivo como CSV o JSON comprimido",
+      "Un formato de tabla como Delta o Iceberg",
+      "Un planificador de tareas como Apache Airflow"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Delta Lake e Iceberg añaden transacciones ACID, versiones y evolución de esquema sobre archivos en el lake, que es la base del lakehouse. Cambiar a CSV o JSON no da transacciones. Redis y Memcached son almacenes en memoria, y Airflow ordena tareas, pero no hace atómicas las escrituras."
+  },
+  {
+    "id": "bigdata-022",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué diferencia a una carga OLAP de una OLTP?",
+    "opciones": [
+      "OLAP lee y agrega muchos registros; OLTP ejecuta muchas operaciones pequeñas",
+      "OLAP exige tablas muy normalizadas; OLTP exige tablas desnormalizadas",
+      "OLAP registra ventas al instante; OLTP resume ventas de varios años",
+      "OLAP trabaja solo con datos en memoria; OLTP trabaja solo con datos en disco"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "OLAP responde preguntas analíticas sobre grandes volúmenes, y OLTP atiende transacciones cortas, como una venta. La segunda opción invierte los papeles y la tercera también, porque lo usual es normalizar en OLTP. El uso de memoria o disco no distingue a uno de otro."
+  },
+  {
+    "id": "bigdata-023",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos problemas suelen convertir un data lake en un «pantano de datos» (data swamp)?",
+    "opciones": [
+      "Los archivos se guardan en formato columnar comprimido",
+      "Los datos originales se conservan junto a los ya transformados",
+      "Faltan un catálogo y metadatos que expliquen qué es cada archivo",
+      "Nadie es responsable de la calidad ni de la vigencia de los datos",
+      "Las zonas separan los datos sin tratar de los datos validados"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "Sin catálogo ni responsables, nadie sabe qué hay, si sirve o si está vigente. Los formatos columnares, la conservación de los originales y la separación en zonas son prácticas recomendadas que mantienen el lake ordenado."
+  },
+  {
+    "id": "bigdata-024",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa mantiene un data lake para ciencia de datos y un data warehouse para reportes. Los mismos datos se copian dos veces, los totales no coinciden y el costo crece. Quiere una sola copia que sirva para SQL y para entrenar modelos. ¿Qué arquitectura conviene?",
+    "opciones": [
+      "Un data warehouse más grande que reciba también imágenes y audios",
+      "Un lakehouse con tablas transaccionales sobre el almacenamiento de objetos",
+      "Un clúster de HDFS aparte que replique el lake y el data warehouse",
+      "Un data mart por área, alimentado desde el data warehouse actual"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El lakehouse guarda una sola copia en almacenamiento barato, con transacciones y buen rendimiento SQL, y los modelos leen los mismos archivos. Meter audio e imágenes en un data warehouse es caro y poco práctico. Los data marts y el clúster adicional crean más copias."
+  },
+  {
+    "id": "bigdata-025",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un cliente cambió de distrito en marzo. El gerente quiere que las ventas de enero sigan figurando en el distrito anterior y las de abril en el nuevo. ¿Cómo se modela la dimensión cliente?",
+    "opciones": [
+      "Con el distrito actual guardado en cada fila de la tabla de hechos",
+      "Con el valor anterior sobrescrito por el más reciente (SCD tipo 1)",
+      "Con una columna adicional que guarde solo la fecha de modificación",
+      "Con una fila nueva por cada cambio y fechas de vigencia (SCD tipo 2)"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La dimensión de tipo 2 conserva la historia: cada venta apunta a la versión del cliente vigente en su fecha. Sobrescribir movería las ventas de enero al distrito nuevo. Guardar el distrito actual en todos los hechos produce el mismo error, y la fecha de modificación sola no dice cuál era el valor anterior."
+  },
+  {
+    "id": "bigdata-026",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué función cumple el NameNode en HDFS?",
+    "opciones": [
+      "Asigna CPU y memoria a las aplicaciones del clúster",
+      "Administra la lista de archivos y dónde están sus bloques",
+      "Ordena y agrupa los resultados intermedios de cada tarea",
+      "Almacena los bloques de datos y los entrega a los clientes"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El NameNode guarda el árbol de archivos y la ubicación de los bloques. Los DataNodes almacenan los bloques, el ResourceManager de YARN asigna recursos y la fase de mezcla de MapReduce ordena y agrupa los resultados intermedios."
+  },
+  {
+    "id": "bigdata-027",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué componente de Hadoop reparte los recursos del clúster entre las aplicaciones?",
+    "opciones": [
+      "MapReduce",
+      "YARN",
+      "HDFS",
+      "Hive"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "YARN administra CPU y memoria y decide dónde se ejecuta cada aplicación. HDFS almacena archivos, MapReduce es un modelo de procesamiento y Hive ofrece consultas tipo SQL."
+  },
+  {
+    "id": "bigdata-028",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un archivo de 1 GB se guarda en HDFS con bloques de 128 MB y factor de replicación 3. ¿Cuántos bloques lo forman y cuánto espacio ocupa en total?",
+    "opciones": [
+      "24 bloques y unos 8 GB",
+      "8 bloques y 1 GB",
+      "8 bloques y unos 3 GB",
+      "3 bloques y unos 3 GB"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "1 024 MB entre 128 MB son 8 bloques, y con tres copias de cada uno hay 24 réplicas que suman unos 3 GB. Un total de 1 GB ignora la replicación, 8 GB confunde el número de bloques con el espacio y 3 bloques confunde el factor de replicación con la división del archivo."
+  },
+  {
+    "id": "bigdata-029",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "En MapReduce, ¿qué ocurre en la fase de mezcla y ordenamiento (shuffle and sort)?",
+    "opciones": [
+      "Los archivos de entrada se dividen en bloques y se replican",
+      "El resultado final se escribe en HDFS y se borran los temporales",
+      "Los pares intermedios se agrupan por clave y viajan a los reducers",
+      "Cada mapper filtra sus registros y descarta las claves repetidas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Tras el map, los pares se ordenan y se transfieren para que todos los valores de una clave lleguen al mismo reducer. Dividir y replicar bloques es tarea de HDFS al escribir. El mapper no elimina claves repetidas, y la escritura final la hace el reducer."
+  },
+  {
+    "id": "bigdata-030",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Si falla un DataNode, HDFS vuelve a crear en otros nodos las réplicas perdidas a partir de las copias restantes.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: el NameNode deja de recibir las señales de ese DataNode, detecta los bloques con menos réplicas de las configuradas y ordena copiarlos desde los nodos que aún los tienen."
+  },
+  {
+    "id": "bigdata-031",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Para qué dos situaciones NO es adecuado HDFS?",
+    "opciones": [
+      "Leer de principio a fin archivos de varios gigabytes",
+      "Almacenar datos en servidores comunes con tolerancia a fallas",
+      "Guardar registros que se escriben una vez y se leen muchas",
+      "Guardar cientos de millones de archivos de pocos kilobytes",
+      "Responder lecturas de un solo registro en milisegundos"
+    ],
+    "correctas": [
+      3,
+      4
+    ],
+    "explicacion": "Cada archivo ocupa memoria en el NameNode, así que los archivos diminutos lo agotan, y HDFS prioriza el rendimiento sobre la latencia de lecturas puntuales. Las otras tres situaciones son justo para lo que se diseñó."
+  },
+  {
+    "id": "bigdata-032",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un clúster de Hadoop 3 guarda 600 TB de registros antiguos que casi no se leen, con replicación 3. Falta espacio y no hay presupuesto para discos. Se exige tolerar la pérdida de dos nodos. ¿Qué conviene para esos datos?",
+    "opciones": [
+      "Reducir el factor de replicación a 2 solo en los datos antiguos",
+      "Aplicar codificación de borrado (erasure coding) con un esquema 6+3",
+      "Reducir el factor de replicación a 1 y activar la compresión",
+      "Duplicar el tamaño de bloque y mantener el factor de replicación en 3"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Con 6+3 el sobrecosto baja de 200 % a 50 % y se tolera la pérdida de hasta tres bloques del grupo. Con dos réplicas no se soporta perder los dos nodos que tienen el mismo bloque. Bloques más grandes reducen metadatos, no espacio. Con una sola copia, cualquier falla pierde datos."
+  },
+  {
+    "id": "bigdata-033",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un trabajo de MapReduce tiene 200 reducers: 199 terminan en 2 minutos y uno tarda 50. Ese reducer recibe la clave «PE», con el 70 % de los registros. ¿Qué cambio ataca la causa?",
+    "opciones": [
+      "Subir el número de reducers a 400 y conservar la misma función de partición",
+      "Subir la memoria de todos los mappers y conservar el número de reducers",
+      "Dividir esa clave con un sufijo y sumar los parciales después",
+      "Subir el factor de replicación de los archivos de entrada en HDFS"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Hay sesgo de datos: una clave concentra casi todo. Al dividirla con un sufijo (salting), la carga se reparte entre reducers. Con 400 reducers, la clave «PE» sigue yendo a uno solo. La memoria de los mappers y las réplicas de entrada no cambian ese reparto."
+  },
+  {
+    "id": "bigdata-034",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Por qué Spark suele ser más rápido que MapReduce en algoritmos iterativos?",
+    "opciones": [
+      "Porque guarda cada resultado intermedio en HDFS",
+      "Porque usa un solo nodo con muchos procesadores",
+      "Porque puede mantener datos en memoria entre etapas",
+      "Porque evita cualquier transferencia entre nodos"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Spark reutiliza datos en memoria, mientras que MapReduce escribe en disco entre un trabajo y el siguiente. Guardar cada intermedio en HDFS es justo lo que frena a MapReduce. Spark también mueve datos entre nodos cuando hace un shuffle y funciona de forma distribuida."
+  },
+  {
+    "id": "bigdata-035",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estas operaciones de Spark provoca un shuffle?",
+    "opciones": [
+      "filter() por una fecha",
+      "withColumn() con una constante",
+      "select() de tres columnas",
+      "groupBy() seguido de una suma"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Agrupar requiere reunir en una misma partición las filas con igual clave, lo que mueve datos por la red. Elegir columnas, filtrar y agregar una constante se resuelven dentro de cada partición, sin intercambiar datos."
+  },
+  {
+    "id": "bigdata-036",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un DataFrame costoso de calcular se usa en cinco reportes dentro de la misma aplicación. Cada reporte lo recalcula desde cero. ¿Qué se debe hacer?",
+    "opciones": [
+      "Convertirlo en una vista temporal con createOrReplaceTempView()",
+      "Llamar a collect() para llevarlo completo al programa principal",
+      "Dividirlo con repartition() en el mayor número de particiones posible",
+      "Guardarlo con cache() o persist() antes de generar los reportes"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Al persistirlo, las acciones siguientes leen el resultado ya calculado. collect() lleva todo al driver y puede agotar su memoria. Más particiones no evitan el recálculo. Una vista temporal solo pone nombre al plan y se vuelve a evaluar en cada consulta."
+  },
+  {
+    "id": "bigdata-037",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos responsabilidades tiene el driver en una aplicación de Spark?",
+    "opciones": [
+      "Almacenar los bloques de datos del sistema de archivos",
+      "Convertir el programa en un plan de etapas y tareas",
+      "Ejecutar cada tarea sobre su partición de datos",
+      "Autorizar a los usuarios que consultan el clúster",
+      "Programar las tareas en los ejecutores"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "El driver crea el plan, lo divide en etapas y tareas y las asigna. Los ejecutores son los que corren las tareas sobre las particiones. El almacenamiento corresponde a HDFS u otro sistema, y la autorización a las herramientas de seguridad del clúster."
+  },
+  {
+    "id": "bigdata-038",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un join en Spark une una tabla de ventas de 2 TB con una de tiendas de 8 MB. El shuffle tarda 40 minutos. ¿Qué cambio reduce más el tiempo?",
+    "opciones": [
+      "Difundir la tabla de tiendas a los ejecutores (broadcast join)",
+      "Ordenar las dos tablas por id de tienda antes del join",
+      "Guardar en caché la tabla de ventas completa antes del join",
+      "Reducir a una sola partición ambas tablas antes del join"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Al copiar la tabla pequeña en cada ejecutor, las ventas no se mueven por la red. Guardar 2 TB en caché no evita el shuffle y puede no caber en memoria. Una sola partición elimina el paralelismo. Ordenar ambas tablas también requiere mover los datos."
+  },
+  {
+    "id": "bigdata-039",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un trabajo de Spark falla con «OutOfMemoryError» en el driver justo al ejecutar df.collect() sobre 300 millones de filas. El resultado debe quedar disponible para otro equipo. ¿Cuál es la corrección adecuada?",
+    "opciones": [
+      "Escribir el resultado desde los ejecutores en Parquet con df.write",
+      "Repartir el DataFrame en más particiones y mantener collect()",
+      "Reemplazar collect() por toPandas() en el programa principal",
+      "Aumentar la memoria de los ejecutores y mantener collect()"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "collect() trae todas las filas al driver. Con df.write cada ejecutor guarda su parte y el otro equipo lee los archivos. Dar memoria a los ejecutores no ayuda al driver. toPandas() también reúne todo en el driver, y más particiones no reducen lo que ese proceso recibe."
+  },
+  {
+    "id": "bigdata-040",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué permite hacer Apache Hive?",
+    "opciones": [
+      "Transmitir mensajes en tiempo real entre aplicaciones",
+      "Consultar archivos distribuidos con un lenguaje tipo SQL",
+      "Coordinar la elección de líderes entre los nodos de un clúster",
+      "Guardar datos en memoria para responder en microsegundos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Hive traduce HiveQL a trabajos distribuidos sobre datos en HDFS u otro almacenamiento. La transmisión de mensajes es propia de Kafka, las respuestas en microsegundos de almacenes como Redis y la coordinación de nodos de ZooKeeper."
+  },
+  {
+    "id": "bigdata-041",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué pasa con los archivos al ejecutar DROP TABLE sobre una tabla externa de Hive con la configuración habitual?",
+    "opciones": [
+      "Se eliminan junto con la definición de la tabla",
+      "Se mueven a la carpeta interna del almacén de Hive",
+      "Se conservan; solo se borra la definición",
+      "Se convierten en una tabla administrada sin nombre"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "En una tabla externa Hive administra solo los metadatos, así que los archivos quedan en su lugar. El borrado de datos y definición ocurre en las tablas administradas. Hive no mueve los archivos ni crea una tabla nueva al hacer el DROP."
+  },
+  {
+    "id": "bigdata-042",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué guarda el Metastore de Hive?",
+    "opciones": [
+      "Copias de seguridad de los archivos de cada tabla",
+      "Resultados de las consultas ejecutadas en el último día",
+      "Esquemas de tablas, particiones y ubicación de los archivos",
+      "Contraseñas de los usuarios que se conectan al clúster"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El Metastore es el catálogo: nombres, columnas, tipos, particiones y rutas. Otros motores, como Spark, también lo consultan. No guarda los datos ni sus respaldos, tampoco los resultados de las consultas ni las contraseñas."
+  },
+  {
+    "id": "bigdata-043",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una tabla de Hive con registros web ocupa 40 TB en texto plano. Las consultas filtran por día y leen 4 de 60 columnas. ¿Qué dos cambios reducen más los datos leídos?",
+    "opciones": [
+      "Separar cada columna en su propia tabla",
+      "Convertir los archivos a ORC",
+      "Declarar la tabla como externa",
+      "Particionar la tabla por fecha",
+      "Aumentar el factor de replicación"
+    ],
+    "correctas": [
+      1,
+      3
+    ],
+    "explicacion": "La partición por fecha evita leer días que no se piden, y ORC guarda por columnas, así que se leen solo las 4 necesarias, además comprimidas. La replicación agrega copias, declararla externa solo afecta el ciclo de vida, y separar columnas en tablas obliga a unirlas en cada consulta."
+  },
+  {
+    "id": "bigdata-044",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un banco corre reportes nocturnos en Hive sobre 100 TB. Ahora pide una pantalla donde el cajero consulte el saldo de un cliente en menos de 50 ms, con miles de consultas por minuto. ¿Qué se recomienda?",
+    "opciones": [
+      "Mantener todo en Hive y aumentar los nodos hasta que cada consulta baje de 50 ms",
+      "Mover los reportes y los saldos a una base de clave-valor para tener un solo sistema",
+      "Mantener todo en Hive y pasar la tabla de saldos a ORC con particiones por cliente",
+      "Mantener Hive para los reportes y servir los saldos desde una base de clave-valor como HBase"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Hive está hecho para analizar grandes volúmenes, no para lecturas puntuales en milisegundos, y HBase sí responde por clave con esa latencia. Particionar por cliente crea millones de particiones. Más nodos no quitan el tiempo de planificar y lanzar cada consulta. Una base de clave-valor rinde mal en reportes que recorren 100 TB."
+  },
+  {
+    "id": "bigdata-045",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "En Apache Kafka, ¿qué es un tópico?",
+    "opciones": [
+      "Un programa que lee mensajes y guarda su posición de lectura",
+      "Una categoría con nombre donde se publican y se leen mensajes",
+      "Un servidor que almacena mensajes y atiende a los clientes",
+      "Un número que identifica la posición de un mensaje"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Los productores escriben en un tópico y los consumidores leen de él. El servidor es un broker, el programa que lee es un consumidor y el número de posición es el offset."
+  },
+  {
+    "id": "bigdata-046",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un sistema debe procesar en orden todos los movimientos de una misma cuenta bancaria, con un tópico de 12 particiones. ¿Cómo se logra?",
+    "opciones": [
+      "Usando la hora de envío como clave del mensaje",
+      "Configurando 12 réplicas por cada partición del tópico",
+      "Enviando los mensajes sin clave para repartirlos por igual",
+      "Usando el número de cuenta como clave del mensaje"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Kafka garantiza el orden dentro de una partición, y los mensajes con la misma clave van siempre a la misma mientras no cambie el número de particiones. Con la hora como clave o sin clave, los movimientos de una cuenta se dispersan. Las réplicas protegen ante fallas, no ordenan."
+  },
+  {
+    "id": "bigdata-047",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un tópico tiene 6 particiones y un grupo de consumidores clásico con 9 consumidores. ¿Qué sucede?",
+    "opciones": [
+      "Kafka crea tres particiones más para atender a todos",
+      "Seis consumidores reciben datos y tres quedan inactivos",
+      "Cada partición entrega copias a dos o más consumidores",
+      "Los nueve consumidores se reparten los mensajes por igual"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "En un grupo de consumidores clásico, cada partición se asigna a un solo consumidor, así que tres quedan en espera por si otro falla. Kafka no crea particiones por su cuenta. Para que varios procesos lean los mismos mensajes se usan grupos distintos."
+  },
+  {
+    "id": "bigdata-048",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos afirmaciones sobre Kafka son correctas?",
+    "opciones": [
+      "Desde la versión 4.0 se necesita ZooKeeper para administrar el clúster",
+      "Dos grupos de consumidores pueden leer el mismo tópico por separado",
+      "Los mensajes se borran apenas los lee el primer consumidor",
+      "El orden global entre todas las particiones de un tópico está garantizado",
+      "Los mensajes siguen disponibles después de leerse, según la retención"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "Kafka conserva los mensajes por tiempo o tamaño, y cada grupo lleva su propia posición de lectura. Leer un mensaje no lo borra. La versión 4.0 eliminó ZooKeeper y usa KRaft. El orden se garantiza dentro de cada partición, no en todo el tópico."
+  },
+  {
+    "id": "bigdata-049",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un sistema de pagos no puede perder mensajes aunque caiga un broker. El tópico tiene factor de replicación 3. ¿Qué configuración completa la garantía?",
+    "opciones": [
+      "acks=all en el productor y min.insync.replicas=2 en el tópico",
+      "acks=0 en el productor y una retención de 30 días en el tópico",
+      "acks=1 en el productor y min.insync.replicas=1 en el tópico",
+      "acks=all en el productor y min.insync.replicas=1 en el tópico"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Con acks=all y al menos dos réplicas sincronizadas, un mensaje confirmado existe en dos brokers y sobrevive a la caída de uno. Con acks=1 confirma solo el líder, y con acks=0 nadie. Si el mínimo es 1, acks=all puede confirmar cuando solo queda el líder, y entonces su caída pierde el mensaje."
+  },
+  {
+    "id": "bigdata-050",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un consumidor registra el avance (offset) apenas recibe cada lote y después procesa los pedidos. Tras un reinicio, algunos pedidos nunca se procesaron. El negocio tolera repetir un pedido, pero no perderlo. ¿Qué cambio corresponde?",
+    "opciones": [
+      "Confirmar el offset después de procesar y hacer que repetir un pedido no cause efectos",
+      "Desactivar la confirmación del offset y leer siempre desde el mensaje más reciente",
+      "Ampliar la retención del tópico y mantener la confirmación al recibir el lote",
+      "Confirmar el offset antes de procesar y reducir a un mensaje el tamaño del lote"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Confirmar después de procesar da entrega «al menos una vez»: si hay una caída, el lote se repite, y la idempotencia evita efectos dobles. Confirmar antes deja abierta la pérdida aunque el lote sea de uno. Leer desde lo más reciente salta los pendientes. Con más retención los mensajes existen, pero el grupo ya los dio por leídos."
+  },
+  {
+    "id": "bigdata-051",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Cinco aplicaciones necesitan los eventos de venta: una los procesa al instante, otra los carga cada noche y en el futuro habrá más. Hoy la tienda llama a cada aplicación por su API y, si una cae, la venta falla. ¿Qué diseño desacopla el sistema?",
+    "opciones": [
+      "Publicar cada venta en un tópico de Kafka y dar a cada aplicación su propio grupo de consumidores",
+      "Mantener las llamadas por API y agregar reintentos hasta que las cinco aplicaciones respondan",
+      "Publicar cada venta en un tópico de Kafka y poner las cinco aplicaciones en un mismo grupo",
+      "Guardar cada venta en un archivo compartido que las cinco aplicaciones revisen cada segundo"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Con un grupo por aplicación, cada una lee todos los eventos a su ritmo y la tienda no depende de ninguna. En un mismo grupo los eventos se repartirían y cada aplicación vería solo una parte. El archivo compartido sufre bloqueos y no controla la posición de lectura. Los reintentos mantienen la dependencia y alargan la venta."
+  },
+  {
+    "id": "bigdata-052",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estas tareas es un caso típico de procesamiento por lotes?",
+    "opciones": [
+      "Calcular la planilla de sueldos al cierre de cada mes",
+      "Bloquear una tarjeta segundos después de un uso sospechoso",
+      "Alertar cuando un sensor de gas supera el límite",
+      "Mostrar la ubicación de un taxi mientras se desplaza"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La planilla trabaja con un conjunto cerrado de datos en un momento programado. El bloqueo de tarjetas, la ubicación del taxi y la alerta de gas pierden utilidad si esperan, por lo que se procesan como flujo continuo."
+  },
+  {
+    "id": "bigdata-053",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Se quiere el total de ventas de los últimos 10 minutos, actualizado cada minuto. ¿Qué tipo de ventana se usa?",
+    "opciones": [
+      "De sesión, con cierre tras 1 minuto sin ventas",
+      "Deslizante, de 10 minutos con avance de 1 minuto",
+      "Fija, de 10 minutos sin superposición entre ventanas",
+      "Global, con un solo resultado al terminar el flujo"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La ventana deslizante se superpone: cada minuto entrega los últimos 10. La fija (tumbling) daría un resultado cada 10 minutos. La de sesión agrupa por actividad y pausas, y la global no emite resultados periódicos por sí misma."
+  },
+  {
+    "id": "bigdata-054",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "En streaming, ¿qué diferencia hay entre el tiempo del evento y el tiempo de procesamiento?",
+    "opciones": [
+      "El primero es cuándo lo trató el sistema; el segundo, cuándo ocurrió el hecho",
+      "El primero se usa en lotes; el segundo, solo en flujos continuos de datos",
+      "El primero es cuándo ocurrió el hecho; el segundo, cuándo lo trató el sistema",
+      "El primero mide la duración del evento; el segundo, la duración de la ventana"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Un evento puede llegar tarde, por ejemplo desde un celular sin señal, y entonces ambos tiempos difieren. La segunda opción los invierte. Ninguno mide duraciones, y los dos conceptos importan sobre todo en flujos continuos."
+  },
+  {
+    "id": "bigdata-055",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una app de delivery calcula pedidos por minuto según la hora del evento. Algunos celulares pierden señal y envían datos hasta 5 minutos tarde, por lo que los conteos salen bajos. No se puede guardar el estado de las ventanas para siempre. ¿Qué mecanismo se configura?",
+    "opciones": [
+      "Un factor de replicación mayor en el tópico de los pedidos",
+      "Una ventana por tiempo de procesamiento con la misma duración",
+      "Un punto de control (checkpoint) que se guarde cada 5 minutos",
+      "Una marca de agua (watermark) que admita 5 minutos de retraso"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La marca de agua espera los datos tardíos hasta el límite y luego cierra la ventana y libera su estado. Agrupar por tiempo de procesamiento cuenta los pedidos en un minuto equivocado. La replicación evita perder mensajes y el punto de control sirve para recuperarse de fallas, pero ninguno trata el retraso."
+  },
+  {
+    "id": "bigdata-056",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un banco debe frenar fraudes en menos de un segundo y entregar cada mes un reporte regulatorio que cuadre al centavo. ¿Qué dos componentes necesita?",
+    "opciones": [
+      "Un flujo que borre las transacciones apenas las evalúa",
+      "Un proceso por lotes cada noche que revise los fraudes del día",
+      "Un flujo que evalúe cada transacción a medida que ocurre",
+      "Un muestreo del 10 % de transacciones para el reporte mensual",
+      "Un proceso por lotes que recalcule el mes con los datos completos"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "El fraude exige evaluar en el momento, y el reporte se calcula mejor sobre el conjunto cerrado y completo. Revisar fraudes por la noche llega tarde. Un muestreo no cuadra al centavo, y borrar las transacciones deja al reporte sin datos."
+  },
+  {
+    "id": "bigdata-057",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tipo de base NoSQL es MongoDB?",
+    "opciones": [
+      "De clave-valor",
+      "Documental",
+      "De columnas anchas",
+      "De grafos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "MongoDB guarda documentos BSON, parecidos a JSON, con campos flexibles. Neo4j es un ejemplo de grafos, Redis de clave-valor y Cassandra de columnas anchas."
+  },
+  {
+    "id": "bigdata-058",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "basica",
+    "tipo": "vf",
+    "enunciado": "Las bases de datos NoSQL escalan principalmente agregando más nodos al clúster.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: la mayoría reparte los datos entre nodos (escalado horizontal), y para crecer se suman servidores. Las bases relacionales tradicionales suelen crecer con un servidor más potente, aunque también existen relacionales distribuidas."
+  },
+  {
+    "id": "bigdata-059",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una red social quiere recomendar «amigos de tus amigos que siguen a la misma banda». ¿Qué tipo de base resuelve mejor esas consultas?",
+    "opciones": [
+      "De columnas anchas",
+      "Documental",
+      "De clave-valor",
+      "De grafos"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "En un grafo las relaciones se guardan como aristas y recorrer varios saltos es directo. En una base documental, de clave-valor o de columnas anchas, cada salto exige otra consulta o duplicar las relaciones, y el costo crece con cada nivel."
+  },
+  {
+    "id": "bigdata-060",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una aplicación guarda mediciones de 200 000 medidores: escribe sin pausa y siempre lee por medidor y rango de fechas. ¿Qué diseño encaja en Cassandra?",
+    "opciones": [
+      "Clave de partición por medidor y mes, con orden por fecha",
+      "Tablas normalizadas unidas por el código del medidor",
+      "Clave de partición por fecha y un filtro sobre el medidor",
+      "Clave de partición única para todos los medidores"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Con medidor y mes como partición, las escrituras se reparten y cada lectura va a pocas particiones ya ordenadas por fecha. Una partición única concentra todo en un nodo. Particionar por fecha carga un solo grupo de nodos al día y obliga a filtrar. Cassandra no ofrece uniones entre tablas."
+  },
+  {
+    "id": "bigdata-061",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos motivos justifican elegir una base relacional en lugar de una NoSQL?",
+    "opciones": [
+      "El esquema de cada registro cambia sin aviso",
+      "El volumen obliga a repartir escrituras entre cientos de nodos",
+      "Se harán consultas variadas que cruzan muchas entidades",
+      "El acceso siempre es por una clave conocida",
+      "Las operaciones modifican varias tablas y deben ser todo o nada"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "Las transacciones sobre varias tablas y las consultas con uniones libres son la fortaleza de las relacionales. El esquema cambiante, el acceso por clave y la escritura repartida en cientos de nodos son motivos frecuentes para elegir NoSQL."
+  },
+  {
+    "id": "bigdata-062",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una tienda guarda en MongoDB cada pedido con los datos completos del cliente dentro. Al cambiar el correo de un cliente hay que actualizar miles de pedidos. Los pedidos deben mostrar la dirección usada en su momento. ¿Qué modelo conviene?",
+    "opciones": [
+      "Guardar en el pedido solo una referencia al cliente, sin la dirección",
+      "Guardar todos los pedidos dentro del documento del cliente",
+      "Guardar en el pedido la dirección de envío y una referencia al cliente",
+      "Guardar el cliente completo en cada pedido y actualizar por las noches"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La dirección es un dato histórico del pedido y conviene copiarla, mientras que el correo se lee del cliente mediante la referencia. Sin la dirección, una mudanza cambiaría pedidos antiguos. Meter los pedidos en el cliente hace crecer el documento hasta el límite de 16 MB. Actualizar de noche mantiene el problema y deja datos desfasados."
+  },
+  {
+    "id": "bigdata-063",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tres propiedades relaciona el teorema CAP?",
+    "opciones": [
+      "Consistencia, disponibilidad y tolerancia a particiones",
+      "Cifrado, autenticación y permisos",
+      "Consistencia, aislamiento y durabilidad de los datos guardados",
+      "Capacidad de cómputo, almacenamiento y rendimiento"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "CAP viene de Consistency, Availability y Partition tolerance. Consistencia, aislamiento y durabilidad son propiedades ACID. Las otras dos listas mezclan conceptos de operación y de seguridad que el teorema no trata."
+  },
+  {
+    "id": "bigdata-064",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Se corta la red entre dos centros de datos. Un sistema de saldos rechaza operaciones en el lado aislado para no mostrar datos desactualizados. ¿Qué prioriza?",
+    "opciones": [
+      "Rendimiento sobre tolerancia a particiones",
+      "Consistencia sobre disponibilidad (CP)",
+      "Disponibilidad sobre consistencia (AP)",
+      "Consistencia y disponibilidad a la vez (CA)"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Al rechazar solicitudes sacrifica disponibilidad para no entregar datos incorrectos, lo que es un comportamiento CP. Un sistema AP respondería con datos quizá antiguos. Durante una partición no se pueden garantizar ambas cosas, y el rendimiento no forma parte del teorema."
+  },
+  {
+    "id": "bigdata-065",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Según el teorema CAP, un sistema distribuido debe elegir entre consistencia y disponibilidad también cuando la red funciona con normalidad.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: la elección obligada aparece cuando hay una partición de red. Sin partición, el sistema puede ofrecer ambas. En ese caso normal, el compromiso que se suele discutir es entre latencia y consistencia."
+  },
+  {
+    "id": "bigdata-066",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una base con 3 réplicas por dato usa escritura con W=1 y lectura con R=1. Un usuario cambia su foto y a veces ve la anterior. Se quiere leer siempre lo último y seguir operando si cae una réplica. ¿Qué valores convienen?",
+    "opciones": [
+      "W=3 y R=1",
+      "W=3 y R=3",
+      "W=2 y R=2",
+      "W=1 y R=2"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Con W+R mayor que 3 la lectura se cruza con al menos una réplica actualizada: 2+2=4, y con una réplica caída aún quedan dos. W=1 y R=2 suman 3, sin garantía de cruce. W=3 cumple la lectura, pero ninguna escritura se completa si cae una réplica, y R=3 falla también en las lecturas."
+  },
+  {
+    "id": "bigdata-067",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cómo organiza los datos un archivo Parquet?",
+    "opciones": [
+      "Por documentos, con etiquetas de apertura y cierre",
+      "Por columnas, dentro de grupos de filas",
+      "Por claves, con un valor binario para cada una",
+      "Por filas, con un registro completo tras otro"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Parquet divide las filas en grupos y, dentro de cada uno, guarda juntos los valores de cada columna. El orden por filas es propio de Avro o CSV, las etiquetas de XML y el acceso por clave de los almacenes clave-valor."
+  },
+  {
+    "id": "bigdata-068",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un flujo escribe eventos uno por uno, los lee siempre completos y su esquema cambia con frecuencia. ¿Qué formato conviene?",
+    "opciones": [
+      "Avro",
+      "CSV",
+      "Parquet",
+      "ORC"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Avro guarda por filas, incluye el esquema y maneja bien su evolución, por lo que es común en mensajería. Parquet y ORC son columnares: rinden al leer pocas columnas de muchos registros y prefieren escrituras en bloque. CSV no guarda esquema ni tipos."
+  },
+  {
+    "id": "bigdata-069",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos razones explican que Parquet ocupe menos y se consulte más rápido que CSV en analítica?",
+    "opciones": [
+      "Guarda cada fila completa en una sola línea",
+      "Mantiene los archivos siempre en la memoria del clúster",
+      "Elimina de forma automática las filas con valores nulos",
+      "Comprime mejor porque junta valores del mismo tipo",
+      "Guarda mínimos y máximos que permiten saltar bloques"
+    ],
+    "correctas": [
+      3,
+      4
+    ],
+    "explicacion": "Los valores parecidos de una columna se codifican y comprimen bien, y las estadísticas por bloque permiten omitir los que no cumplen el filtro. Guardar filas completas es lo que hace CSV. Parquet es un archivo en disco y conserva los nulos."
+  },
+  {
+    "id": "bigdata-070",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un trabajo de Spark genera cada hora 4 000 archivos Parquet de 200 KB. Las consultas diarias son lentas aunque leen pocos gigabytes. ¿Qué medida corrige el problema de fondo?",
+    "opciones": [
+      "Dividir la salida en archivos más pequeños para leer en paralelo",
+      "Compactar la salida en archivos de entre 128 MB y 1 GB",
+      "Cambiar el formato de salida de Parquet a JSON por líneas",
+      "Cambiar la compresión de Snappy a Gzip en cada archivo"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Abrir miles de archivos diminutos y leer sus metadatos cuesta más que leer los datos. Compactarlos reduce esa carga. Otra compresión apenas cambia el tamaño y mantiene la cantidad. JSON pierde la lectura por columnas, y archivos aún más pequeños agravan el problema."
+  },
+  {
+    "id": "bigdata-071",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa recibe eventos por Kafka que nuevas versiones amplían con campos, y además consulta años de historia con agregaciones sobre pocas columnas. Busca buen rendimiento en ambos usos. ¿Qué combinación elige?",
+    "opciones": [
+      "Parquet en los mensajes de Kafka y Avro para el histórico",
+      "Avro con registro de esquemas en Kafka y Parquet para el histórico",
+      "CSV en los mensajes de Kafka y CSV comprimido para el histórico",
+      "JSON sin esquema en Kafka y JSON comprimido para el histórico"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Avro es compacto por registro y el registro de esquemas controla la compatibilidad entre versiones, mientras que Parquet acelera agregaciones sobre pocas columnas. Invertirlos pone cada formato donde rinde peor. CSV y JSON obligan a leer filas completas en el histórico, y sin esquema un cambio puede romper a los consumidores."
+  },
+  {
+    "id": "bigdata-072",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve particionar una tabla por fecha en un data lake?",
+    "opciones": [
+      "Para que cada archivo tenga una copia de respaldo adicional",
+      "Para que las consultas lean solo las fechas que necesitan",
+      "Para que las filas repetidas se eliminen al momento de cargar",
+      "Para que los usuarios tengan contraseñas distintas por fecha"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El motor descarta las particiones que no cumplen el filtro y lee menos datos. Las copias de respaldo dependen de la replicación, los accesos se controlan con permisos y los duplicados se eliminan con reglas de calidad."
+  },
+  {
+    "id": "bigdata-073",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Cuál es la mejor columna para particionar una tabla de ventas que se consulta por mes y tienda, si hay 40 tiendas y 90 millones de tickets?",
+    "opciones": [
+      "Número de ticket",
+      "Hora exacta de la venta",
+      "Monto total de la venta",
+      "Mes de la venta"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El mes aparece en los filtros y produce pocas particiones de buen tamaño. El número de ticket, la hora exacta y el monto tienen muchísimos valores distintos: crearían millones de particiones diminutas que las consultas no aprovecharían."
+  },
+  {
+    "id": "bigdata-074",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿En qué se diferencian la partición y el bucketing en Hive o Spark?",
+    "opciones": [
+      "La partición reparte filas en un número fijo de archivos; el bucketing crea carpetas por valor",
+      "La partición comprime cada columna por separado; el bucketing comprime cada fila completa",
+      "La partición crea carpetas por valor; el bucketing reparte filas en un número fijo de archivos",
+      "La partición copia los datos en otros nodos; el bucketing los ordena en la memoria del driver"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La partición separa por valor, lo que sirve para columnas con pocos valores. El bucketing aplica una función hash y conviene en columnas de muchos valores que se usan en joins. La segunda opción los invierte, y las otras describen compresión y replicación."
+  },
+  {
+    "id": "bigdata-075",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una base distribuida reparte clientes por la primera letra del apellido. Los nodos con Q, R y S están al 90 % y otros al 10 %. Se agregarán nodos cada trimestre. ¿Qué dos medidas mejoran el reparto?",
+    "opciones": [
+      "Repartir según la primera letra del nombre",
+      "Repartir según un hash del id de cliente",
+      "Enviar todos los clientes nuevos al nodo con menos carga",
+      "Duplicar el disco de los nodos que están más cargados",
+      "Usar hashing consistente para mover pocos datos al agregar nodos"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "El hash del id distribuye de manera pareja, y el hashing consistente limita cuánto se mueve al sumar nodos. Las iniciales del nombre también están sesgadas. Más disco no reparte la carga de consultas. Mandar todo lo nuevo a un nodo lo convierte en el siguiente saturado."
+  },
+  {
+    "id": "bigdata-076",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué dimensión de la calidad de datos se incumple si el 30 % de los clientes no tiene teléfono registrado?",
+    "opciones": [
+      "Oportunidad",
+      "Unicidad",
+      "Consistencia",
+      "Completitud"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La completitud mide si están los datos requeridos. La unicidad busca registros duplicados, la consistencia que los sistemas no se contradigan y la oportunidad que el dato esté disponible y vigente cuando se necesita."
+  },
+  {
+    "id": "bigdata-077",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un reporte muestra un monto extraño y el analista necesita saber de qué tablas viene y qué transformaciones pasó. ¿Qué herramienta de gobierno responde eso?",
+    "opciones": [
+      "El glosario de negocio",
+      "El plan de retención",
+      "El linaje de datos",
+      "La matriz de accesos"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El linaje muestra el recorrido del dato desde su origen hasta el reporte. El glosario define términos, la matriz de accesos indica quién puede ver qué y el plan de retención establece cuánto tiempo se guarda."
+  },
+  {
+    "id": "bigdata-078",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Cuál es la función habitual del responsable de datos (data steward)?",
+    "opciones": [
+      "Cuidar las definiciones y la calidad de los datos de su área",
+      "Administrar los servidores donde corre la base de datos",
+      "Aprobar el presupuesto anual de la plataforma de datos",
+      "Programar los modelos de aprendizaje automático del área"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El data steward mantiene definiciones, reglas y calidad, y coordina las correcciones. Los servidores son tarea de la administración de bases de datos o infraestructura, los modelos de la ciencia de datos y el presupuesto de la gerencia."
+  },
+  {
+    "id": "bigdata-079",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos técnicas reducen la exposición de datos personales en un entorno de análisis?",
+    "opciones": [
+      "Copiar la tabla completa a la laptop de cada analista",
+      "Enmascarar el número de documento en las vistas de los analistas",
+      "Reemplazar el id real por un seudónimo guardado aparte",
+      "Comprimir los archivos con un algoritmo más eficiente",
+      "Publicar los datos en una carpeta sin registro de accesos"
+    ],
+    "correctas": [
+      1,
+      2
+    ],
+    "explicacion": "El enmascaramiento oculta el dato y la seudonimización lo separa de la identidad, que queda protegida en otro lugar. Las copias en laptops multiplican el riesgo. La compresión no protege el contenido, y sin registro de accesos no se puede saber quién vio los datos."
+  },
+  {
+    "id": "bigdata-080",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Dos áreas reportan distinta cantidad de «clientes activos» el mismo día: una cuenta compras de 30 días y la otra de 90. Los datos de origen son correctos y los procesos no fallan. ¿Qué resuelve la causa?",
+    "opciones": [
+      "Ejecutar ambos procesos a la misma hora y comparar los resultados cada día",
+      "Mostrar en el tablero el promedio de las dos cifras hasta nuevo aviso",
+      "Acordar una definición única en el glosario y calcularla en una sola tabla",
+      "Eliminar los clientes duplicados en el sistema de origen y volver a cargar"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El problema es de gobierno: un mismo término con dos definiciones. Se arregla con una definición acordada y un cálculo común. La hora de ejecución y los duplicados no explican la diferencia, porque los procesos y los datos están bien. Promediar crea una tercera cifra sin significado."
+  },
+  {
+    "id": "bigdata-081",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una clínica carga datos cada noche. Un cambio en el sistema de origen convirtió los pesos de kilogramos a libras y nadie lo notó en tres semanas. ¿Qué control lo habría detectado la primera noche?",
+    "opciones": [
+      "Una copia de seguridad de la base de origen antes de cada carga nocturna",
+      "Una prueba automática de rangos y promedios habituales",
+      "Una prueba automática que confirme que la columna de peso no tiene nulos",
+      "Un permiso de solo lectura para los analistas que consultan la tabla"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Pasar de kilogramos a libras multiplica los valores por unos 2,2, así que un control de rangos y promedios salta de inmediato. La copia de seguridad ayuda a restaurar, pero no avisa. El peso sigue teniendo valores, por lo que la prueba de nulos pasa. El permiso de lectura no revisa contenidos."
+  },
+  {
+    "id": "bigdata-082",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "En los sueldos 1 200, 1 300, 1 400, 1 500 y 9 600, ¿qué medida representa mejor el sueldo típico?",
+    "opciones": [
+      "La varianza",
+      "La media",
+      "La mediana",
+      "El rango"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La mediana es 1 400 y no se altera por el valor extremo. La media sube a 3 000, más de lo que gana casi todo el grupo. El rango y la varianza miden dispersión, no un valor típico."
+  },
+  {
+    "id": "bigdata-083",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué mide la desviación estándar?",
+    "opciones": [
+      "Cuánto se alejan los datos de su media",
+      "Cuánto se relacionan dos variables entre sí",
+      "Cuál es el valor central de los datos",
+      "Cuál es el valor que más se repite"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La desviación estándar resume la dispersión alrededor de la media. El valor más repetido es la moda, el central es la mediana y la relación entre dos variables se mide con la correlación."
+  },
+  {
+    "id": "bigdata-084",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "El consumo de helado y los ahogamientos suben en los mismos meses, con una correlación de 0,9. ¿Qué conclusión es válida?",
+    "opciones": [
+      "El consumo de helado causa el 90 % de los ahogamientos registrados",
+      "Los ahogamientos causan que las personas compren más helado",
+      "Las dos variables varían juntas, quizá por un tercer factor como el calor",
+      "La correlación es falsa, porque no existe una causa directa entre ambas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La correlación describe que dos variables se mueven juntas, no por qué. El calor aumenta las dos. El coeficiente 0,9 no es un porcentaje de casos causados. Tampoco es falsa: la asociación existe, solo que no prueba una causa."
+  },
+  {
+    "id": "bigdata-085",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una encuesta sobre el uso de internet se aplicó solo por formulario web. ¿Qué problema tiene?",
+    "opciones": [
+      "Tamaño de muestra insuficiente, porque la web limita las respuestas",
+      "Sesgo de selección, porque excluye a quienes no usan internet",
+      "Error de redondeo, porque las respuestas se guardan como texto",
+      "Sobreajuste, porque el modelo memorizó las respuestas de la web"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Quienes no tienen internet no pueden responder, así que el resultado no representa a toda la población. Una muestra más grande por el mismo canal conservaría el sesgo. El sobreajuste es propio de los modelos, y el redondeo no interviene aquí."
+  },
+  {
+    "id": "bigdata-086",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Un valor p de 0,03 significa que hay un 3 % de probabilidad de que la hipótesis nula sea verdadera.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: el valor p es la probabilidad de obtener un resultado tan extremo como el observado, o más, si la hipótesis nula fuera cierta. No mide la probabilidad de que la hipótesis nula sea verdadera."
+  },
+  {
+    "id": "bigdata-087",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un hospital A tiene mayor porcentaje de recuperación total que el B. Pero, al separar por gravedad, B supera a A tanto en casos leves como en graves. A recibe sobre todo casos leves. ¿Cómo se interpreta?",
+    "opciones": [
+      "Es un efecto de la media; con la mediana ambos hospitales quedarían iguales",
+      "Es una prueba de que A es mejor; el total usa más datos que los subgrupos",
+      "Es la paradoja de Simpson; conviene comparar dentro de cada nivel de gravedad",
+      "Es un error de cálculo; el total debe coincidir siempre con los subgrupos"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La gravedad influye en la recuperación y está repartida de forma desigual, por lo que el total engaña. Comparar casos similares muestra que B rinde mejor. No hay error de cálculo, ya que el fenómeno es posible con cifras correctas. Tener más datos no corrige la mezcla, y la mediana no interviene en porcentajes."
+  },
+  {
+    "id": "bigdata-088",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tipo de analítica responde a la pregunta «¿qué pasó?»?",
+    "opciones": [
+      "Predictiva",
+      "Descriptiva",
+      "Diagnóstica",
+      "Prescriptiva"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La analítica descriptiva resume lo ocurrido, por ejemplo con reportes de ventas. La diagnóstica busca por qué pasó, la predictiva estima qué pasará y la prescriptiva recomienda qué hacer."
+  },
+  {
+    "id": "bigdata-089",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una aerolínea usa un sistema que, según la demanda prevista, indica qué precio fijar en cada vuelo para ganar más. ¿Qué tipo de analítica es?",
+    "opciones": [
+      "Descriptiva",
+      "Prescriptiva",
+      "Diagnóstica",
+      "Predictiva"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El sistema recomienda una acción concreta, el precio, para alcanzar un objetivo. La predicción de la demanda es solo un insumo: por sí sola sería predictiva. La diagnóstica explica causas y la descriptiva resume lo ocurrido."
+  },
+  {
+    "id": "bigdata-090",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Las ventas bajaron 15 % en junio. Un analista desglosa por región, producto y canal hasta hallar que faltó stock en el norte. ¿Qué tipo de analítica aplicó?",
+    "opciones": [
+      "Diagnóstica",
+      "Predictiva",
+      "Prescriptiva",
+      "Descriptiva"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Buscó la causa del resultado mediante desgloses, y eso es diagnóstico. Informar la baja de 15 % sería descriptivo, estimar las ventas de julio sería predictivo y recomendar cuánto stock enviar sería prescriptivo."
+  },
+  {
+    "id": "bigdata-091",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una operadora ya tiene tableros de bajas por mes y sabe que se van sobre todo clientes con fallas repetidas. Ahora quiere anticipar quién se irá y decidir qué oferta darle con un presupuesto limitado. ¿Qué dos proyectos corresponden a lo que falta?",
+    "opciones": [
+      "Un tablero con las bajas mensuales separadas por departamento",
+      "Un reporte con el total de ofertas entregadas el mes anterior",
+      "Un modelo que estime la probabilidad de baja de cada cliente",
+      "Una optimización que asigne ofertas según probabilidad, valor y costo",
+      "Un análisis de las causas de las bajas del año pasado"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "Anticipar las bajas es analítica predictiva, y repartir las ofertas con presupuesto limitado es prescriptiva. El tablero y el reporte son descriptivos, y el análisis de causas es diagnóstico: la empresa ya tiene cubiertas esas etapas."
+  },
+  {
+    "id": "bigdata-092",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué distingue al aprendizaje supervisado del no supervisado?",
+    "opciones": [
+      "Usa una persona que aprueba cada predicción",
+      "Usa datos sin etiquetas para descubrir grupos",
+      "Entrena con datos de respuesta conocida",
+      "Usa siempre redes neuronales de muchas capas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "En el supervisado cada ejemplo trae su etiqueta o valor esperado. Descubrir grupos sin etiquetas es no supervisado. El nombre no alude a una persona que vigile el modelo, y puede usarse con algoritmos simples, como la regresión lineal."
+  },
+  {
+    "id": "bigdata-093",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una tienda quiere dividir a sus clientes en grupos con hábitos parecidos, sin tener categorías definidas. ¿Qué algoritmo sirve?",
+    "opciones": [
+      "Regresión lineal",
+      "Regresión logística",
+      "K-means",
+      "Árbol de decisión"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "K-means agrupa registros por similitud sin necesitar etiquetas. La regresión logística y los árboles de decisión aprenden de ejemplos con la categoría conocida, y la regresión lineal predice un número a partir de valores históricos."
+  },
+  {
+    "id": "bigdata-094",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Para qué se separa un conjunto de prueba antes de entrenar un modelo?",
+    "opciones": [
+      "Para acelerar el entrenamiento con menos columnas",
+      "Para entrenar el modelo con más ejemplos al final",
+      "Para medir su rendimiento con datos que no ha visto",
+      "Para eliminar los valores atípicos del entrenamiento"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Evaluar con datos no vistos muestra si el modelo generaliza. Usar la prueba para entrenar invalida esa medición. Los atípicos se tratan en la limpieza de datos, y reducir columnas es selección de características."
+  },
+  {
+    "id": "bigdata-095",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un modelo que predice morosidad logra 99 % de exactitud en pruebas y falla en producción. Entre sus variables está «cantidad de llamadas de cobranza», que se registra después de que el cliente deja de pagar. ¿Cuál es el problema?",
+    "opciones": [
+      "Deriva de datos: el comportamiento de los clientes cambió con el tiempo",
+      "Subajuste: el modelo es demasiado simple para captar los patrones",
+      "Desbalance de clases: hay pocos clientes morosos en el entrenamiento",
+      "Fuga de datos: usa información que no existe al momento de predecir"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Las llamadas de cobranza son consecuencia de la morosidad, así que el modelo «ve» la respuesta en las pruebas. Con subajuste el resultado en pruebas sería malo. El desbalance puede inflar la exactitud, pero la pista clara es la variable posterior al hecho. La deriva aparece con los meses, y aquí el modelo nunca funcionó en producción."
+  },
+  {
+    "id": "bigdata-096",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "En 100 000 transacciones hay 200 fraudes. Un modelo marca todo como «normal» y su autor celebra una exactitud de 99,8 %. ¿Qué evaluación muestra mejor su utilidad?",
+    "opciones": [
+      "El error cuadrático medio entre la predicción y la realidad",
+      "El recall de la clase normal, que en este caso es 100 %",
+      "La exactitud en otra muestra con la misma proporción de fraudes",
+      "El recall de la clase fraude, que en este caso es 0 %"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El modelo no detecta ningún fraude, y el recall de esa clase lo muestra. La exactitud en otra muestra igual de desbalanceada volverá a ser alta. El error cuadrático medio también saldría bajo por la misma razón. El recall de la clase normal solo confirma que acierta lo fácil."
+  },
+  {
+    "id": "bigdata-097",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué gráfico conviene para mostrar la evolución de las ventas mensuales durante dos años?",
+    "opciones": [
+      "Histograma",
+      "Gráfico circular",
+      "Gráfico de líneas",
+      "Diagrama de dispersión"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La línea muestra la tendencia a lo largo del tiempo. El circular compara partes de un total en un solo momento, la dispersión relaciona dos variables numéricas y el histograma muestra la distribución de una variable."
+  },
+  {
+    "id": "bigdata-098",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un analista quiere ver si el tiempo de entrega se relaciona con la distancia, usando 5 000 pedidos. ¿Qué gráfico elige?",
+    "opciones": [
+      "Gráfico circular",
+      "Diagrama de dispersión",
+      "Gráfico de áreas",
+      "Gráfico de barras apiladas"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La dispersión ubica cada pedido según distancia y tiempo, y deja ver la relación y los casos atípicos. Las barras apiladas comparan composiciones, el de áreas muestra volúmenes en el tiempo y el circular reparte un total."
+  },
+  {
+    "id": "bigdata-099",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un gráfico de barras compara la satisfacción de dos sedes, 86 % y 88 %. El eje vertical empieza en 85 % y una barra parece el triple de la otra. El informe decidirá el cierre de una sede. ¿Qué corrección es la más adecuada?",
+    "opciones": [
+      "Mantener el eje y agregar una nota al final del informe con los datos",
+      "Cambiar a un gráfico circular con el 86 % y el 88 % como porciones",
+      "Iniciar el eje en 0 y mostrar los valores con el tamaño de la muestra",
+      "Mantener el eje y cambiar los colores para que la diferencia sea más suave"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "En las barras, la longitud representa el valor, así que un eje cortado exagera la diferencia. Empezar en 0 y dar el tamaño de la muestra permite juzgar si 2 puntos importan. El color no corrige la proporción. Las dos cifras no son partes de un total, por lo que el circular no aplica. Una nota al final deja la imagen engañosa."
+  },
+  {
+    "id": "bigdata-100",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un tablero para la gerencia tiene 24 gráficos, usa rojo y verde para distinguir estados y tarda 40 segundos en abrir. Los gerentes solo revisan tres indicadores. ¿Qué dos cambios atienden los problemas descritos?",
+    "opciones": [
+      "Dejar los tres indicadores en la vista inicial y el resto en un detalle aparte",
+      "Mostrar todas las filas de la base debajo de cada gráfico",
+      "Pasar los 24 gráficos a tres dimensiones para que se distingan mejor",
+      "Agregar más tonos de rojo y verde para separar los estados",
+      "Distinguir los estados con íconos o texto, sin depender solo del color"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "Con menos gráficos iniciales se carga menos y se ve primero lo que se usa. Los íconos o el texto ayudan a quienes no distinguen rojo de verde. Las tres dimensiones deforman la comparación, más tonos de los mismos colores agravan la confusión y mostrar todas las filas hace el tablero aún más lento."
+  },
+  {
+    "id": "bigdata-101",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué V del Big Data se refiere a la cantidad de datos que se genera y almacena?",
+    "opciones": [
+      "Velocidad",
+      "Veracidad",
+      "Volumen",
+      "Variedad"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El volumen trata del tamaño, desde terabytes hasta petabytes o más. La velocidad es el ritmo de llegada, la variedad son los formatos y la veracidad es la confianza en los datos."
+  },
+  {
+    "id": "bigdata-102",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál es el objetivo final que expresa la V de «valor»?",
+    "opciones": [
+      "Guardar la mayor cantidad posible de registros",
+      "Comprar los servidores más costosos del mercado",
+      "Calcular el precio de venta de cada base de datos",
+      "Obtener un beneficio útil a partir de los datos"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Los datos valen cuando mejoran una decisión o un proceso. No se trata del precio de la base, de acumular por acumular ni del costo de los equipos."
+  },
+  {
+    "id": "bigdata-103",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un banco debe decidir en 300 milisegundos si aprueba cada pago, con 9 000 pagos por segundo. ¿Qué par de V domina el problema?",
+    "opciones": [
+      "Valor y veracidad",
+      "Velocidad y volumen",
+      "Veracidad y variedad",
+      "Variedad y valor"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El tiempo de respuesta apunta a la velocidad, y la cantidad de pagos al volumen. Los pagos tienen un formato uniforme, así que la variedad no es el reto, y el caso no habla de datos dudosos ni de falta de utilidad."
+  },
+  {
+    "id": "bigdata-104",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos acciones mejoran la veracidad de los datos de ventas?",
+    "opciones": [
+      "Aceptar archivos en más formatos",
+      "Recibir los datos con más frecuencia",
+      "Validar que las fechas sean posibles",
+      "Eliminar registros duplicados",
+      "Guardar los datos en más discos"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "Quitar duplicados y validar valores hace más confiables los datos. Más discos atienden el volumen, más frecuencia la velocidad y más formatos la variedad."
+  },
+  {
+    "id": "bigdata-105",
+    "curso": "bigdata",
+    "tema": "Las V del Big Data",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa compró un clúster para guardar clics de su web. Dos años después tiene 800 TB, nadie los consulta y la gerencia pide ampliar el clúster. ¿Qué se debe proponer primero?",
+    "opciones": [
+      "Agregar videos y audios para que el conjunto tenga una mayor variedad de formatos",
+      "Ampliar el clúster y esperar a que algún área encuentre un uso para los datos",
+      "Pasar la recolección de clics a tiempo real para que los datos sean más recientes",
+      "Definir qué decisiones se tomarán con los datos y conservar solo lo que las sirva"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El problema es la falta de valor, no de capacidad. Ampliar aumenta el gasto sin beneficio. Más velocidad o variedad suma datos que tampoco se usarán."
+  },
+  {
+    "id": "bigdata-106",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué son los metadatos?",
+    "opciones": [
+      "Datos que se guardan en más de un servidor a la vez",
+      "Datos que se borraron y ya no se pueden recuperar",
+      "Datos que solo contienen números enteros positivos",
+      "Datos que describen otros datos, como autor o fecha"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Los metadatos informan sobre origen, formato, tamaño o significado. Los datos borrados, los números enteros y las copias replicadas son otras cosas."
+  },
+  {
+    "id": "bigdata-107",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿En qué categoría entra una tabla de una base relacional con columnas de tipo fijo?",
+    "opciones": [
+      "Metadatos de negocio",
+      "Datos semiestructurados",
+      "Datos no estructurados",
+      "Datos estructurados"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Sus filas y columnas siguen un esquema definido. Los semiestructurados tienen etiquetas flexibles, como JSON, los no estructurados no siguen un modelo, como un video, y los metadatos describen otros datos."
+  },
+  {
+    "id": "bigdata-108",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una encuesta pregunta el nivel de satisfacción con las opciones bajo, medio y alto. ¿De qué tipo es esa variable?",
+    "opciones": [
+      "Cualitativa ordinal",
+      "Cuantitativa discreta",
+      "Cuantitativa continua",
+      "Cualitativa nominal"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Son categorías con un orden natural. En una variable nominal, como el distrito, no hay orden. Las cuantitativas se miden con números: continuas, como el peso, o discretas, como la cantidad de hijos."
+  },
+  {
+    "id": "bigdata-109",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Un archivo CSV obliga a que todas sus columnas tengan un tipo de dato definido dentro del propio archivo.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Es falso: el CSV guarda solo texto separado por comas y no declara tipos. Quien lo lee decide si «001» es número o texto, y de ahí vienen muchos errores de carga."
+  },
+  {
+    "id": "bigdata-110",
+    "curso": "bigdata",
+    "tema": "Tipos de datos",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa importa códigos postales y números de documento como enteros. Los que empiezan en cero pierden dígitos y los cruces con otra base fallan. ¿Qué corrección es la adecuada?",
+    "opciones": [
+      "Eliminar los registros cuyo código comienza con cero antes del cruce",
+      "Guardarlos como decimales, porque así conservan los ceros iniciales",
+      "Guardarlos como texto, porque son identificadores y no cantidades",
+      "Sumar un millón a cada valor para que todos tengan la misma longitud"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Con un código no se hacen cálculos, y el texto conserva los ceros. Los decimales también los pierden. Sumar un millón altera el dato y rompe el cruce, y eliminar registros pierde clientes válidos."
+  },
+  {
+    "id": "bigdata-111",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué herramienta se usa para programar y ordenar las tareas de un flujo de datos?",
+    "opciones": [
+      "Apache Cassandra",
+      "Apache Parquet",
+      "Apache Airflow",
+      "Apache HTTP Server"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Airflow define flujos como grafos de tareas con dependencias y horarios. Parquet es un formato de archivo, Cassandra una base NoSQL y HTTP Server un servidor web."
+  },
+  {
+    "id": "bigdata-112",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve un área de preparación (staging) en un proceso de carga?",
+    "opciones": [
+      "Para dejar los datos extraídos antes de transformarlos",
+      "Para guardar las contraseñas de las bases de datos de origen",
+      "Para ejecutar las transacciones de venta de los clientes",
+      "Para mostrar los reportes finales a los gerentes de cada área"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Staging separa la extracción de la transformación, evita consultar de nuevo el origen y facilita reprocesar. Los reportes van en la capa final, las contraseñas en un gestor de secretos y las ventas en el sistema transaccional."
+  },
+  {
+    "id": "bigdata-113",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un flujo depende de un archivo que a veces llega tarde, y el reporte sale vacío. ¿Qué se configura?",
+    "opciones": [
+      "Una eliminación del archivo cada vez que se demora",
+      "Una hora fija más temprana para iniciar todo el flujo",
+      "Una tarea que espere el archivo y avise si pasa el límite",
+      "Una copia del reporte de ayer con la fecha de hoy"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Un sensor inicia la carga cuando el archivo existe y alerta si no llega. Empezar antes empeora el problema, repetir el reporte de ayer engaña a quien lo lee y eliminar el archivo pierde los datos."
+  },
+  {
+    "id": "bigdata-114",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos comprobaciones detectan que una carga quedó incompleta?",
+    "opciones": [
+      "Comparar la cantidad de filas del origen y del destino",
+      "Comparar el nombre del servidor de origen y del destino",
+      "Comparar el tamaño de la pantalla de los usuarios",
+      "Comparar la suma de montos del origen y del destino",
+      "Comparar la versión del navegador de los analistas"
+    ],
+    "correctas": [
+      0,
+      3
+    ],
+    "explicacion": "Los conteos y los totales de control revelan filas faltantes o alteradas. El nombre del servidor, la pantalla y el navegador no dicen nada de los datos cargados."
+  },
+  {
+    "id": "bigdata-115",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un proceso ELT carga 500 millones de filas diarias y cada transformación recalcula los tres años de historia. El costo del almacén se triplicó. ¿Qué cambio conserva el resultado y baja el costo?",
+    "opciones": [
+      "Vistas sin materializar que recalculen la historia en cada consulta de usuario",
+      "Un proceso mensual en lugar del diario, aunque el negocio lo use cada mañana",
+      "Más capacidad de cómputo para que el recálculo completo termine antes",
+      "Modelos incrementales que procesen solo las particiones nuevas o modificadas"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Procesar solo lo que cambió evita leer tres años cada día. Las vistas trasladan el recálculo a cada consulta, más capacidad sube el gasto y una carga mensual incumple la necesidad diaria."
+  },
+  {
+    "id": "bigdata-116",
+    "curso": "bigdata",
+    "tema": "ETL/ELT",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una API de origen permite 100 llamadas por minuto y falla de forma esporádica. ¿Qué dos medidas hacen confiable la extracción?",
+    "opciones": [
+      "Mil llamadas simultáneas para terminar antes",
+      "Reintentos con espera creciente entre intentos",
+      "Un registro de errores que nadie revise",
+      "Un borrado del destino cada vez que falla una llamada",
+      "Un punto de control que guarde hasta dónde se llegó"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "La espera creciente respeta el límite y supera fallas breves, y el punto de control evita empezar de cero. Mil llamadas provocan el bloqueo, borrar el destino pierde avance y un registro sin revisar no corrige nada."
+  },
+  {
+    "id": "bigdata-117",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es un data mart?",
+    "opciones": [
+      "Un conjunto de datos analíticos para un área",
+      "Un servidor que respalda el correo de la empresa",
+      "Una tienda en línea donde se venden bases de datos",
+      "Un lenguaje para escribir consultas sobre documentos"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El data mart reúne los datos que necesita, por ejemplo, ventas o finanzas. Suele alimentarse del data warehouse. No es una tienda, un respaldo ni un lenguaje."
+  },
+  {
+    "id": "bigdata-118",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué diferencia al modelo en copo de nieve del modelo en estrella?",
+    "opciones": [
+      "En el copo de nieve las dimensiones se normalizan en varias tablas",
+      "En el copo de nieve los hechos se guardan sin ninguna dimensión",
+      "En el copo de nieve cada consulta necesita menos uniones de tablas",
+      "En el copo de nieve los datos se guardan como documentos JSON"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Normalizar dimensiones ahorra espacio y suma uniones, por lo que las consultas suelen ser más complejas. Sigue habiendo hechos y dimensiones, y ambos modelos usan tablas relacionales."
+  },
+  {
+    "id": "bigdata-119",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué contiene la capa «oro» en una arquitectura medallón?",
+    "opciones": [
+      "Datos cifrados que solo puede abrir el proveedor",
+      "Datos depurados, pero sin reglas de negocio aplicadas",
+      "Datos agregados y listos para los reportes del negocio",
+      "Datos originales tal como llegaron desde la fuente"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Bronce guarda lo original, plata lo depurado y oro lo que consume el negocio. El cifrado no distingue las capas, porque puede aplicarse a todas."
+  },
+  {
+    "id": "bigdata-120",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Los analistas de un almacén columnar ejecutan SELECT * sobre una tabla de 200 columnas y pagan por dato leído. ¿Qué recomendación baja el costo?",
+    "opciones": [
+      "Agregar un ORDER BY a la consulta",
+      "Agregar un LIMIT 10 a la consulta",
+      "Ejecutar la consulta de madrugada",
+      "Elegir solo las columnas necesarias"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "En un almacén columnar se leen solo las columnas pedidas. Ordenar agrega trabajo, LIMIT suele recortar el resultado después de leer y la hora no cambia los datos leídos."
+  },
+  {
+    "id": "bigdata-121",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un data lake guarda datos personales de clientes europeos. Uno exige que se borren los suyos, repartidos en miles de archivos Parquet. ¿Qué facilita cumplir?",
+    "opciones": [
+      "Un cambio de formato a CSV para que los archivos se puedan editar a mano",
+      "Un formato de tabla que permita DELETE por clave, con limpieza de versiones",
+      "Un script que abra cada archivo y reemplace el nombre por espacios en blanco",
+      "Un permiso que oculte los archivos a los analistas, pero los mantenga intactos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Delta Lake o Iceberg borran filas por clave, y la limpieza de versiones elimina los archivos antiguos que aún las contienen. Reescribir a mano es frágil. Ocultar no es borrar, y editar miles de CSV no es viable."
+  },
+  {
+    "id": "bigdata-122",
+    "curso": "bigdata",
+    "tema": "Data warehouse, data lake y lakehouse",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una cadena define el grano de su tabla de hechos como «una fila por producto y ticket». ¿Qué dos medidas se pueden sumar sin error en esa tabla?",
+    "opciones": [
+      "El precio unitario del producto",
+      "La cantidad vendida del producto",
+      "El porcentaje de descuento de la línea",
+      "El importe de la línea del ticket",
+      "El total del ticket repetido en cada línea"
+    ],
+    "correctas": [
+      1,
+      3
+    ],
+    "explicacion": "La cantidad y el importe corresponden al grano y son aditivos. El total del ticket repetido se contaría una vez por línea. Sumar porcentajes o precios unitarios no tiene significado: se promedian o se recalculan."
+  },
+  {
+    "id": "bigdata-123",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál es el tamaño de bloque habitual de HDFS en Hadoop 3?",
+    "opciones": [
+      "128 MB",
+      "1 MB",
+      "4 KB",
+      "10 GB"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El valor por defecto es 128 MB, pensado para leer archivos grandes en secuencia. Los 4 KB son típicos de sistemas de archivos de escritorio, y los otros valores no son el predeterminado."
+  },
+  {
+    "id": "bigdata-124",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "basica",
+    "tipo": "vf",
+    "enunciado": "En MapReduce, la función map procesa los datos de entrada y emite pares de clave y valor.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: map emite pares intermedios, que se agrupan por clave y luego pasan a reduce, donde se combinan para producir el resultado."
+  },
+  {
+    "id": "bigdata-125",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué significa «llevar el cómputo a los datos» en Hadoop?",
+    "opciones": [
+      "Ejecutar la tarea en el nodo que ya tiene el bloque",
+      "Guardar los programas dentro de una base relacional",
+      "Enviar los datos a la computadora del programador",
+      "Copiar todos los datos al nodo con más procesadores"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Mover un programa pequeño cuesta menos que mover bloques grandes por la red. Las opciones que copian los datos a un nodo o a una computadora hacen lo contrario, y las bases relacionales no participan."
+  },
+  {
+    "id": "bigdata-126",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué evita configurar un NameNode en espera (standby)?",
+    "opciones": [
+      "Que los usuarios guarden archivos sin permisos de acceso",
+      "Que la caída de un DataNode borre sus bloques replicados",
+      "Que la caída del NameNode deje inaccesible todo HDFS",
+      "Que los archivos pequeños ocupen memoria en el NameNode"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Sin alta disponibilidad, el NameNode es un punto único de falla. La pérdida de un DataNode ya la cubre la replicación. El NameNode en espera no reduce los metadatos ni administra permisos."
+  },
+  {
+    "id": "bigdata-127",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos componentes pertenecen a YARN?",
+    "opciones": [
+      "DataNode",
+      "NodeManager",
+      "ResourceManager",
+      "Metastore",
+      "NameNode"
+    ],
+    "correctas": [
+      1,
+      2
+    ],
+    "explicacion": "ResourceManager reparte los recursos del clúster y NodeManager controla los contenedores de cada nodo. NameNode y DataNode son de HDFS, y el Metastore es el catálogo de Hive."
+  },
+  {
+    "id": "bigdata-128",
+    "curso": "bigdata",
+    "tema": "Hadoop",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un clúster de HDFS tiene 200 millones de archivos de 30 KB. El NameNode se queda sin memoria, aunque sobran discos. ¿Qué solución ataca la causa?",
+    "opciones": [
+      "Subir el factor de replicación para que las lecturas sean más rápidas",
+      "Unir los archivos en otros más grandes, por ejemplo Parquet o SequenceFile",
+      "Reducir el tamaño de bloque a 30 KB para que coincida con los archivos",
+      "Agregar DataNodes para que haya más espacio donde repartir los bloques"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El NameNode guarda en memoria cada archivo y cada bloque, así que hay que reducir su número. Más DataNodes agregan disco, no memoria al NameNode. Las réplicas extra le suman trabajo, y bloques de 30 KB no reducen la cantidad de archivos."
+  },
+  {
+    "id": "bigdata-129",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué biblioteca de Spark se usa para consultar datos con SQL y DataFrames?",
+    "opciones": [
+      "GraphX",
+      "Spark Core RDD",
+      "Spark SQL",
+      "MLlib"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Spark SQL ofrece consultas y DataFrames optimizados. MLlib contiene algoritmos de aprendizaje automático, GraphX trabaja con grafos y los RDD son la interfaz de bajo nivel."
+  },
+  {
+    "id": "bigdata-130",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estas operaciones es una acción en Spark?",
+    "opciones": [
+      "withColumn()",
+      "select()",
+      "count()",
+      "filter()"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "count() dispara la ejecución y devuelve un número. Las otras tres son transformaciones: describen un DataFrame nuevo y no se ejecutan hasta que aparece una acción."
+  },
+  {
+    "id": "bigdata-131",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué ventaja tiene un DataFrame de Spark frente a un RDD?",
+    "opciones": [
+      "Los datos se guardan siempre en una base de datos relacional",
+      "Las transformaciones se ejecutan apenas se escriben en el código",
+      "El optimizador Catalyst puede mejorar su plan de ejecución",
+      "El programador controla a mano cada byte de memoria usado"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El DataFrame tiene esquema, y Catalyst reordena filtros y elige uniones. Con un RDD Spark no ve qué hace cada función. Los datos no pasan a una base relacional, y ambos se evalúan de forma perezosa."
+  },
+  {
+    "id": "bigdata-132",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos diferencias hay entre coalesce() y repartition() en Spark?",
+    "opciones": [
+      "repartition() puede aumentar el número de particiones",
+      "coalesce() ordena las filas y repartition() las borra",
+      "repartition() solo funciona con archivos de texto",
+      "coalesce() reduce particiones sin un shuffle completo",
+      "coalesce() convierte el DataFrame en una lista local"
+    ],
+    "correctas": [
+      0,
+      3
+    ],
+    "explicacion": "coalesce() junta particiones existentes con poco movimiento, y repartition() redistribuye todo y permite subir o bajar la cantidad. Ninguna borra filas, depende del formato ni lleva los datos al driver."
+  },
+  {
+    "id": "bigdata-133",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un trabajo de Spark usa una función de Python (UDF) para pasar textos a mayúsculas en 2 000 millones de filas y tarda tres horas. ¿Qué cambio es el más efectivo?",
+    "opciones": [
+      "Dividir la UDF en varias funciones de Python más cortas",
+      "Pasar los datos a pandas en el driver y convertirlos allí",
+      "Reemplazar la UDF por la función nativa upper()",
+      "Llamar a la UDF dos veces para aprovechar la caché"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Las funciones nativas corren dentro del motor y se optimizan, mientras que la UDF mueve cada fila entre la JVM y Python. Repetir la llamada o dividirla mantiene ese costo, y el driver no soporta 2 000 millones de filas."
+  },
+  {
+    "id": "bigdata-134",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "En un join, una tarea tarda 40 minutos y las demás 1 minuto, porque un cliente concentra el 35 % de las ventas. ¿Qué opción conviene probar primero en Spark 3 o superior?",
+    "opciones": [
+      "La ejecución adaptativa (AQE) con manejo de joins sesgados",
+      "El guardado de las ventas en un único archivo muy grande",
+      "La lectura de los datos en formato CSV en lugar de Parquet",
+      "El aumento de la memoria del driver al doble de su valor"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "AQE detecta las particiones sesgadas durante la ejecución y las divide. El driver no procesa esas filas, un archivo único reduce el paralelismo y CSV hace más lenta la lectura sin corregir el sesgo."
+  },
+  {
+    "id": "bigdata-135",
+    "curso": "bigdata",
+    "tema": "Spark",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un clúster de Spark lee una tabla Parquet particionada por fecha, pero siempre recorre los cinco años. La consulta aplica una función a la columna de fecha y al final filtra por año. ¿Qué dos cambios reducen la lectura?",
+    "opciones": [
+      "Filtrar directamente por la columna de partición",
+      "Mover el filtro después de todas las uniones",
+      "Convertir la columna de fecha a texto en cada consulta",
+      "Aplicar el filtro al inicio y seleccionar pocas columnas",
+      "Agregar un ordenamiento global antes del filtro"
+    ],
+    "correctas": [
+      0,
+      3
+    ],
+    "explicacion": "El filtro directo permite descartar particiones, y elegir columnas reduce lo leído en cada archivo. Filtrar al final, transformar la columna u ordenar todo obliga a leer de más."
+  },
+  {
+    "id": "bigdata-136",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué lenguaje se usa para escribir consultas en Hive?",
+    "opciones": [
+      "HiveQL",
+      "PL/SQL",
+      "GraphQL",
+      "HTML"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "HiveQL se parece a SQL. HTML da estructura a páginas web, PL/SQL es el lenguaje de Oracle y GraphQL sirve para consultar API."
+  },
+  {
+    "id": "bigdata-137",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué hace MSCK REPAIR TABLE en Hive?",
+    "opciones": [
+      "Recupera los archivos borrados del almacenamiento de la tabla",
+      "Comprime los archivos de texto de la tabla y los pasa a ORC",
+      "Corrige las faltas de ortografía en los nombres de las columnas",
+      "Registra en el Metastore particiones ya almacenadas"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Si alguien agregó carpetas de particiones sin avisar a Hive, el comando las incorpora al catálogo. No cambia nombres, no recupera archivos borrados ni convierte formatos."
+  },
+  {
+    "id": "bigdata-138",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Por qué Tez suele ejecutar las consultas de Hive más rápido que MapReduce?",
+    "opciones": [
+      "Convierte las consultas en páginas web que guarda el navegador",
+      "Encadena etapas sin escribir cada resultado intermedio en HDFS",
+      "Ejecuta las consultas en una sola máquina con mucha memoria",
+      "Elimina las filas repetidas antes de empezar a procesar"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Tez arma un grafo de tareas y evita escrituras intermedias. Sigue siendo distribuido, no borra filas por su cuenta y no usa el navegador."
+  },
+  {
+    "id": "bigdata-139",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos características tiene una tabla administrada (interna) de Hive?",
+    "opciones": [
+      "Sus archivos solo se pueden leer desde Excel",
+      "Al eliminarla se eliminan también sus datos",
+      "No se registra en el Metastore",
+      "Hive controla la ubicación de sus archivos",
+      "Sus datos permanecen aunque se ejecute DROP"
+    ],
+    "correctas": [
+      1,
+      3
+    ],
+    "explicacion": "En una tabla administrada, Hive maneja datos y metadatos. Que los datos queden tras el DROP es propio de las externas. Toda tabla figura en el Metastore, y otros motores pueden leer sus archivos."
+  },
+  {
+    "id": "bigdata-140",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una tabla de Hive está particionada por país, fecha, hora y usuario. Las consultas tardan minutos en iniciar, y el Metastore está saturado. ¿Qué rediseño conviene?",
+    "opciones": [
+      "Mantener las particiones y duplicar los archivos de cada usuario",
+      "Particionar solo por fecha y país, y aplicar bucketing por usuario",
+      "Quitar todas las particiones y guardar la tabla en texto plano",
+      "Agregar la ciudad y el minuto como nuevos niveles de partición"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El usuario como partición crea millones de carpetas. Los buckets lo reparten en un número fijo de archivos. Más niveles empeoran la situación, sin particiones se lee todo y duplicar archivos aumenta los metadatos."
+  },
+  {
+    "id": "bigdata-141",
+    "curso": "bigdata",
+    "tema": "Hive",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un equipo necesita actualizar y borrar filas de una tabla en Hive, con garantías ACID. ¿Qué requisito debe cumplir la tabla?",
+    "opciones": [
+      "Ser externa, sin particiones y estar en formato CSV",
+      "Ser una vista que lea de otra tabla en texto plano",
+      "Ser temporal, sin buckets y estar en formato JSON",
+      "Ser administrada, transaccional y estar en formato ORC"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Las operaciones UPDATE y DELETE de Hive requieren tablas transaccionales completas, que usan ORC y son administradas. Las tablas externas, los formatos de texto y las vistas no ofrecen esas garantías."
+  },
+  {
+    "id": "bigdata-142",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "En Kafka, ¿qué función tiene un productor?",
+    "opciones": [
+      "Almacenar las particiones en disco",
+      "Elegir al líder de cada partición",
+      "Publicar mensajes en un tópico",
+      "Leer mensajes desde un tópico"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El productor envía mensajes. Los lee el consumidor, los almacena el broker y la elección de líderes la coordina el controlador del clúster."
+  },
+  {
+    "id": "bigdata-143",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve Kafka Connect?",
+    "opciones": [
+      "Para dibujar paneles con el estado de cada consumidor",
+      "Para reemplazar los brokers cuando se llena su disco",
+      "Para mover datos entre Kafka y otros sistemas",
+      "Para conectar por VPN las oficinas que usan el clúster"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Connect usa conectores de origen y de destino, por ejemplo hacia bases de datos o almacenamiento de objetos. No crea redes privadas, no dibuja paneles ni administra brokers."
+  },
+  {
+    "id": "bigdata-144",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué es el retraso del consumidor (consumer lag)?",
+    "opciones": [
+      "La distancia en kilómetros entre el productor y el consumidor",
+      "La diferencia entre el último mensaje escrito y el último leído",
+      "El tiempo que tarda un broker en encenderse tras una caída",
+      "El número de particiones que no tienen ningún mensaje"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Si el retraso crece, el consumidor no alcanza el ritmo del productor. No mide el arranque de brokers, la distancia física ni las particiones vacías."
+  },
+  {
+    "id": "bigdata-145",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un tópico guarda el último precio de cada producto, y los valores antiguos no interesan. ¿Qué política de limpieza conviene?",
+    "opciones": [
+      "Retención sin ningún límite",
+      "Eliminación por tamaño a 1 MB",
+      "Eliminación por tiempo a 1 hora",
+      "Compactación por clave"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La compactación conserva al menos el último mensaje de cada clave. Borrar por tiempo o tamaño puede eliminar precios vigentes que no cambian hace días, y guardar todo acumula valores sin utilidad."
+  },
+  {
+    "id": "bigdata-146",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un consumidor procesa 500 mensajes por segundo, y el productor envía 4 000. El tópico tiene 4 particiones y ya hay 4 consumidores en el grupo clásico. ¿Qué se necesita para alcanzar el ritmo?",
+    "opciones": [
+      "Aumentar la retención del tópico de 7 a 30 días",
+      "Aumentar el factor de replicación del tópico a 5",
+      "Aumentar los consumidores a 8 y mantener 4 particiones",
+      "Aumentar las particiones y los consumidores a 8 o más"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Con 4 consumidores se procesan 2 000 por segundo, y harían falta 8 con 8 particiones. Sin más particiones, los consumidores extra quedan inactivos. La retención evita perder mensajes mientras tanto, y las réplicas no aceleran la lectura."
+  },
+  {
+    "id": "bigdata-147",
+    "curso": "bigdata",
+    "tema": "Kafka",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Al agregar un campo a los mensajes, tres consumidores dejaron de funcionar. ¿Qué dos prácticas evitan que se repita?",
+    "opciones": [
+      "Enviar los mensajes en un orden aleatorio",
+      "Usar un registro de esquemas con reglas de compatibilidad",
+      "Agregar campos nuevos con un valor por defecto",
+      "Cambiar el tipo de los campos existentes sin avisar",
+      "Reiniciar los brokers después de cada cambio"
+    ],
+    "correctas": [
+      1,
+      2
+    ],
+    "explicacion": "El registro rechaza cambios incompatibles, y el valor por defecto permite que versiones distintas convivan. Cambiar tipos rompe la lectura, y reiniciar o desordenar no tiene relación con el esquema."
+  },
+  {
+    "id": "bigdata-148",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué describe mejor al procesamiento en streaming?",
+    "opciones": [
+      "Procesa todos los datos juntos una vez terminado el mes",
+      "Procesa los datos a mano en una hoja de cálculo",
+      "Procesa solo archivos de video que se ven por internet",
+      "Procesa los eventos de forma continua a medida que llegan"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El streaming trabaja con un flujo sin fin definido. Reunir todo al cierre del mes es procesamiento por lotes. El término no se limita al video, y no es una tarea manual."
+  },
+  {
+    "id": "bigdata-149",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál es una herramienta diseñada para procesar flujos de datos con baja latencia?",
+    "opciones": [
+      "Apache Sqoop",
+      "Apache POI",
+      "Apache Flink",
+      "Apache Ant"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Flink procesa eventos con estado y baja latencia. Sqoop, ya retirado, movía datos entre Hadoop y bases relacionales, POI maneja archivos de Office y Ant compila proyectos Java."
+  },
+  {
+    "id": "bigdata-150",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Cómo trabaja por defecto Structured Streaming de Spark?",
+    "opciones": [
+      "Procesa el flujo solo cuando el usuario pulsa un botón",
+      "Procesa el flujo en pequeños lotes sucesivos (micro-batch)",
+      "Procesa el flujo completo al final de cada mes",
+      "Procesa cada evento en un servidor distinto del clúster"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El motor agrupa los datos nuevos en microlotes y logra latencias cercanas a 100 ms. Un servidor por evento no es viable, y las otras opciones describen ejecuciones manuales o mensuales."
+  },
+  {
+    "id": "bigdata-151",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos criterios ayudan a elegir entre lotes y streaming?",
+    "opciones": [
+      "Qué sistema operativo usa la gerencia",
+      "Cuánto pierde valor el dato si se espera",
+      "Cuántas letras tiene el nombre del proyecto",
+      "Qué color usa el tablero de resultados",
+      "Cuánto cuesta operar un proceso permanente"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "Si el dato sirve igual mañana, un lote es más simple y barato. Si pierde valor en segundos, se justifica el streaming. Los otros datos no influyen en la decisión."
+  },
+  {
+    "id": "bigdata-152",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa quiere que todos sus 60 reportes sean «en tiempo real». Al revisar, 57 se leen una vez al día y 3 vigilan fraudes. ¿Qué propuesta es la más sensata?",
+    "opciones": [
+      "Streaming para los 60, porque es una tecnología más moderna",
+      "Streaming para los 3 de fraude y lotes diarios para los otros 57",
+      "Lotes diarios para los 3 de fraude y streaming para los otros 57",
+      "Lotes mensuales para los 60, porque así el costo es mínimo"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El tiempo real se paga con operación continua y solo aporta donde se actúa al instante. Aplicarlo a todo encarece sin beneficio, un lote mensual no sirve a lectores diarios y la última opción asigna cada modo al revés."
+  },
+  {
+    "id": "bigdata-153",
+    "curso": "bigdata",
+    "tema": "Lotes y streaming",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un flujo suma ventas y guarda el total cada minuto. El proceso cayó y, al reiniciar, volvió a leer eventos ya sumados, y el total quedó inflado. ¿Qué diseño lo evita?",
+    "opciones": [
+      "Un reinicio programado cada noche del proceso completo",
+      "Puntos de control y escrituras idempotentes en el destino",
+      "Más particiones en el tópico y más memoria en los nodos",
+      "Ventanas más largas y un total calculado cada diez minutos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "Los puntos de control recuperan estado y posición de lectura juntos, y la escritura idempotente hace que repetir no sume dos veces. Más recursos, otra ventana o reinicios programados no evitan la doble cuenta."
+  },
+  {
+    "id": "bigdata-154",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estas bases es de tipo clave-valor y trabaja principalmente en memoria?",
+    "opciones": [
+      "MongoDB",
+      "PostgreSQL",
+      "Redis",
+      "Neo4j"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Redis guarda pares de clave y valor en memoria y se usa mucho como caché. PostgreSQL es relacional, Neo4j es de grafos y MongoDB es documental."
+  },
+  {
+    "id": "bigdata-155",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué resume la sigla BASE, frecuente en sistemas NoSQL?",
+    "opciones": [
+      "Búsqueda automática de series y eventos en grandes volúmenes",
+      "Disponibilidad básica, estado flexible y consistencia eventual",
+      "Base de datos con almacenamiento seguro y con encriptación total",
+      "Atomicidad, consistencia, aislamiento y durabilidad de cada operación"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "BASE (Basically Available, Soft state, Eventual consistency) describe un modelo que acepta diferencias temporales entre réplicas. La segunda opción corresponde a ACID, y las otras son frases inventadas."
+  },
+  {
+    "id": "bigdata-156",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "En MongoDB, ¿cuándo conviene incrustar un documento dentro de otro?",
+    "opciones": [
+      "Cuando el incrustado crece sin límite con cada visita",
+      "Cuando los datos pertenecen a otra empresa y cambian a diario",
+      "Cuando el incrustado se comparte entre miles de documentos",
+      "Cuando se leen siempre juntos y el incrustado crece poco"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Incrustar evita una segunda consulta si los datos se usan juntos y son acotados. Los datos compartidos obligarían a cambiar miles de copias, y lo que crece sin límite puede pasar los 16 MB. Los datos externos que cambian a diario conviene referenciarlos."
+  },
+  {
+    "id": "bigdata-157",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos usos son adecuados para una caché como Redis?",
+    "opciones": [
+      "Contar intentos de inicio de sesión en el último minuto",
+      "Guardar los videos completos de una plataforma de cursos",
+      "Ser el único lugar donde quedan los contratos firmados",
+      "Reemplazar las copias de seguridad de la contabilidad",
+      "Guardar por unos minutos el resultado de una consulta lenta"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "La caché acelera lecturas repetidas y maneja contadores con vencimiento. Los contratos y los respaldos necesitan almacenamiento duradero, y los videos ocuparían una memoria muy costosa."
+  },
+  {
+    "id": "bigdata-158",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una red social con Cassandra debe mostrar los últimos 50 mensajes de cada conversación. Hoy la tabla usa id_mensaje como clave de partición, y cada lectura recorre todo el clúster. ¿Qué modelo corresponde?",
+    "opciones": [
+      "Partición por día y orden ascendente por id de mensaje",
+      "Partición por contenido del mensaje y orden por su longitud",
+      "Partición por conversación y orden descendente por fecha",
+      "Partición por id de mensaje y un índice por cada usuario"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "En Cassandra la tabla se diseña según la consulta: una partición por conversación con orden por fecha entrega los últimos 50 de una vez. Las otras claves dispersan los mensajes de una misma conversación en muchos nodos."
+  },
+  {
+    "id": "bigdata-159",
+    "curso": "bigdata",
+    "tema": "NoSQL",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una tienda duda entre documental y relacional para su catálogo: cada categoría tiene atributos distintos, y la ficha se lee completa. Los pedidos, en cambio, mueven stock y dinero. ¿Qué dos decisiones encajan?",
+    "opciones": [
+      "Pedidos en archivos de texto por cada tienda",
+      "Catálogo en una base documental",
+      "Pedidos en una caché sin persistencia",
+      "Catálogo en una hoja de cálculo compartida",
+      "Pedidos en una base con transacciones ACID"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "Los atributos variables y la lectura completa favorecen los documentos, y el stock con dinero pide transacciones. La hoja de cálculo no escala, la caché puede perder pedidos y los archivos de texto no controlan accesos simultáneos."
+  },
+  {
+    "id": "bigdata-160",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "En el teorema CAP, ¿qué significa tolerancia a particiones?",
+    "opciones": [
+      "El sistema divide cada tabla en particiones por fecha",
+      "El sistema permite instalar varios discos en un servidor",
+      "El sistema responde siempre con el dato más reciente",
+      "El sistema sigue operando aunque se corte la red entre nodos"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La partición es una falla de comunicación entre nodos. No se refiere a particionar tablas ni discos. Responder siempre con lo más reciente es la consistencia."
+  },
+  {
+    "id": "bigdata-161",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un carrito de compras sigue aceptando productos durante una falla de red y después fusiona las versiones. ¿Qué eligió el diseño?",
+    "opciones": [
+      "Consistencia fuerte, con bloqueo de usuarios",
+      "Consistencia fuerte, con rechazo de escrituras",
+      "Disponibilidad, con pérdida total de los datos",
+      "Disponibilidad, con consistencia eventual"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Prefiere aceptar la operación y resolver las diferencias luego, lo que es un comportamiento AP. Un diseño de consistencia fuerte rechazaría o bloquearía. La fusión posterior existe justamente para no perder los datos."
+  },
+  {
+    "id": "bigdata-162",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos sistemas toleran bien la consistencia eventual?",
+    "opciones": [
+      "El saldo disponible para retirar en un cajero",
+      "La asignación del último asiento de un vuelo",
+      "El contador de «me gusta» de una publicación",
+      "La lista de videos recomendados",
+      "El registro de la dosis aplicada a un paciente"
+    ],
+    "correctas": [
+      2,
+      3
+    ],
+    "explicacion": "Un conteo o una recomendación atrasados unos segundos no causan daño. El saldo, el asiento y la dosis exigen el dato exacto, porque un valor antiguo provoca pérdidas o riesgos."
+  },
+  {
+    "id": "bigdata-163",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una base replica en 5 nodos y exige mayoría para escribir. La red se divide en un grupo de 3 nodos y otro de 2. ¿Qué ocurre?",
+    "opciones": [
+      "Los dos grupos rechazan escrituras hasta que vuelva la red",
+      "El grupo de 2 acepta escrituras y el de 3 las rechaza",
+      "Los dos grupos aceptan escrituras y luego las fusionan",
+      "El grupo de 3 acepta escrituras y el de 2 las rechaza"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La mayoría de 5 es 3, así que solo un grupo puede confirmarla, y eso evita dos versiones en conflicto. Que ambos acepten sería un diseño AP. Ambos rechazarían solo si ningún grupo llegara a 3 nodos."
+  },
+  {
+    "id": "bigdata-164",
+    "curso": "bigdata",
+    "tema": "Teorema CAP",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un proveedor promete una base distribuida «siempre consistente y siempre disponible, incluso si se corta la red». ¿Qué se le debe responder?",
+    "opciones": [
+      "Es posible si se usan discos de estado sólido en todos los nodos",
+      "Es posible si cada nodo tiene una copia completa de los datos",
+      "Con la red cortada debe renunciar a una de las dos garantías",
+      "Es posible si la base se programa en un lenguaje más moderno"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Es justo lo que el teorema CAP descarta: sin comunicación, un nodo responde con datos quizá antiguos o no responde. Ni el disco, ni el lenguaje, ni tener copias completas permiten saber qué ocurrió en el otro lado."
+  },
+  {
+    "id": "bigdata-165",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estos formatos guarda los datos por filas e incluye su esquema en el archivo?",
+    "opciones": [
+      "ORC",
+      "Parquet",
+      "CSV",
+      "Avro"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Avro es binario, orientado a filas y lleva el esquema. Parquet y ORC son columnares. CSV también guarda filas, pero no contiene un esquema con tipos."
+  },
+  {
+    "id": "bigdata-166",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Con qué herramienta nació el formato ORC para mejorar su rendimiento?",
+    "opciones": [
+      "Apache Hive",
+      "Microsoft Excel",
+      "Apache Kafka",
+      "MongoDB"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "ORC (Optimized Row Columnar) se creó para acelerar Hive. Excel usa sus propios formatos, MongoDB guarda BSON y en Kafka es común Avro."
+  },
+  {
+    "id": "bigdata-167",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una consulta calcula el promedio de una columna en una tabla de 120 columnas. ¿Por qué Parquet es más rápido que Avro en este caso?",
+    "opciones": [
+      "Porque guarda el promedio ya calculado de cada columna",
+      "Porque convierte la tabla en un archivo de texto liviano",
+      "Porque borra las columnas que no se usan al consultar",
+      "Porque lee solo esa columna y omite las otras 119"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "En un formato columnar, cada columna está junta en disco. Avro obliga a recorrer las filas completas. Parquet guarda estadísticas como mínimo y máximo, pero no el promedio, y no borra ni convierte datos."
+  },
+  {
+    "id": "bigdata-168",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Los archivos Parquet pueden leerse con motores distintos, como Spark, Hive o Trino.",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: Parquet es un formato abierto con soporte amplio. Esa compatibilidad permite que varios motores compartan los mismos archivos del data lake."
+  },
+  {
+    "id": "bigdata-169",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un archivo de 10 GB en CSV comprimido con gzip se procesa en un clúster de 50 nodos, pero solo trabaja uno. ¿Qué explica el problema y cómo se corrige?",
+    "opciones": [
+      "Gzip no se puede dividir; conviene Parquet o varios archivos",
+      "CSV no admite números; conviene convertir todo a texto",
+      "El archivo es muy pequeño; conviene duplicarlo en cada nodo",
+      "El clúster está apagado; conviene reiniciar los otros 49 nodos"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Un gzip se descomprime desde el inicio y no permite empezar en el medio, así que una sola tarea lo lee. Parquet se divide por grupos de filas. Duplicar el archivo no reparte el trabajo, y CSV sí puede contener números."
+  },
+  {
+    "id": "bigdata-170",
+    "curso": "bigdata",
+    "tema": "Formatos Parquet, Avro y ORC",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Se debe elegir el formato de un data lake que consultarán analistas con SQL durante años. ¿Qué dos criterios pesan más?",
+    "opciones": [
+      "Que se pueda abrir con un editor de texto simple",
+      "Que guarde cada fila en un archivo distinto",
+      "Que tenga la extensión de archivo más corta",
+      "Que permita leer solo las columnas necesarias",
+      "Que sea un formato abierto leído por varios motores"
+    ],
+    "correctas": [
+      3,
+      4
+    ],
+    "explicacion": "Un formato abierto evita depender de un proveedor, y la lectura por columnas baja el costo de cada consulta. Abrirlo con un editor es cómodo, pero poco útil con millones de filas. La extensión no influye, y un archivo por fila arruina el rendimiento."
+  },
+  {
+    "id": "bigdata-171",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "En una base de datos distribuida, ¿qué es el sharding?",
+    "opciones": [
+      "Copiar todos los datos en cada servidor",
+      "Cifrar los datos con una clave distinta",
+      "Repartir los datos entre varios servidores",
+      "Borrar los datos que tienen más de un año"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Con sharding, cada servidor guarda una parte. Copiar todo en cada uno es replicación, el cifrado protege el contenido y borrar lo antiguo es una política de retención."
+  },
+  {
+    "id": "bigdata-172",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una consulta filtra por fecha y la tabla está particionada por fecha. ¿Cómo se llama el mecanismo que evita leer las demás particiones?",
+    "opciones": [
+      "Replicación de particiones entre nodos",
+      "Normalización de tablas relacionadas",
+      "Compactación de archivos pequeños",
+      "Poda de particiones (partition pruning)"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La poda descarta particiones según el filtro. La replicación crea copias, la compactación une archivos y la normalización organiza las columnas en tablas."
+  },
+  {
+    "id": "bigdata-173",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué ventaja ofrece la partición por rango frente a la partición por hash?",
+    "opciones": [
+      "Elimina la necesidad de elegir una clave",
+      "Evita que las escrituras recientes se concentren",
+      "Facilita consultar intervalos de valores contiguos",
+      "Reparte siempre los datos de manera uniforme"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Con rangos, los valores vecinos quedan juntos, por ejemplo una semana de fechas. El reparto uniforme y la dispersión de escrituras recientes son ventajas del hash. Ambos métodos requieren una clave."
+  },
+  {
+    "id": "bigdata-174",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos señales indican que una tabla tiene demasiadas particiones?",
+    "opciones": [
+      "Muchas carpetas con archivos de pocos kilobytes",
+      "Pocas carpetas con archivos de varios cientos de MB",
+      "Más tiempo en planificar la consulta que en leer",
+      "Consultas por fecha que leen solo un día de datos",
+      "Un uso parejo de todos los nodos del clúster"
+    ],
+    "correctas": [
+      0,
+      2
+    ],
+    "explicacion": "Los archivos diminutos y la planificación lenta muestran exceso de metadatos. Los archivos grandes, la lectura de un solo día y la carga pareja son signos de un buen diseño."
+  },
+  {
+    "id": "bigdata-175",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una base reparte pedidos por fecha con particiones por rango. Todas las escrituras de hoy caen en un solo nodo, que se satura. Las consultas piden los pedidos de un cliente en un mes. ¿Qué clave conviene?",
+    "opciones": [
+      "Estado del pedido, con particiones «abierto» y «cerrado»",
+      "Fecha y hora exacta, con orden por cliente en la partición",
+      "País del cliente, con una partición grande para cada uno",
+      "Hash del cliente, con orden por fecha dentro de la partición"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El hash del cliente reparte las escrituras y mantiene juntos sus pedidos, ordenados por fecha. La fecha y hora siguen concentrando lo reciente. El país y el estado tienen pocos valores y generan particiones enormes y desiguales."
+  },
+  {
+    "id": "bigdata-176",
+    "curso": "bigdata",
+    "tema": "Particionamiento",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una tabla particionada por día acumula 900 archivos pequeños diarios, porque 900 procesos escriben a la vez. ¿Qué dos cambios ayudan?",
+    "opciones": [
+      "Dar a cada proceso su propia copia de la tabla",
+      "Agrupar los datos por partición antes de escribir",
+      "Particionar además por minuto y por proceso",
+      "Reducir la memoria para que escriban más despacio",
+      "Programar una compactación de los días cerrados"
+    ],
+    "correctas": [
+      1,
+      4
+    ],
+    "explicacion": "Reunir las filas de cada día antes de escribir genera menos archivos, y la compactación une los que ya existen. Más niveles de partición multiplican los archivos, las copias duplican datos y escribir despacio no cambia la cantidad."
+  },
+  {
+    "id": "bigdata-177",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué dimensión de la calidad falla si un mismo cliente aparece tres veces en la tabla?",
+    "opciones": [
+      "Unicidad",
+      "Oportunidad",
+      "Completitud",
+      "Precisión"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "La unicidad exige un solo registro por cada entidad. La completitud revisa datos faltantes, la oportunidad su vigencia y la precisión si el valor refleja la realidad."
+  },
+  {
+    "id": "bigdata-178",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve un catálogo de datos?",
+    "opciones": [
+      "Para vender los datos de los clientes a terceros",
+      "Para ejecutar las transacciones del punto de venta",
+      "Para encontrar qué datos existen y qué significan",
+      "Para dibujar el logotipo del área de sistemas"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El catálogo describe conjuntos de datos, dueños, definiciones y permisos. No es un canal de venta, no hace diseño gráfico ni procesa operaciones."
+  },
+  {
+    "id": "bigdata-179",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "La dirección de un cliente dice «Arequipa» en ventas y «Cusco» en facturación. ¿Qué dimensión de calidad se incumple?",
+    "opciones": [
+      "Accesibilidad",
+      "Completitud",
+      "Consistencia",
+      "Unicidad"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Dos sistemas dan valores contradictorios para el mismo dato. En la completitud faltaría el valor, en la unicidad sobrarían registros y la accesibilidad trata de poder consultarlo."
+  },
+  {
+    "id": "bigdata-180",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué significa aplicar el principio de minimización a los datos personales?",
+    "opciones": [
+      "Reunir todos los posibles por si sirven después",
+      "Guardar los nombres con una letra más pequeña",
+      "Comprimir la base para que ocupe menos espacio",
+      "Recolectar solo los que el fin requiere"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Menos datos implican menos riesgo y un uso más claro. El tamaño de la letra y la compresión no cambian qué se recolecta, y reunir todo es lo opuesto al principio."
+  },
+  {
+    "id": "bigdata-181",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos roles son habituales en el gobierno de datos?",
+    "opciones": [
+      "Custodio o responsable de calidad (data steward)",
+      "Vendedor de equipos de cómputo",
+      "Conductor del vehículo de reparto",
+      "Dueño de los datos (data owner)",
+      "Diseñador de empaques del producto"
+    ],
+    "correctas": [
+      0,
+      3
+    ],
+    "explicacion": "El dueño decide sobre el uso y el acceso, y el steward cuida definiciones y calidad. Los otros puestos no tienen funciones dentro del gobierno de datos."
+  },
+  {
+    "id": "bigdata-182",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una empresa compró otra y debe unir sus clientes. No hay un código común: «J. Pérez» y «Juan Pérez» pueden ser la misma persona. ¿Qué enfoque conviene?",
+    "opciones": [
+      "Mantener las dos listas y enviar a cada cliente los mensajes por duplicado",
+      "Unir a todos los que comparten apellido, aunque tengan distinto documento",
+      "Unir solo por el nombre exacto y descartar a los clientes que no coincidan",
+      "Comparar varios campos con un puntaje y revisar a mano los casos dudosos"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Combinar documento, correo, teléfono y nombre permite estimar si son la misma persona, y la revisión resuelve lo ambiguo. El nombre exacto pierde coincidencias, el apellido une a personas distintas y mantener dos listas no resuelve el encargo."
+  },
+  {
+    "id": "bigdata-183",
+    "curso": "bigdata",
+    "tema": "Calidad y gobierno de datos",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Una empresa define contratos de datos entre quien produce una tabla y quienes la usan. ¿Qué dos elementos debe incluir el contrato?",
+    "opciones": [
+      "Color de fondo de los tableros que la usan",
+      "Sueldo de la persona que programó la carga",
+      "Esquema y significado de cada campo",
+      "Marca de las computadoras de los analistas",
+      "Frecuencia de actualización y nivel de calidad"
+    ],
+    "correctas": [
+      2,
+      4
+    ],
+    "explicacion": "El contrato fija qué se entrega, con qué frecuencia y con qué calidad, y evita cambios sorpresivos. Los equipos, los sueldos y los colores no afectan el uso de la tabla."
+  },
+  {
+    "id": "bigdata-184",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué es la moda de un conjunto de datos?",
+    "opciones": [
+      "El promedio de todos los valores",
+      "El valor que aparece con más frecuencia",
+      "La resta entre el mayor y el menor",
+      "El valor que queda al centro al ordenarlos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La moda es el valor más repetido. El central es la mediana, el promedio es la media y la resta entre los extremos es el rango."
+  },
+  {
+    "id": "bigdata-185",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué diferencia hay entre población y muestra?",
+    "opciones": [
+      "La población es una parte de la muestra",
+      "La muestra es una parte de la población",
+      "La población solo incluye a personas",
+      "La muestra siempre tiene más elementos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "La población reúne todos los elementos de interés y la muestra un subconjunto que se estudia. La población puede estar formada por piezas, tiendas o ventas, no solo por personas."
+  },
+  {
+    "id": "bigdata-186",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Los tiempos de entrega tienen percentil 90 igual a 48 horas. ¿Cómo se interpreta?",
+    "opciones": [
+      "El 90 % de las entregas tarda 48 horas o menos",
+      "El tiempo promedio de las entregas es de 48 horas",
+      "El 90 % de las entregas tarda exactamente 48 horas",
+      "El 10 % de las entregas tarda 48 horas o menos"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El percentil 90 deja por debajo al 90 % de los valores. No indica que tarden lo mismo, la tercera opción invierte la proporción y el promedio es otra medida."
+  },
+  {
+    "id": "bigdata-187",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un diagrama de caja muestra un punto aislado muy por encima del bigote superior. ¿Qué representa?",
+    "opciones": [
+      "La media de los datos",
+      "El valor más frecuente",
+      "El tamaño de la muestra",
+      "Un posible valor atípico"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Los puntos fuera de los bigotes son valores alejados del resto que conviene investigar. El diagrama clásico muestra la mediana, no la media, y no indica la moda ni el número de datos."
+  },
+  {
+    "id": "bigdata-188",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Dos variables tienen un coeficiente de correlación de Pearson de −0,85. ¿Qué significa?",
+    "opciones": [
+      "Cuando una sube, la otra tiende a bajar de forma casi lineal",
+      "Cuando una sube, la otra tiende a subir de forma casi lineal",
+      "El cálculo es incorrecto, porque no puede ser negativo",
+      "No existe ninguna relación entre las dos variables"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "El signo negativo indica sentido opuesto, y la cercanía a −1 una relación lineal fuerte. Si subieran juntas sería positivo, y sin relación lineal estaría cerca de 0. El coeficiente va de −1 a 1."
+  },
+  {
+    "id": "bigdata-189",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Una tienda probó un botón nuevo durante dos horas: 12 compras contra 9 del botón anterior, con unas 200 visitas cada uno. El gerente quiere cambiarlo en todo el país. ¿Qué se recomienda?",
+    "opciones": [
+      "Cambiarlo ya, porque 12 es mayor que 9 y la mejora supera el 30 por ciento",
+      "Descartarlo ya, porque una prueba de dos horas siempre da un resultado falso",
+      "Seguir la prueba hasta el tamaño de muestra calculado y evaluar la diferencia",
+      "Repetir la prueba cada hora y detenerla en cuanto el botón nuevo vaya ganando"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Con tan pocas compras, la diferencia puede deberse al azar. Hay que fijar antes el tamaño de muestra. La mejora aparente no es evidencia, y dos horas tampoco prueban que el botón no sirva. Parar cuando conviene aumenta los falsos positivos."
+  },
+  {
+    "id": "bigdata-190",
+    "curso": "bigdata",
+    "tema": "Estadística",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un estudio asegura que «los alumnos que desayunan sacan 2 puntos más». Solo observó a 80 alumnos de un colegio privado. ¿Qué dos críticas son válidas?",
+    "opciones": [
+      "Otros factores, como el ingreso familiar, pueden explicar la diferencia",
+      "Las notas no se pueden analizar porque son variables de texto",
+      "Con menos de mil alumnos no se puede calcular un promedio",
+      "La diferencia de 2 puntos demuestra que el desayuno es la causa",
+      "El resultado no se puede extender a todos los alumnos del país"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "Es un estudio observacional con una muestra particular, así que hay factores de confusión y poca representatividad. Con 80 datos sí se calcula un promedio. La diferencia no demuestra causa, y las notas son numéricas."
+  },
+  {
+    "id": "bigdata-191",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué tipo de analítica intenta responder «¿por qué pasó?»?",
+    "opciones": [
+      "Predictiva",
+      "Descriptiva",
+      "Prescriptiva",
+      "Diagnóstica"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "La diagnóstica busca causas con desgloses y comparaciones. La descriptiva informa qué pasó, la predictiva estima qué pasará y la prescriptiva propone qué hacer."
+  },
+  {
+    "id": "bigdata-192",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Cuál de estos productos es analítica predictiva?",
+    "opciones": [
+      "Una lista de causas de las devoluciones",
+      "Un reporte con las ventas del mes pasado",
+      "Una estimación de la demanda futura",
+      "Una recomendación de cuánto comprar hoy"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Estimar la demanda futura es predecir. El reporte del mes pasado describe, la lista de causas diagnostica y la recomendación de compra prescribe."
+  },
+  {
+    "id": "bigdata-193",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Una empresa de transporte calcula a diario la ruta de cada camión para gastar menos combustible y cumplir los horarios. ¿Qué tipo de analítica aplica?",
+    "opciones": [
+      "Descriptiva, porque resume los viajes anteriores",
+      "Prescriptiva, porque indica la acción que conviene",
+      "Predictiva, porque estima el clima de la semana",
+      "Diagnóstica, porque busca la causa de los retrasos"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El resultado es una decisión optimizada bajo restricciones. Para decidir puede usar predicciones o resúmenes, pero lo que entrega es la ruta que se debe seguir."
+  },
+  {
+    "id": "bigdata-194",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un tablero muestra en vivo cuántos pedidos hay en cada etapa. ¿Qué tipo de analítica es, pese a ser en tiempo real?",
+    "opciones": [
+      "Prescriptiva",
+      "Descriptiva",
+      "Predictiva",
+      "Diagnóstica"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El tablero informa el estado actual. Que sea en vivo cambia la frecuencia, no el tipo. No estima el futuro, no recomienda acciones ni explica causas."
+  },
+  {
+    "id": "bigdata-195",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos preguntas corresponden a la analítica predictiva?",
+    "opciones": [
+      "¿Qué clientes podrían cancelar su servicio el próximo mes?",
+      "¿Cuántas llamadas recibiremos el lunes?",
+      "¿Cuántos clientes cancelaron el mes pasado?",
+      "¿Qué oferta conviene dar para evitar la cancelación?",
+      "¿Por qué aumentaron las cancelaciones en marzo?"
+    ],
+    "correctas": [
+      0,
+      1
+    ],
+    "explicacion": "Las dos primeras estiman algo que aún no ocurre. Contar cancelaciones pasadas es descriptivo, explicar el aumento es diagnóstico y elegir la oferta es prescriptivo."
+  },
+  {
+    "id": "bigdata-196",
+    "curso": "bigdata",
+    "tema": "Tipos de analítica",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un hospital tiene un modelo que predice bien qué pacientes faltarán a su cita, pero las ausencias no bajan. ¿Qué falta?",
+    "opciones": [
+      "Definir y medir una acción para los de mayor riesgo",
+      "Guardar las predicciones durante más años en el archivo",
+      "Aumentar la exactitud del modelo del 90 % al 92 %",
+      "Mostrar la predicción con un gráfico de tres dimensiones"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Predecir no cambia nada si nadie actúa, por ejemplo con recordatorios o reprogramación, y hay que medir el efecto. Dos puntos más de exactitud, otro gráfico o un archivo más largo no reducen las ausencias."
+  },
+  {
+    "id": "bigdata-197",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué nombre recibe el valor que un modelo supervisado aprende a predecir?",
+    "opciones": [
+      "Característica o variable de entrada",
+      "Hiperparámetro de entrenamiento",
+      "Etiqueta o variable objetivo",
+      "Índice de la base de datos"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "La etiqueta es la respuesta conocida en los datos de entrenamiento. Las características son las entradas, los hiperparámetros configuran el algoritmo y el índice acelera consultas."
+  },
+  {
+    "id": "bigdata-198",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué aprendizaje usa recompensas y castigos para que un agente mejore sus decisiones?",
+    "opciones": [
+      "Aprendizaje por refuerzo",
+      "Aprendizaje no supervisado",
+      "Aprendizaje por transferencia",
+      "Aprendizaje supervisado"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "En el refuerzo, el agente prueba acciones y recibe recompensas. El supervisado aprende de ejemplos con respuesta, el no supervisado busca patrones y la transferencia reutiliza un modelo ya entrenado."
+  },
+  {
+    "id": "bigdata-199",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Qué hace la codificación one-hot con la variable «color», que tiene tres valores?",
+    "opciones": [
+      "Crea una columna de ceros y unos por cada color",
+      "Ordena los colores del más claro al más oscuro",
+      "Reemplaza cada color por su precio promedio",
+      "Elimina los colores que aparecen menos veces"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "One-hot representa categorías sin inventar un orden entre ellas. Usar un promedio es otra técnica, y eliminar u ordenar colores no es parte del método."
+  },
+  {
+    "id": "bigdata-200",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un bosque aleatorio (random forest) combina muchos árboles de decisión. ¿Qué gana frente a un solo árbol?",
+    "opciones": [
+      "Una explicación más simple de cada decisión",
+      "Una garantía de acierto del 100 por ciento",
+      "Un entrenamiento que no necesita datos",
+      "Mayor estabilidad y menos sobreajuste"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "Promediar árboles entrenados con muestras distintas reduce la varianza. A cambio, se explica con menos facilidad que un árbol solo. Sigue necesitando datos y puede equivocarse."
+  },
+  {
+    "id": "bigdata-201",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "intermedia",
+    "tipo": "multiple",
+    "enunciado": "¿Qué dos tareas forman parte de la preparación de datos para un modelo?",
+    "opciones": [
+      "Publicar el modelo en una API",
+      "Negociar la licencia del software",
+      "Vigilar la deriva en producción",
+      "Escalar las variables numéricas",
+      "Tratar los valores faltantes"
+    ],
+    "correctas": [
+      3,
+      4
+    ],
+    "explicacion": "Completar o descartar faltantes y ajustar escalas se hace antes de entrenar. Publicar y vigilar ocurren después, y la licencia es un trámite administrativo."
+  },
+  {
+    "id": "bigdata-202",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un equipo predice ventas diarias y separa entrenamiento y prueba al azar, mezclando fechas. El error en la prueba es bajo, pero en producción es el triple. ¿Qué cambio de evaluación corresponde?",
+    "opciones": [
+      "Entrenar con fechas antiguas y probar con las más recientes",
+      "Probar solo con los días en que las ventas fueron más altas",
+      "Mezclar las fechas varias veces y promediar los resultados",
+      "Usar como prueba los mismos días del entrenamiento"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Al mezclar fechas, el modelo ve el futuro de los días que debe predecir. La división temporal reproduce el uso real. Repetir la mezcla mantiene la fuga, elegir días altos sesga la prueba y usar los mismos días no mide nada."
+  },
+  {
+    "id": "bigdata-203",
+    "curso": "bigdata",
+    "tema": "Machine learning básico",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un modelo de precios de autos usado en 2023 se aplica en 2026 y falla. Los precios subieron y hay autos eléctricos que antes no existían en los datos. ¿Qué dos acciones corresponden?",
+    "opciones": [
+      "Reentrenar con datos recientes que incluyan autos eléctricos",
+      "Multiplicar todas las predicciones por el mismo número",
+      "Quitar el año del auto para que el modelo no envejezca",
+      "Aplicar el modelo solo a los autos que ya conocía y no avisar",
+      "Vigilar el error con el tiempo para detectar nuevas caídas"
+    ],
+    "correctas": [
+      0,
+      4
+    ],
+    "explicacion": "Los datos cambiaron, y el modelo necesita ejemplos actuales y seguimiento. Limitarlo en silencio engaña al usuario. Un factor único no corrige a los eléctricos, y el año es una variable muy útil para el precio."
+  },
+  {
+    "id": "bigdata-204",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Qué gráfico compara mejor las ventas de seis tiendas en un mismo mes?",
+    "opciones": [
+      "Gráfico de líneas",
+      "Diagrama de dispersión",
+      "Gráfico de barras",
+      "Mapa de calor horario"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "Las barras facilitan comparar categorías. La dispersión relaciona dos variables numéricas, las líneas muestran tendencias en el tiempo y el mapa de calor horario cruza horas con días."
+  },
+  {
+    "id": "bigdata-205",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "basica",
+    "tipo": "unica",
+    "enunciado": "¿Para qué sirve un histograma?",
+    "opciones": [
+      "Para ver en qué ciudades se encuentran los clientes",
+      "Para ver la distribución de una variable",
+      "Para ver qué parte del total aporta cada categoría",
+      "Para ver la jerarquía de cargos de una empresa"
+    ],
+    "correctas": [
+      1
+    ],
+    "explicacion": "El histograma agrupa valores en intervalos y cuenta cuántos hay en cada uno. Las ciudades se ven en un mapa, los aportes al total en un circular o en barras y los cargos en un organigrama."
+  },
+  {
+    "id": "bigdata-206",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "¿Cuándo es aceptable usar un gráfico circular?",
+    "opciones": [
+      "Cuando los valores incluyen números negativos",
+      "Cuando hay veinte categorías de tamaño parecido",
+      "Cuando se compara la evolución de doce meses",
+      "Cuando hay pocas categorías que suman un total"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El circular muestra partes de un todo y se lee bien con dos a cinco porciones. Con muchas o muy parecidas no se distinguen. No sirve para el tiempo, y un valor negativo no puede ser una porción."
+  },
+  {
+    "id": "bigdata-207",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "intermedia",
+    "tipo": "unica",
+    "enunciado": "Un reporte usa 12 colores distintos en un gráfico de líneas, y nadie encuentra la serie importante. ¿Qué mejora la lectura?",
+    "opciones": [
+      "Agregar más colores para separar mejor las series",
+      "Agregar sombras y efecto de tres dimensiones a las líneas",
+      "Quitar los nombres de las series y los ejes del gráfico",
+      "Resaltar la serie clave y dejar las demás en gris"
+    ],
+    "correctas": [
+      3
+    ],
+    "explicacion": "El contraste dirige la atención a lo importante, y el resto queda como contexto. Más colores y efectos confunden, y sin nombres ni ejes el gráfico no se entiende."
+  },
+  {
+    "id": "bigdata-208",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "intermedia",
+    "tipo": "vf",
+    "enunciado": "Un buen título de gráfico puede decir la conclusión, por ejemplo «Las ventas del norte cayeron 15 % en junio».",
+    "opciones": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correctas": [
+      0
+    ],
+    "explicacion": "Es verdadero: un título con la idea principal ayuda a interpretar rápido. Debe coincidir con los datos que se muestran, y los ejes y las unidades siguen siendo necesarios."
+  },
+  {
+    "id": "bigdata-209",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "avanzada",
+    "tipo": "unica",
+    "enunciado": "Un gráfico con dos ejes verticales muestra ventas (en millones) y reclamos (en decenas), con escalas elegidas para que las líneas se crucen. La gerencia concluye que «los reclamos superaron a las ventas». ¿Qué cambio evita el error?",
+    "opciones": [
+      "Mostrar ambas líneas con el mismo color para que parezcan iguales",
+      "Ampliar la escala de reclamos para que la línea quede más arriba",
+      "Mostrar dos gráficos alineados, cada uno con su escala y su unidad",
+      "Quitar los números de los dos ejes para que el gráfico sea más limpio"
+    ],
+    "correctas": [
+      2
+    ],
+    "explicacion": "El cruce es un efecto de las escalas, no de los datos. Con gráficos separados se comparan las tendencias sin sugerir que las unidades sean comparables. Igualar colores, quitar números o cambiar la escala aumenta la confusión."
+  },
+  {
+    "id": "bigdata-210",
+    "curso": "bigdata",
+    "tema": "Visualización",
+    "dificultad": "avanzada",
+    "tipo": "multiple",
+    "enunciado": "Un mapa pinta cada región según su número total de casos, y Lima siempre sale en rojo por tener más habitantes. Se quiere comparar el riesgo. ¿Qué dos cambios corresponden?",
+    "opciones": [
+      "Excluir a Lima del mapa para que no destaque",
+      "Indicar en la leyenda la unidad y el periodo",
+      "Sumar los casos de todas las regiones del país",
+      "Mostrar casos por cada 100 000 habitantes",
+      "Usar un color al azar para cada región"
+    ],
+    "correctas": [
+      1,
+      3
+    ],
+    "explicacion": "La tasa corrige el efecto del tamaño de la población, y la leyenda dice qué se mide y cuándo. Excluir a Lima oculta información, los colores al azar no representan valores y la suma nacional no compara regiones."
+  }
+]
