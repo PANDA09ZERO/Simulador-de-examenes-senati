@@ -21,7 +21,7 @@ El historial y los cambios del banco se guardan solo en ese navegador. Si borras
 
 ## Agregar preguntas
 
-**Solo para ti:** en «Preguntas» puedes crear, editar, eliminar, importar y exportar. Al importar, una pregunta con el mismo id reemplaza a la que ya existe. «Restaurar banco original» borra todos tus cambios.
+**Solo para ti:** en «Preguntas» puedes consultar el banco con sus respuestas, crear preguntas y eliminarlas. En «Administrar» puedes importar, exportar y restaurar. Desde la página no se edita una pregunta ya guardada, y al importar se agregan solo las que tienen un id nuevo. «Restaurar banco original» borra las que agregaste y recupera las eliminadas.
 
 **Para todos los que usen la página:** filtra por curso, exporta y reemplaza el archivo de ese curso en `datos/`. También puedes editarlo a mano:
 
@@ -58,4 +58,4 @@ En el repositorio, entra a **Settings → Pages**, elige **Deploy from a branch*
 
 ## Vigencia del contenido
 
-Los datos que cambian se revisaron en la documentación oficial de AWS y Microsoft en diciembre de 2026: límites de Lambda, planes de soporte, clases de S3 y nombres de Microsoft Foundry, entre otros. Conviene volver a revisarlos cada cierto tiempo.
+Los datos que cambian se revisaron en la documentación oficial de AWS y Microsoft en diciembre de 2026: límites de Lambda, planes de soporte, clases de S3 y nombres de Microsoft Foundry, entre otros. Los datos técnicos se contrastaron con unas 240 páginas de documentación de AWS, Microsoft, Apache y otras fuentes de referencia. Los casos prácticos no tienen una fuente única y ningún docente ha revisado el banco. Conviene volver a revisarlos cada cierto tiempo.

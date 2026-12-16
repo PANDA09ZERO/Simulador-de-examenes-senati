@@ -6,26 +6,39 @@ const NO_GUARDO = 'El navegador no pudo guardar el cambio. Libera espacio o perm
 const pares = (o) => Object.entries(o).map(([id, v]) => [id, v.nombre ?? v]);
 const filtros = { texto: '', curso: '', tema: '', dificultad: '', tipo: '' };
 
+const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
 export function vistaGestor() {
   mostrar(html`
-    <h1>Banco de preguntas</h1>
-    <div class="acciones">
+    <div class="cabecera">
+      <h1>Banco de preguntas</h1>
+      <button class="boton" id="administrar" aria-expanded="false" aria-controls="panel">Administrar</button>
       <button class="boton principal" id="nueva">Nueva pregunta</button>
-      <button class="boton" id="importar">Importar JSON</button>
-      <button class="boton" id="exportar"></button>
-      <button class="boton peligro" id="restaurar">Restaurar banco original</button>
-      <input type="file" id="archivo" accept=".json,application/json" hidden>
     </div>
+    <section id="panel" class="panel" aria-label="Administrar banco" hidden>
+      <div><button class="boton" id="importar">Importar JSON</button>
+        <p>Agrega las preguntas de un archivo. Las que ya tienes no cambian.</p></div>
+      <div><button class="boton" id="exportar"></button>
+        <p>Descarga las preguntas que ves con los filtros actuales.</p></div>
+      <div><button class="boton peligro" id="restaurar">Restaurar banco original</button>
+        <p>Borra las preguntas que agregaste y recupera las eliminadas.</p></div>
+      <input type="file" id="archivo" accept=".json,application/json" hidden>
+    </section>
     <p id="error-importar" class="errores" role="alert"></p>
-    <form id="filtros" class="filtros" role="search">
-      <label class="ancho">Buscar <input type="search" name="texto" value="${filtros.texto}" placeholder="Enunciado, opción o id"></label>
-      <label>Curso <select name="curso">${opcionesSelect([['', 'Todos'], ...pares(CURSOS)], filtros.curso)}</select></label>
-      <label>Tema <select name="tema"></select></label>
-      <label>Dificultad <select name="dificultad">${opcionesSelect([['', 'Todas'], ...pares(DIFICULTADES)], filtros.dificultad)}</select></label>
-      <label>Tipo <select name="tipo">${opcionesSelect([['', 'Todos'], ...pares(TIPOS)], filtros.tipo)}</select></label>
+    <form id="filtros" role="search" autocomplete="off">
+      <fieldset class="cursos"><legend class="oculto">Curso</legend>
+        ${[['', 'Todos'], ...pares(CURSOS)].map(([id, nombre]) => html`<label>
+          <input type="radio" name="curso" value="${id}" ${id === filtros.curso && 'checked'}><span>${nombre}</span></label>`)}
+      </fieldset>
+      <div class="filtros">
+        <label class="buscar">Buscar <input type="search" name="texto" value="${filtros.texto}" placeholder="Por ejemplo, bucket o aws-014…"></label>
+        <label>Tema <select name="tema"></select></label>
+        <label>Dificultad <select name="dificultad">${opcionesSelect([['', 'Todas'], ...pares(DIFICULTADES)], filtros.dificultad)}</select></label>
+        <label>Tipo <select name="tipo">${opcionesSelect([['', 'Todos'], ...pares(TIPOS)], filtros.tipo)}</select></label>
+      </div>
     </form>
-    <p id="total" role="status"></p>
-    <ul id="lista" class="lista"></ul>`);
+    <p id="total" class="meta" role="status"></p>
+    <div id="lista"></div>`);
 
   const f = $('#filtros');
   f.onsubmit = (e) => e.preventDefault();
@@ -33,27 +46,37 @@ export function vistaGestor() {
     for (const k in filtros) filtros[k] = f[k].value;
     pintar();
   };
-  $('#nueva').onclick = () => editar();
+  $('#nueva').onclick = crear;
+  $('#administrar').onclick = (e) => {
+    const panel = $('#panel');
+    panel.hidden = !panel.hidden;
+    e.currentTarget.setAttribute('aria-expanded', !panel.hidden);
+  };
   $('#exportar').onclick = exportar;
   $('#importar').onclick = () => $('#archivo').click();
   $('#archivo').onchange = importar;
   $('#restaurar').onclick = async () => {
-    if (!await confirmar('Se borrarán tus preguntas nuevas, editadas e importadas, y volverán las eliminadas. No se puede deshacer.', 'Restaurar banco')) return;
+    if (!await confirmar('Se borrarán las preguntas que agregaste y volverán las eliminadas. No se puede deshacer.', 'Restaurar banco')) return;
     avisar(restaurarBanco() ? 'Banco original restaurado.' : NO_GUARDO);
     pintar();
   };
   $('#lista').onclick = async (e) => {
-    const { editar: idEditar, eliminar: idEliminar } = e.target.dataset;
-    if (idEditar) editar(preguntas().find((p) => p.id === idEditar));
-    if (idEliminar) {
-      const p = preguntas().find((x) => x.id === idEliminar);
-      if (!await confirmar(`¿Eliminar esta pregunta? «${p.enunciado}»`, 'Eliminar')) return;
-      avisar(eliminarPregunta(p.id) ? 'Pregunta eliminada.' : NO_GUARDO);
-      pintar();
-    }
+    const p = preguntas().find((x) => x.id === e.target.dataset.eliminar);
+    if (!p || !await confirmar(`¿Eliminar esta pregunta? «${p.enunciado}»`, 'Eliminar')) return;
+    avisar(eliminarPregunta(p.id) ? 'Pregunta eliminada.' : NO_GUARDO);
+    pintar();
   };
   pintar();
 }
+
+const ficha = (p) => html`<details class="ficha">
+  <summary><span>${p.enunciado}</span>
+    <span class="meta"><span class="nivel ${p.dificultad}" aria-hidden="true"><i></i><i></i><i></i></span>${DIFICULTADES[p.dificultad]}, ${TIPOS[p.tipo].toLowerCase()}</span></summary>
+  <ul>${p.opciones.map((o, i) => html`<li class="${p.correctas.includes(i) && 'correcta'}"><span class="marca">${LETRAS[i]}</span>
+    <span>${o}${p.correctas.includes(i) && html`<small>Correcta</small>`}</span></li>`)}</ul>
+  <p class="explicacion">${p.explicacion}</p>
+  <p class="pie meta"><span translate="no">${p.id}</span>
+    <button class="enlace peligro" data-eliminar="${p.id}" aria-label="Eliminar la pregunta ${p.id}">Eliminar</button></p></details>`;
 
 function pintar() {
   if (!$('#lista')) return; // Se cambió de sección mientras había un diálogo abierto
@@ -61,14 +84,18 @@ function pintar() {
   if (!temas.includes(filtros.tema)) filtros.tema = '';
   $('#filtros').tema.innerHTML = html`${opcionesSelect([['', 'Todos'], ...temas.map((t) => [t, t])], filtros.tema)}`;
   const visibles = filtrar(preguntas(), filtros);
-  $('#total').textContent = visibles.length ? `${visibles.length} de ${preguntas().length} preguntas` : 'Ninguna pregunta coincide con la búsqueda.';
+  $('#total').textContent = visibles.length ? `${visibles.length} de ${preguntas().length} preguntas. Abre una para ver su respuesta.`
+    : 'Ninguna pregunta coincide. Prueba con otra palabra o quita algún filtro.';
   $('#exportar').textContent = `Exportar ${visibles.length} en JSON`;
   $('#exportar').disabled = !visibles.length;
-  $('#lista').innerHTML = html`${visibles.map((p) => html`<li>
-    <div><p>${p.enunciado}</p>
-      <p class="meta">${CURSOS[p.curso].nombre}, ${p.tema}. ${DIFICULTADES[p.dificultad]}, ${TIPOS[p.tipo].toLowerCase()}. Id: ${p.id}</p></div>
-    <div class="acciones"><button class="boton" data-editar="${p.id}" aria-label="Editar ${p.id}">Editar</button>
-      <button class="boton peligro" data-eliminar="${p.id}" aria-label="Eliminar ${p.id}">Eliminar</button></div></li>`)}`;
+  const grupos = new Map();
+  for (const p of visibles) {
+    const clave = `${p.curso}/${p.tema}`;
+    grupos.set(clave, [...(grupos.get(clave) ?? []), p]);
+  }
+  $('#lista').innerHTML = html`${[...grupos.values()].map((g) => html`<section class="grupo">
+    <h2>${g[0].tema} <span class="meta">${!filtros.curso && `${CURSOS[g[0].curso].nombre}, `}${g.length}</span></h2>
+    ${g.map(ficha)}</section>`)}`;
 }
 
 function exportar() {
@@ -89,10 +116,12 @@ async function importar(e) {
     e.target.value = ''; // Permite volver a elegir el mismo archivo después de corregirlo
     const nuevas = leerImportacion(texto);
     const ids = new Set(preguntas().map((p) => p.id));
-    const reemplazos = nuevas.filter((p) => ids.has(p.id)).length;
-    if (!await confirmar(`Preguntas por agregar: ${nuevas.length - reemplazos}. Preguntas que se reemplazarán por tener el mismo id: ${reemplazos}.`, 'Importar')) return;
-    if (!guardarPreguntas(nuevas)) throw new Error(NO_GUARDO);
-    avisar(`Preguntas importadas: ${nuevas.length}.`);
+    // Las preguntas del banco no se editan, así que importar tampoco reemplaza las existentes.
+    const faltantes = nuevas.filter((p) => !ids.has(p.id));
+    if (!faltantes.length) throw new Error('Todas las preguntas del archivo ya están en el banco.');
+    if (!await confirmar(`Preguntas por agregar: ${faltantes.length}. Ya están en el banco y no cambiarán: ${nuevas.length - faltantes.length}.`, 'Importar')) return;
+    if (!guardarPreguntas(faltantes)) throw new Error(NO_GUARDO);
+    avisar(`Preguntas importadas: ${faltantes.length}.`);
     pintar();
   } catch (err) {
     error.textContent = `No se importó nada y el banco sigue igual. ${err.message}`;
@@ -101,30 +130,26 @@ async function importar(e) {
 
 const vacia = () => ({ texto: '', buena: false });
 
-function editar(p) {
+function crear() {
   const d = $('#editor');
-  const base = p ?? {
-    curso: filtros.curso || 'aws', tema: filtros.tema, dificultad: 'basica', tipo: 'unica',
-    enunciado: '', opciones: ['', '', '', ''], correctas: [], explicacion: '',
-  };
-  let tipo = base.tipo;
-  let opciones = base.opciones.map((texto, i) => ({ texto, buena: base.correctas.includes(i) }));
-  let previas = Array.from({ length: 4 }, vacia); // Opciones que vuelven al salir de verdadero o falso
+  let tipo = 'unica';
+  let opciones = Array.from({ length: 4 }, vacia);
+  let previas = []; // Opciones que vuelven al salir de verdadero o falso
   let tocado = false;
 
   d.innerHTML = html`<form id="form-pregunta" novalidate>
-    <h2 id="editor-titulo">${p ? 'Editar pregunta' : 'Nueva pregunta'}</h2>
+    <h2 id="editor-titulo">Nueva pregunta</h2>
     <div class="filtros">
-      <label>Curso <select name="curso">${opcionesSelect(pares(CURSOS), base.curso)}</select></label>
-      <label>Tema <input name="tema" list="lista-temas" value="${base.tema}" autocomplete="off"></label>
-      <label>Dificultad <select name="dificultad">${opcionesSelect(pares(DIFICULTADES), base.dificultad)}</select></label>
-      <label>Tipo <select name="tipo">${opcionesSelect(pares(TIPOS), base.tipo)}</select></label>
+      <label>Curso <select name="curso">${opcionesSelect(pares(CURSOS), filtros.curso)}</select></label>
+      <label>Tema <input name="tema" list="lista-temas" value="${filtros.tema}" autocomplete="off"></label>
+      <label>Dificultad <select name="dificultad">${opcionesSelect(pares(DIFICULTADES))}</select></label>
+      <label>Tipo <select name="tipo">${opcionesSelect(pares(TIPOS))}</select></label>
     </div>
     <datalist id="lista-temas"></datalist>
-    <label>Enunciado <textarea name="enunciado" rows="3">${base.enunciado}</textarea></label>
+    <label>Enunciado <textarea name="enunciado" rows="3"></textarea></label>
     <fieldset><legend>Opciones (marca las correctas)</legend><div id="opciones"></div>
       <button type="button" class="enlace" id="agregar">Agregar opción</button></fieldset>
-    <label>Explicación <textarea name="explicacion" rows="4">${base.explicacion}</textarea></label>
+    <label>Explicación <textarea name="explicacion" rows="4"></textarea></label>
     <ul class="errores" role="alert"></ul>
     <div class="acciones"><button type="button" class="boton" id="cancelar">Cancelar</button><button class="boton principal">Guardar pregunta</button></div>
   </form>`;
@@ -147,7 +172,7 @@ function editar(p) {
     $('#lista-temas').innerHTML = html`${temas.map((t) => html`<option value="${t}"></option>`)}`;
   };
   const cerrar = async () => {
-    if (!tocado || await confirmar('Perderás los cambios de esta pregunta.', 'Descartar cambios')) d.close();
+    if (!tocado || await confirmar('Perderás lo que escribiste en esta pregunta.', 'Descartar pregunta')) d.close();
   };
 
   f.oninput = () => { tocado = true; };
@@ -185,7 +210,7 @@ function editar(p) {
     e.preventDefault();
     leerOpciones();
     const nueva = {
-      id: p?.id ?? `${f.curso.value}-${Date.now().toString(36)}`,
+      id: `${f.curso.value}-${Date.now().toString(36)}`,
       curso: f.curso.value, tema: f.tema.value.trim(), dificultad: f.dificultad.value, tipo,
       enunciado: f.enunciado.value.trim(),
       opciones: opciones.map((o) => o.texto.trim()),

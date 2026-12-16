@@ -2357,7 +2357,7 @@
     "tema": "EC2",
     "dificultad": "intermedia",
     "tipo": "unica",
-    "enunciado": "Un servidor de pruebas con tipo t3 se vuelve lento tras horas de CPU alta. ¿Qué explica el comportamiento?",
+    "enunciado": "Un servidor de pruebas t3, configurado en modo estándar de créditos, se vuelve lento tras horas de CPU alta. ¿Qué explica el comportamiento?",
     "opciones": [
       "Agotó sus créditos de CPU y volvió a su nivel base",
       "Superó el número de usuarios que permite su licencia",
@@ -2367,7 +2367,7 @@
     "correctas": [
       0
     ],
-    "explicacion": "Las instancias T acumulan créditos y los gastan en los picos. Al agotarlos, en modo estándar bajan a la base. EC2 no comprime el disco por su cuenta, no limita usuarios y no tiene un tiempo máximo de ejecución."
+    "explicacion": "Las instancias T acumulan créditos y los gastan en los picos. Al agotarlos, en modo estándar bajan a la base; en modo ilimitado, que es el predeterminado en t3, seguirían rápidas con un cargo adicional. EC2 no comprime el disco por su cuenta, no limita usuarios y no tiene un tiempo máximo de ejecución."
   },
   {
     "id": "aws-131",

@@ -2425,7 +2425,7 @@
     "tema": "Spark",
     "dificultad": "avanzada",
     "tipo": "unica",
-    "enunciado": "En un join, una tarea tarda 40 minutos y las demás 1 minuto, porque un cliente concentra el 35 % de las ventas. ¿Qué opción conviene probar primero en Spark 3 o superior?",
+    "enunciado": "En un join, una tarea tarda 40 minutos y las demás 1 minuto, porque un cliente concentra el 35 % de las ventas. El clúster usa Spark 3, pero alguien desactivó las optimizaciones que vienen por defecto. ¿Qué conviene activar primero?",
     "opciones": [
       "La ejecución adaptativa (AQE) con manejo de joins sesgados",
       "El guardado de las ventas en un único archivo muy grande",
@@ -2435,7 +2435,7 @@
     "correctas": [
       0
     ],
-    "explicacion": "AQE detecta las particiones sesgadas durante la ejecución y las divide. El driver no procesa esas filas, un archivo único reduce el paralelismo y CSV hace más lenta la lectura sin corregir el sesgo."
+    "explicacion": "AQE, activa por defecto desde Spark 3.2, detecta las particiones sesgadas durante la ejecución y las divide. El driver no procesa esas filas, un archivo único reduce el paralelismo y CSV hace más lenta la lectura sin corregir el sesgo."
   },
   {
     "id": "bigdata-135",

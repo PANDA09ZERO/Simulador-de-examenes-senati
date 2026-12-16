@@ -285,7 +285,7 @@ export function vistaResultado() {
 
   if (falladas.length) $('#repetir').onclick = () => empezar({
     ...sesion,
-    // Se usa la versión actual de cada pregunta, por si se corrigió en el gestor.
+    // Se usa la versión actual de cada pregunta, por si se corrigió en datos/.
     preguntas: falladas.map(({ p }) => preguntas().find((q) => q.id === p.id) ?? p),
     minutos: Math.ceil((sesion.minutos * falladas.length) / lista.length),
   });
