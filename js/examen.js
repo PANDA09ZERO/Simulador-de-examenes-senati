@@ -1,9 +1,10 @@
-import { CURSOS, DIFICULTADES, EXAMEN_CANTIDAD, EXAMEN_MINIMO, MODOS, PRACTICA_MINIMO, crearSesion, calificar, elegir, esCorrecta, temasDe } from './logica.js';
+import { CURSOS, DIFICULTADES, EXAMEN_CANTIDAD, EXAMEN_MINIMO, MODOS, PRACTICA_MINIMO, crearSesion, calificar, elegir, elegirExamen, esCorrecta, temasDe } from './logica.js';
 import { leer, guardar, preguntas } from './almacen.js';
 import { html, $, $$, mostrar, enfocarTitulo, avisar, confirmar, duracion, formatoNota, pantallaAncha } from './ui.js';
 
 const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 let sesion = leer('sesion', null);
+const nombreCurso = (id) => CURSOS[id]?.nombre ?? 'Los tres cursos'; // El examen mezcla cursos
 const enCurso = () => sesion && !sesion.resultado;
 
 function guardarSesion() {
@@ -28,19 +29,19 @@ const burbuja = (tipo, nombre, valor, contenido, marcada) => html`<label class="
   <input type="${tipo}" name="${nombre}" value="${valor}" ${marcada && 'checked'}><span class="marca"></span><span>${contenido}</span></label>`;
 
 export function vistaInicio() {
-  const curso = sesion?.curso ?? 'aws';
+  const curso = CURSOS[sesion?.curso] ? sesion.curso : 'aws';
   mostrar(html`
     <h1>Prepara tu examen</h1>
     ${enCurso() && html`<section class="pendiente">
-      <p>Tienes un intento sin entregar: ${CURSOS[sesion.curso].nombre}, ${sesion.preguntas.length} preguntas.</p>
+      <p>Tienes un intento sin entregar: ${nombreCurso(sesion.curso)}, ${sesion.preguntas.length} preguntas.</p>
       <a class="boton principal" href="#examen">Continuar intento</a></section>`}
     <form id="config" class="config">
-      <fieldset><legend>Curso</legend>
+      <fieldset class="solo-practica"><legend>Curso</legend>
         ${Object.entries(CURSOS).map(([id, c]) => burbuja('radio', 'curso', id, c.nombre, id === curso))}
       </fieldset>
       <fieldset class="modos"><legend>Modo</legend>
         ${burbuja('radio', 'modo', 'practica', html`<b>Práctica.</b> Compruebas cada respuesta y lees la explicación al momento.`, true)}
-        ${burbuja('radio', 'modo', 'examen', html`<b>Examen.</b> Con cronómetro, más de 100 preguntas y todos los temas. Los resultados aparecen al entregar.`)}
+        ${burbuja('radio', 'modo', 'examen', html`<b>Examen.</b> Con cronómetro y más de 100 preguntas de los tres cursos. Los resultados aparecen al entregar.`)}
       </fieldset>
       <fieldset class="solo-practica"><legend>Dificultad</legend><div class="fila niveles">
         ${Object.entries(DIFICULTADES).map(([id, n]) => burbuja('checkbox', 'dificultad', id, n, true))}
@@ -62,7 +63,7 @@ export function vistaInicio() {
   const marcados = (n) => $$(`input[name=${n}]:checked`, f).map((i) => i.value);
   const delCurso = () => preguntas().filter((p) => p.curso === f.curso.value);
   const elegibles = () => {
-    if (f.modo.value === 'examen') return delCurso();
+    if (f.modo.value === 'examen') return preguntas();
     const temas = marcados('tema');
     const dificultades = marcados('dificultad');
     return delCurso().filter((p) => temas.includes(p.tema) && dificultades.includes(p.dificultad));
@@ -104,11 +105,12 @@ export function vistaInicio() {
     guardar('notaMinima', notaMinima);
     // Se cuenta cuántas veces salió cada pregunta para que los intentos siguientes usen las menos vistas.
     const vistas = leer('vistas', {});
-    const elegidas = elegir(elegibles(), f.cantidad.valueAsNumber, vistas);
+    const examen = f.modo.value === 'examen';
+    const elegidas = (examen ? elegirExamen : elegir)(elegibles(), f.cantidad.valueAsNumber, vistas);
     elegidas.forEach((p) => { vistas[p.id] = (vistas[p.id] ?? 0) + 1; });
     guardar('vistas', vistas);
     empezar({
-      curso: f.curso.value, modo: f.modo.value, preguntas: elegidas, minutos: f.minutos.valueAsNumber, notaMinima,
+      curso: examen ? 'todos' : f.curso.value, modo: f.modo.value, preguntas: elegidas, minutos: f.minutos.valueAsNumber, notaMinima,
     });
   };
   pintarTemas();
@@ -144,7 +146,7 @@ export function vistaExamen() {
       </div>
       <section>
         <h1 class="numero">Pregunta ${i + 1} de ${total}</h1>
-        <p class="meta">${p.tema}, dificultad ${DIFICULTADES[p.dificultad].toLowerCase()}</p>
+        <p class="meta">${CURSOS[p.curso].corto}, ${p.tema}, dificultad ${DIFICULTADES[p.dificultad].toLowerCase()}</p>
         <form id="respuesta">
           <fieldset ${revelada && 'disabled'}>
             <legend class="enunciado">${p.enunciado}</legend>
@@ -268,6 +270,10 @@ export function vistaResultado() {
     .map((p, i) => ({ p, elegidas: respuestas[i], n: i + 1 }))
     .filter(({ p, elegidas }) => !esCorrecta(p, elegidas));
   const temas = Object.entries(r.porTema).sort(([, a], [, b]) => a.correctas / a.total - b.correctas / b.total);
+  // Los resultados guardados antes de mezclar cursos no traen el curso de cada tema.
+  const cursos = [...new Set(temas.map(([, v]) => v.curso ?? sesion.curso))].sort();
+  const grupos = cursos.map((c) => [c, temas.filter(([, v]) => (v.curso ?? sesion.curso) === c)]);
+  const suma = (lista, campo) => lista.reduce((s, [, v]) => s + v[campo], 0);
 
   const opcion = (p, elegidas) => (texto, k) => {
     const buena = p.correctas.includes(k);
@@ -281,18 +287,20 @@ export function vistaResultado() {
     <section class="nota ${r.aprobado ? 'bien' : 'mal'}">
       <p class="cifra">${formatoNota(r.nota)}<span> de 20</span></p>
       <div><p><b>${r.aprobado ? 'Aprobaste' : 'No alcanzaste la nota mínima'}</b> (mínimo ${formatoNota(sesion.notaMinima)})</p>
-        <p>${CURSOS[sesion.curso].nombre}. Acertaste ${r.correctas} de ${r.total} en ${duracion(r.segundos)}.</p></div>
+        <p>${nombreCurso(sesion.curso)}. Acertaste ${r.correctas} de ${r.total} en ${duracion(r.segundos)}.</p></div>
     </section>
     <div class="acciones">
       ${falladas.length > 0 && html`<button class="boton principal" id="repetir">Repetir las falladas (${falladas.length})</button>`}
       <a class="boton" href="#inicio">Preparar otro examen</a></div>
     <h2>Aciertos por tema</h2>
-    <ul class="barras">${temas.map(([t, v]) => html`
-      <li><span>${t}</span><span class="pista"><i style="width:${(v.correctas / v.total) * 100}%"></i></span><span>${v.correctas} de ${v.total}</span></li>`)}</ul>
+    ${grupos.map(([c, delCurso]) => html`
+      ${grupos.length > 1 && html`<h3 class="curso-resultado">${nombreCurso(c)}: ${suma(delCurso, 'correctas')} de ${suma(delCurso, 'total')}</h3>`}
+      <ul class="barras">${delCurso.map(([t, v]) => html`
+      <li><span>${t}</span><span class="pista"><i style="width:${(v.correctas / v.total) * 100}%"></i></span><span>${v.correctas} de ${v.total}</span></li>`)}</ul>`)}
     <h2>Revisión de errores</h2>
     ${falladas.length === 0 && html`<p>No fallaste ninguna pregunta.</p>`}
     ${falladas.map(({ p, elegidas, n }, orden) => html`<details class="ficha revision" ${orden === 0 && 'open'}>
-      <summary><span>${p.enunciado}</span><span class="meta">Pregunta ${n}, ${p.tema}</span></summary>
+      <summary><span>${p.enunciado}</span><span class="meta">Pregunta ${n}, ${CURSOS[p.curso].corto}, ${p.tema}</span></summary>
       <ul>${p.opciones.map(opcion(p, elegidas))}</ul>
       ${!elegidas.length && html`<p><b>La dejaste sin responder.</b></p>`}
       <p class="explicacion">${p.explicacion}</p></details>`)}`);
@@ -313,7 +321,7 @@ export function vistaHistorial() {
     ${h.length === 0 && html`<p>Todavía no entregas ningún examen.</p><a class="boton principal" href="#inicio">Preparar un examen</a>`}
     <ul class="intentos">${h.map((x) => html`<li>
       <p class="cifra ${x.aprobado ? 'bien' : 'mal'}">${formatoNota(x.nota)}<span> ${x.aprobado ? 'aprobado' : 'desaprobado'}</span></p>
-      <div><p><b>${CURSOS[x.curso].nombre}</b></p>
+      <div><p><b>${nombreCurso(x.curso)}</b></p>
         <p class="meta">${MODOS[x.modo]}. Acertaste ${x.correctas} de ${x.total} en ${duracion(x.segundos)}.</p>
         <p class="meta">${new Date(x.inicio).toLocaleString('es-PE', { dateStyle: 'medium', timeStyle: 'short' })}</p></div></li>`)}</ul>
     ${sesion?.resultado && html`<p><a href="#resultado">Ver el detalle del último intento</a></p>`}`);

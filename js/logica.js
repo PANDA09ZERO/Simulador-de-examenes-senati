@@ -41,6 +41,17 @@ export function elegir(preguntas, cantidad, vistas = {}) {
     .map(({ p }) => p);
 }
 
+/** Reparte la cantidad en partes iguales entre los cursos; si a uno le faltan preguntas, las ponen los demás. */
+export function elegirExamen(preguntas, cantidad, vistas = {}) {
+  const grupos = Object.keys(CURSOS).map((c) => preguntas.filter((p) => p.curso === c)).sort((a, b) => a.length - b.length);
+  let faltan = cantidad;
+  return grupos.flatMap((grupo, i) => {
+    const elegidas = elegir(grupo, Math.ceil(faltan / (grupos.length - i)), vistas);
+    faltan -= elegidas.length;
+    return elegidas;
+  });
+}
+
 function barajarOpciones(p) {
   if (p.tipo === 'vf') return p; // Verdadero y Falso conservan su orden habitual
   const orden = barajar(p.opciones.map((_, i) => i));
@@ -74,7 +85,7 @@ export function calificar(sesion, ahora = Date.now()) {
   const porTema = {};
   let correctas = 0;
   sesion.preguntas.forEach((p, i) => {
-    const t = (porTema[p.tema] ??= { correctas: 0, total: 0 });
+    const t = (porTema[p.tema] ??= { curso: p.curso, correctas: 0, total: 0 });
     t.total++;
     if (esCorrecta(p, sesion.respuestas[i])) { t.correctas++; correctas++; }
   });

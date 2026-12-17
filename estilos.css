@@ -133,6 +133,7 @@ fieldset:disabled .burbuja, fieldset:disabled input { cursor: default; }
 .nota p { margin: 0; }
 .cifra { font-size: 3.5rem; font-weight: 700; line-height: 1; }
 .cifra span { font-size: 1.125rem; }
+.curso-resultado { margin: 1.5rem 0 .5rem; }
 .barras li { display: grid; grid-template-columns: minmax(0, 18rem) minmax(4rem, 1fr) 4.5rem; gap: 1rem; align-items: center; padding: .375rem 0; }
 .pista { height: .75rem; border: 1.5px solid var(--tinta); border-radius: 1rem; overflow: hidden; background: var(--papel); }
 .pista i { display: block; height: 100%; background: var(--tinta); }

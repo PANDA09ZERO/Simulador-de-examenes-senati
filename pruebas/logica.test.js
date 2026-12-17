@@ -2,27 +2,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CURSOS, EXAMEN_CANTIDAD, aplicarCambios, calificar, crearSesion, elegir, esCorrecta, leerImportacion, temasDe, validarPregunta } from '../js/logica.js';
+import { CURSOS, EXAMEN_CANTIDAD, aplicarCambios, calificar, crearSesion, elegir, elegirExamen, esCorrecta, leerImportacion, temasDe, validarPregunta } from '../js/logica.js';
 
 const p = (id, extra = {}) => ({
   id, curso: 'aws', tema: 'IAM', dificultad: 'basica', tipo: 'unica', enunciado: `¿${id}?`,
   opciones: ['a', 'b', 'c', 'd'], correctas: [2], explicacion: 'porque sí', ...extra,
 });
 
-for (const [curso, { archivo }] of Object.entries(CURSOS)) {
-  test(`${curso}: dos exámenes seguidos traen todos los temas y no repiten preguntas`, () => {
-    const banco = JSON.parse(readFileSync(new URL(`../${archivo}`, import.meta.url), 'utf8'));
-    const vistas = {};
-    const intentos = [1, 2].map(() => {
-      const elegidas = elegir(banco, EXAMEN_CANTIDAD, vistas);
-      elegidas.forEach((q) => { vistas[q.id] = (vistas[q.id] ?? 0) + 1; });
-      assert.equal(elegidas.length, EXAMEN_CANTIDAD);
-      assert.deepEqual(temasDe(elegidas), temasDe(banco));
-      return elegidas.map((q) => q.id);
-    });
-    assert.equal(new Set(intentos.flat()).size, 2 * EXAMEN_CANTIDAD);
-  });
-}
+test('el examen trae 35 preguntas de cada curso, todos los temas, y cuatro seguidos no repiten', () => {
+  const banco = Object.values(CURSOS).flatMap(({ archivo }) => JSON.parse(readFileSync(new URL(`../${archivo}`, import.meta.url), 'utf8')));
+  const vistas = {};
+  for (let intento = 1; intento <= 4; intento++) {
+    const elegidas = elegirExamen(banco, EXAMEN_CANTIDAD, vistas);
+    for (const curso of Object.keys(CURSOS)) assert.equal(elegidas.filter((q) => q.curso === curso).length, 35);
+    assert.deepEqual(temasDe(elegidas), temasDe(banco));
+    for (const q of elegidas) { assert.ok(!vistas[q.id], `${q.id} se repite`); vistas[q.id] = 1; }
+  }
+});
+
+test('si a un curso le faltan preguntas, el examen conserva su tamaño', () => {
+  const banco = ['bigdata', 'azure-ia'].flatMap((curso) => Array.from({ length: 9 }, (_, i) => p(`${curso}${i}`, { curso })));
+  assert.equal(elegirExamen([p('x'), ...banco], 10).length, 10);
+});
 
 test('elegir incluye un tema aunque ya se haya visto completo', () => {
   const banco = [p('x', { tema: 'VPC' }), ...Array.from({ length: 9 }, (_, i) => p(`n${i}`))];

@@ -13,8 +13,8 @@ python -m http.server 8000
 Luego entra a <http://localhost:8000>.
 
 - **Práctica:** eliges temas y dificultad, desde 40 preguntas. Al comprobar cada respuesta ves la explicación.
-- **Examen:** 105 preguntas de todos los temas, con cronómetro. El mínimo es 101. Si se acaba el tiempo, se entrega solo.
-- Cada intento usa primero las preguntas que menos han salido. Dos exámenes seguidos de 105 no repiten ninguna.
+- **Examen:** 105 preguntas, 35 de cada curso, de todos los temas y con cronómetro. El mínimo es 101. Si se acaba el tiempo, se entrega solo.
+- Cada intento usa primero las preguntas que menos han salido. Los primeros exámenes seguidos de 105 no repiten ninguna.
 - Si recargas la página, el intento continúa donde estaba. El reloj sigue corriendo aunque la cierres.
 
 El historial y los cambios del banco se guardan solo en ese navegador. Si borras los datos del sitio, se pierden: exporta el banco de vez en cuando.
